@@ -1,0 +1,61 @@
+{
+  "$description": "Martha — compact density.",
+  "control": {
+    "$type": "dimension",
+    "height-sm": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Small controls (interactive tags, filters)."
+    },
+    "height-md": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Standard button/field height. 44 = minimum touch target."
+    },
+    "height-lg": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Large mobile CTA."
+    },
+    "padding-x": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Horizontal inner padding of controls."
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "gutter": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Grid gutter."
+    },
+    "section-gap": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Space between sections."
+    }
+  },
+  "table": {
+    "$type": "dimension",
+    "row-height": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Table row height."
+    }
+  }
+}

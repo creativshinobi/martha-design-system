@@ -1,0 +1,68 @@
+# Martha Design System
+
+The design system for the Martha redesign (web, mobile, back-office), readable by humans **and** AI agents.
+
+Brand source: *Brandbook v4 — Récit* (Kage · Adonis Simo, November 2026).
+
+Code, tokens, component names and docs are in English. UI copy stays in French: see the voice rules in `AGENTS.md`.
+
+## Contents
+
+```
+tokens/                    Tokens in DTCG 2025.10 format (W3C Design Tokens Community Group)
+  primitives.tokens.json     Brandbook palette, spacing, radii, fonts, durations
+  typography.tokens.json     13 typographic roles
+  semantic.light.tokens.json Colour roles, light theme (aliases to primitives)
+  semantic.dark.tokens.json  Same roles, dark theme
+  density.*.tokens.json      Comfortable (web, mobile) / compact (back-office)
+build/
+  martha.css                 Generated CSS variables (themes and densities included)
+  components.css             29 reference components, with no raw values
+  contrast-report.json       46 pairs checked against WCAG AA, light and dark
+manifest/components.json   Machine-readable spec of each component: props, tokens, a11y, copy rules
+AGENTS.md                  Rules for agents: prohibitions, Martha's voice, logo
+assets/                    Logo, symbols, 12 icons, 3 patterns (SVGs exported from Figma)
+scripts/build.py           Single source → regenerates tokens, CSS and contrast report
+scripts/validate.mjs       Guardrail: broken aliases, raw values, gradients, contrast
+mcp/server.mjs             Dependency-free MCP server for Claude Code, Cursor, Codex…
+```
+
+## Token architecture
+
+**Primitive → Semantic → Component.** Components only read semantic roles. Switching theme or density means changing an attribute on the root (`data-theme`, `data-density`), never a component.
+
+Primitive families use English names for the brandbook colours: `sun` (Soleil), `lagoon` (Lagon), `tangerine` (Mandarine), `iris` (Iris), `ink` (Encre), `cotton` (Coton). Each keeps the meaning the logo gives it: tangerine (frame) = action, iris (arrow) = progress, sun (star) = AI, lagoon (characters) = the author and mutual help.
+
+## Usage
+
+```html
+<link rel="stylesheet" href="build/martha.css">
+<link rel="stylesheet" href="build/components.css">
+<body class="m-root" data-theme="light" data-density="comfortable">
+  <button class="m-btn">Continuer mon mémoire</button>
+</body>
+```
+
+To change a value, edit `scripts/build.py`, then run
+
+```
+python3 scripts/build.py && node scripts/validate.mjs
+```
+
+Then mirror the change in the Figma variables so both stay aligned.
+
+The DTCG tokens import as-is into Style Dictionary, Tokens Studio or Terrazzo to generate Flutter, Swift, Kotlin or Tailwind.
+
+## Connecting agents
+
+```
+claude mcp add martha-ds -- node /path/to/martha-ds/mcp/server.mjs
+```
+
+Tools exposed: `list_components`, `get_component`, `get_tokens`, `check_contrast`, `get_rules`. A component that does not exist returns an explicit refusal instead of an invention.
+
+## Open decisions
+
+- **GC North Sans license** to be confirmed before release (flagged in the brandbook). Figtree stands in meanwhile.
+- **Additions outside the brandbook**: `ink.400` (#5E5E5E; grey 300 fails AA as text) and a `red` family for destructive errors. Marked `brandAddition` in the tokens.
+- **Labels of the 6 steps** (Sujet, Chercher, Plan, Rédiger, Relire, Soutenir): only « Chercher » comes from the brandbook, the rest are a proposal.

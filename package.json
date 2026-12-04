@@ -1,0 +1,12 @@
+{
+  "name": "martha-design-system",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Martha design system: DTCG tokens, CSS components, agent rules and MCP server.",
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "validate": "node scripts/validate.mjs",
+    "mcp": "node mcp/server.mjs"
+  }
+}

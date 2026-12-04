@@ -1,0 +1,234 @@
+{
+  "$description": "Martha — semantic, light theme.",
+  "color": {
+    "bg": {
+      "canvas": {
+        "$value": "{color.cotton.500}",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "{color.white.500}",
+        "$description": "Cards, panels, fields."
+      },
+      "surface-raised": {
+        "$value": "{color.white.500}",
+        "$description": "Menus, dialogs, toasts."
+      },
+      "sunken": {
+        "$value": "{color.ink.50}",
+        "$description": "Recessed areas: code, tracks, list backgrounds."
+      },
+      "inverse": {
+        "$value": "{color.ink.500}",
+        "$description": "Tooltips, inverted toasts."
+      },
+      "hover": {
+        "$value": "{color.ink.50}",
+        "$description": "Hover on neutral elements."
+      },
+      "selected": {
+        "$value": "{color.iris.50}",
+        "$description": "Selected row, tab or option."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.ink.500}",
+        "$description": "Body text and headings."
+      },
+      "secondary": {
+        "$value": "{color.ink.400}",
+        "$description": "Supporting text, metadata."
+      },
+      "disabled": {
+        "$value": "{color.ink.300}",
+        "$description": "Disabled text (exempt from contrast)."
+      },
+      "inverse": {
+        "$value": "{color.cotton.500}",
+        "$description": "Text on bg.inverse."
+      },
+      "link": {
+        "$value": "{color.iris.700}",
+        "$description": "Links."
+      },
+      "selected": {
+        "$value": "{color.iris.700}",
+        "$description": "Text of a selected element."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.ink.100}",
+        "$description": "Dividers."
+      },
+      "default": {
+        "$value": "{color.ink.200}",
+        "$description": "Field and card outlines."
+      },
+      "strong": {
+        "$value": "{color.ink.500}",
+        "$description": "Strong outlines, secondary button."
+      },
+      "focus": {
+        "$value": "{color.iris.500}",
+        "$description": "Keyboard focus ring."
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.tangerine.500}",
+          "$description": "Primary action (only one per screen)."
+        },
+        "bg-hover": {
+          "$value": "{color.tangerine.300}",
+          "$description": "Primary action hover."
+        },
+        "bg-active": {
+          "$value": "{color.tangerine.200}",
+          "$description": "Primary action pressed."
+        },
+        "fg": {
+          "$value": "{color.ink.500}",
+          "$description": "Text/icon on primary action. Never white (3.3:1)."
+        }
+      },
+      "secondary": {
+        "bg-hover": {
+          "$value": "{color.ink.50}",
+          "$description": "Secondary action hover."
+        },
+        "fg": {
+          "$value": "{color.ink.500}",
+          "$description": "Secondary action text."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.700}",
+          "$description": "Destructive action."
+        },
+        "fg": {
+          "$value": "{color.white.500}",
+          "$description": "Text on destructive action."
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$value": "{color.ink.100}",
+          "$description": "Disabled action background."
+        }
+      }
+    },
+    "progress": {
+      "fill": {
+        "$value": "{color.iris.500}",
+        "$description": "Progress fill (the arrow)."
+      },
+      "track": {
+        "$value": "{color.iris.50}",
+        "$description": "Progress track."
+      },
+      "fg": {
+        "$value": "{color.iris.700}",
+        "$description": "Step text, counter."
+      }
+    },
+    "ai": {
+      "bg": {
+        "$value": "{color.sun.50}",
+        "$description": "Background of any content suggested by Martha (AI)."
+      },
+      "fg": {
+        "$value": "{color.sun.900}",
+        "$description": "AI label text."
+      },
+      "accent": {
+        "$value": "{color.sun.500}",
+        "$description": "The star: AI marker, generation cursor."
+      },
+      "on-accent": {
+        "$value": "{color.ink.500}",
+        "$description": "Star or text placed on ai.accent (Martha's avatar)."
+      },
+      "border": {
+        "$value": "{color.sun.300}",
+        "$description": "Outline of an AI block."
+      }
+    },
+    "author": {
+      "bg": {
+        "$value": "{color.lagoon.50}",
+        "$description": "Background of text written by the student (provenance)."
+      },
+      "fg": {
+        "$value": "{color.lagoon.900}",
+        "$description": "Label \"Écrit par toi\" (written by you)."
+      },
+      "accent": {
+        "$value": "{color.lagoon.500}",
+        "$description": "Author marker."
+      }
+    },
+    "feedback": {
+      "success": {
+        "bg": {
+          "$value": "{color.lagoon.50}",
+          "$description": "Success background."
+        },
+        "fg": {
+          "$value": "{color.lagoon.900}",
+          "$description": "Success text."
+        },
+        "icon": {
+          "$value": "{color.lagoon.500}",
+          "$description": "Success icon."
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{color.sun.50}",
+          "$description": "Warning background."
+        },
+        "fg": {
+          "$value": "{color.sun.900}",
+          "$description": "Warning text."
+        },
+        "icon": {
+          "$value": "{color.sun.700}",
+          "$description": "Warning icon."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.50}",
+          "$description": "Error background."
+        },
+        "fg": {
+          "$value": "{color.red.700}",
+          "$description": "Error text."
+        },
+        "icon": {
+          "$value": "{color.red.700}",
+          "$description": "Error icon."
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{color.iris.50}",
+          "$description": "Info background."
+        },
+        "fg": {
+          "$value": "{color.iris.900}",
+          "$description": "Info text."
+        },
+        "icon": {
+          "$value": "{color.iris.500}",
+          "$description": "Info icon."
+        }
+      }
+    },
+    "$type": "color"
+  }
+}

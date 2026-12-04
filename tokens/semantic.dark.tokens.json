@@ -1,0 +1,351 @@
+{
+  "$description": "Martha — semantic, dark theme.",
+  "color": {
+    "bg": {
+      "canvas": {
+        "$value": "{color.ink.900}",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "{color.ink.700}",
+        "$description": "Cards, panels, fields."
+      },
+      "surface-raised": {
+        "$value": "{color.ink.500}",
+        "$description": "Menus, dialogs, toasts."
+      },
+      "sunken": {
+        "$value": "{color.ink.900}",
+        "$description": "Recessed areas: code, tracks, list backgrounds."
+      },
+      "inverse": {
+        "$value": "{color.cotton.500}",
+        "$description": "Tooltips, inverted toasts."
+      },
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9725,
+            0.9608
+          ],
+          "hex": "#FAF8F5",
+          "alpha": 0.06
+        },
+        "$description": "Hover on neutral elements."
+      },
+      "selected": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4627,
+            0.4706,
+            0.9294
+          ],
+          "hex": "#7678ED",
+          "alpha": 0.18
+        },
+        "$description": "Selected row, tab or option."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.cotton.500}",
+        "$description": "Body text and headings."
+      },
+      "secondary": {
+        "$value": "{color.ink.200}",
+        "$description": "Supporting text, metadata."
+      },
+      "disabled": {
+        "$value": "{color.ink.400}",
+        "$description": "Disabled text (exempt from contrast)."
+      },
+      "inverse": {
+        "$value": "{color.ink.500}",
+        "$description": "Text on bg.inverse."
+      },
+      "link": {
+        "$value": "{color.iris.300}",
+        "$description": "Links."
+      },
+      "selected": {
+        "$value": "{color.iris.200}",
+        "$description": "Text of a selected element."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9725,
+            0.9608
+          ],
+          "hex": "#FAF8F5",
+          "alpha": 0.08
+        },
+        "$description": "Dividers."
+      },
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9725,
+            0.9608
+          ],
+          "hex": "#FAF8F5",
+          "alpha": 0.16
+        },
+        "$description": "Field and card outlines."
+      },
+      "strong": {
+        "$value": "{color.cotton.500}",
+        "$description": "Strong outlines, secondary button."
+      },
+      "focus": {
+        "$value": "{color.iris.300}",
+        "$description": "Keyboard focus ring."
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.tangerine.500}",
+          "$description": "Primary action (only one per screen)."
+        },
+        "bg-hover": {
+          "$value": "{color.tangerine.300}",
+          "$description": "Primary action hover."
+        },
+        "bg-active": {
+          "$value": "{color.tangerine.200}",
+          "$description": "Primary action pressed."
+        },
+        "fg": {
+          "$value": "{color.ink.900}",
+          "$description": "Text/icon on primary action. Never white (3.3:1)."
+        }
+      },
+      "secondary": {
+        "bg-hover": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9725,
+              0.9608
+            ],
+            "hex": "#FAF8F5",
+            "alpha": 0.08
+          },
+          "$description": "Secondary action hover."
+        },
+        "fg": {
+          "$value": "{color.cotton.500}",
+          "$description": "Secondary action text."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.300}",
+          "$description": "Destructive action."
+        },
+        "fg": {
+          "$value": "{color.ink.900}",
+          "$description": "Text on destructive action."
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9725,
+              0.9608
+            ],
+            "hex": "#FAF8F5",
+            "alpha": 0.08
+          },
+          "$description": "Disabled action background."
+        }
+      }
+    },
+    "progress": {
+      "fill": {
+        "$value": "{color.iris.300}",
+        "$description": "Progress fill (the arrow)."
+      },
+      "track": {
+        "$value": "{color.iris.900}",
+        "$description": "Progress track."
+      },
+      "fg": {
+        "$value": "{color.iris.200}",
+        "$description": "Step text, counter."
+      }
+    },
+    "ai": {
+      "bg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.7216,
+            0.0039
+          ],
+          "hex": "#F7B801",
+          "alpha": 0.12
+        },
+        "$description": "Background of any content suggested by Martha (AI)."
+      },
+      "fg": {
+        "$value": "{color.sun.200}",
+        "$description": "AI label text."
+      },
+      "accent": {
+        "$value": "{color.sun.500}",
+        "$description": "The star: AI marker, generation cursor."
+      },
+      "on-accent": {
+        "$value": "{color.ink.900}",
+        "$description": "Star or text placed on ai.accent (Martha's avatar)."
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.7216,
+            0.0039
+          ],
+          "hex": "#F7B801",
+          "alpha": 0.4
+        },
+        "$description": "Outline of an AI block."
+      }
+    },
+    "author": {
+      "bg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.6392,
+            0.6941
+          ],
+          "hex": "#0FA3B1",
+          "alpha": 0.14
+        },
+        "$description": "Background of text written by the student (provenance)."
+      },
+      "fg": {
+        "$value": "{color.lagoon.200}",
+        "$description": "Label \"Écrit par toi\" (written by you)."
+      },
+      "accent": {
+        "$value": "{color.lagoon.300}",
+        "$description": "Author marker."
+      }
+    },
+    "feedback": {
+      "success": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "hex": "#0FA3B1",
+            "alpha": 0.14
+          },
+          "$description": "Success background."
+        },
+        "fg": {
+          "$value": "{color.lagoon.200}",
+          "$description": "Success text."
+        },
+        "icon": {
+          "$value": "{color.lagoon.300}",
+          "$description": "Success icon."
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "hex": "#F7B801",
+            "alpha": 0.12
+          },
+          "$description": "Warning background."
+        },
+        "fg": {
+          "$value": "{color.sun.200}",
+          "$description": "Warning text."
+        },
+        "icon": {
+          "$value": "{color.sun.500}",
+          "$description": "Warning icon."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9765,
+              0.4392,
+              0.4
+            ],
+            "hex": "#F97066",
+            "alpha": 0.14
+          },
+          "$description": "Error background."
+        },
+        "fg": {
+          "$value": "{color.red.300}",
+          "$description": "Error text."
+        },
+        "icon": {
+          "$value": "{color.red.300}",
+          "$description": "Error icon."
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "hex": "#7678ED",
+            "alpha": 0.16
+          },
+          "$description": "Info background."
+        },
+        "fg": {
+          "$value": "{color.iris.200}",
+          "$description": "Info text."
+        },
+        "icon": {
+          "$value": "{color.iris.300}",
+          "$description": "Info icon."
+        }
+      }
+    },
+    "$type": "color"
+  }
+}
