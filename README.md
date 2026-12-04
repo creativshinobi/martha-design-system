@@ -6,6 +6,8 @@ Brand source: *Brandbook v4 — Récit* (Kage · Adonis Simo, November 2026).
 
 Code, tokens, component names and docs are in English. UI copy stays in French: see the voice rules in `AGENTS.md`.
 
+**Documentation:** [Notion — 05 · Design system](https://app.notion.com/p/40c03fa6c7b4811b8cc3c84b7cef29eb) · **Figma:** [Martha Design System](https://www.figma.com/design/8pWaTi0h1pOKz8ZMYpcwKq)
+
 ## Contents
 
 ```
