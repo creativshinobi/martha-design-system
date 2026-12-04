@@ -200,6 +200,7 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-msg[data-role="student"] { grid-template-columns: 1fr; justify-self: end; }
 .m-msg[data-role="student"] .m-msg__bubble { background: var(--m-color-author-bg); color: var(--m-color-text-primary); border-bottom-right-radius: var(--m-radius-xs); }
 .m-msg__meta { display: flex; align-items: center; gap: var(--m-space-2); margin-top: var(--m-space-2); }
+.m-msg__sources { display: grid; gap: var(--m-space-3); margin-top: var(--m-space-3); }
 
 .m-generating { display: inline-flex; align-items: center; gap: var(--m-space-2); font: var(--m-type-body-sm); color: var(--m-color-text-secondary); }
 .m-generating__star { width: 16px; height: 16px; background: var(--m-color-ai-accent); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: m-twinkle 1.2s var(--m-easing-standard) infinite; }
@@ -215,14 +216,15 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 
 /* ---------- Verifiable source ---------- */
 .m-source { display: grid; grid-template-columns: auto 1fr; gap: var(--m-space-3); padding: var(--m-space-4); background: var(--m-color-bg-surface); border: 1px solid var(--m-color-border-subtle); border-radius: var(--m-radius-md); }
-.m-source__icon { width: 36px; height: 36px; }
+.m-source__icon { width: 36px; height: 36px; display: inline-grid; place-items: center; }
+.m-source__icon svg, .m-source__icon img, .m-empty__art svg, .m-empty__art img { width: 100%; height: 100%; }
 .m-source__title { font: var(--m-type-label-md); margin: 0; }
 .m-source__meta { font: var(--m-type-body-sm); color: var(--m-color-text-secondary); margin: 2px 0 var(--m-space-2); }
 .m-source__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-space-2); }
 
 /* ---------- Empty states, skeleton ---------- */
 .m-empty { display: grid; justify-items: center; text-align: center; gap: var(--m-space-3); padding: var(--m-space-10) var(--m-space-6); }
-.m-empty__art { width: 72px; height: 72px; }
+.m-empty__art { width: 72px; height: 72px; display: inline-grid; place-items: center; }
 .m-empty__title { font: var(--m-type-heading-md); margin: 0; }
 .m-empty__text { font: var(--m-type-body-sm); color: var(--m-color-text-secondary); max-width: 36ch; margin: 0; }
 .m-skeleton { background: var(--m-color-bg-sunken); border-radius: var(--m-radius-sm); animation: m-pulse 1.4s ease-in-out infinite; }
