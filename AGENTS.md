@@ -8,7 +8,7 @@ Read this whole file before producing any interface. If it conflicts with anothe
 
 ## Lookup order
 
-1. `manifest/components.json`: does the component exist? Use it with its declared props.
+1. `manifest/components.json`: does the component exist? Use it with its declared props. In a React app, import it from `@martha/design-system` (see `react` in each entry) instead of rewriting the markup.
 2. `tokens/semantic.*.tokens.json`: does the colour role exist?
 3. The "Martha Design System" Figma file for the visual result.
 4. If nothing fits, **stop and report it**. Do not invent anything.
@@ -84,6 +84,13 @@ Formats: amounts `3 100 FCFA` (non-breaking space), dates `12 mars 2027`, French
 
 Fixed module order: star, characters, frame, arrow. Clear space = 1 module. Minimum sizes: horizontal 96 px, symbol 24 px, star alone 16 px (favicon). Do not tilt it, recolour it, add a shadow, outline it, change the module order, or place it on a background that erases it.
 
+## React components
+
+- The React package wraps the CSS classes: `import "@martha/design-system/styles.css"` once, then `import { Button } from "@martha/design-system"`.
+- Never restyle a Martha component with inline colours or class overrides. If a variant is missing, report it.
+- Changing or adding a component means: CSS in `build/components.css`, the entry in `manifest/components.json`, the React component in `react/components/`, its story body in `scripts/gen_stories.py`. Then run `python3 scripts/gen_stories.py`.
+- Check the result in Storybook (`npm run storybook`), in both themes and both densities, with the Accessibility panel clean.
+
 ## Before handing in your work
 
-Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a broken alias, a gradient, or a contrast pair below threshold.
+Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a broken alias, a gradient, a contrast pair below threshold, or if a manifest component has no React export or no story.

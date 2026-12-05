@@ -25,7 +25,9 @@ manifest/components.json   Machine-readable spec of each component: props, token
 AGENTS.md                  Rules for agents: prohibitions, Martha's voice, logo
 assets/                    Logo, symbols, 12 icons, 3 patterns (SVGs exported from Figma)
 scripts/build.py           Single source → regenerates tokens, CSS and contrast report
-scripts/validate.mjs       Guardrail: broken aliases, raw values, gradients, contrast
+scripts/validate.mjs       Guardrail: broken aliases, raw values, gradients, contrast, React exports, stories
+scripts/gen_stories.py     Generates the Storybook stories from the manifest
+react/                     React + TypeScript components, icons, stories, docs pages
 mcp/server.mjs             Dependency-free MCP server for Claude Code, Cursor, Codex…
 ```
 
@@ -35,7 +37,33 @@ mcp/server.mjs             Dependency-free MCP server for Claude Code, Cursor, C
 
 Primitive families use English names for the brandbook colours: `sun` (Soleil), `lagoon` (Lagon), `tangerine` (Mandarine), `iris` (Iris), `ink` (Encre), `cotton` (Coton). Each keeps the meaning the logo gives it: tangerine (frame) = action, iris (arrow) = progress, sun (star) = AI, lagoon (characters) = the author and mutual help.
 
-## Usage
+## Usage in a React app
+
+```bash
+npm install github:creativshinobi/martha-design-system
+```
+
+```tsx
+import "@martha/design-system/styles.css";
+import { Button, CostSummary, ChatMessage } from "@martha/design-system";
+// on <html>: data-theme="light" | "dark", data-density="comfortable" | "compact"
+```
+
+Load Figtree once (Google Fonts) in the app's HTML head.
+
+## Storybook (free)
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static site in storybook-static/
+```
+
+Every component has a story with all its states, a Theme and a Density switch in the toolbar, and automatic accessibility checks (axe). Stories are generated from the manifest by `scripts/gen_stories.py`, so docs, stories and agents never drift.
+
+Free hosting with a preview per pull request: connect the repository to Netlify (free plan, private repos OK). `netlify.toml` already holds the build settings. Cloudflare Pages works too: build command from `netlify.toml`, output `storybook-static`.
+
+## Usage without React
 
 ```html
 <link rel="stylesheet" href="build/martha.css">
