@@ -19,7 +19,7 @@ tokens/                    Tokens in DTCG 2025.10 format (W3C Design Tokens Comm
   density.*.tokens.json      Comfortable (web, mobile) / compact (back-office)
 build/
   martha.css                 Generated CSS variables (themes and densities included)
-  components.css             29 reference components, with no raw values
+  components.css             44 reference components, with no raw values
   contrast-report.json       46 pairs checked against WCAG AA, light and dark
 manifest/components.json   Machine-readable spec of each component: props, tokens, a11y, copy rules
 AGENTS.md                  Rules for agents: prohibitions, Martha's voice, logo

@@ -94,3 +94,9 @@ Fixed module order: star, characters, frame, arrow. Clear space = 1 module. Mini
 ## Before handing in your work
 
 Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a broken alias, a gradient, a contrast pair below threshold, or if a manifest component has no React export or no story.
+
+## Status of components
+
+- `stable`: in code, Storybook and Figma.
+- `beta`: in code and Storybook, not yet in the Figma library. The 15 components added in v1.3 (from the December 2026 inventory of the live app) are beta: PageHeader, SidebarNav, BottomNav, StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu, CoachMark, ToolTile, Toolbar.
+- Step names (StepBadge, SidebarNav groups, StepProgress) are an open decision: use the labels the product team gives you, never invent new ones.
