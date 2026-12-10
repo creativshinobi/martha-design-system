@@ -327,6 +327,9 @@ def main():
     w("tokens/density.comfortable.tokens.json", build_density("comfortable"))
     w("tokens/density.compact.tokens.json", build_density("compact"))
     open(os.path.join(ROOT, "build/martha.css"), "w", encoding="utf-8").write(build_css())
+    # One-file bundle for apps and the React package: tokens + components.
+    comps = open(os.path.join(ROOT, "build/components.css"), encoding="utf-8").read()
+    open(os.path.join(ROOT, "build/martha-all.css"), "w", encoding="utf-8").write(build_css() + "\n" + comps)
     rep = contrast_report(); w("build/contrast-report.json", rep)
     fails = [r for r in rep if not r["pass"]]
     print(f"{len(rep)} pairs checked, {len(fails)} failure(s)")

@@ -1,0 +1,5 @@
+/* Storybook canvas only: page padding and a stack helper for showing several states. */
+html, body { margin: 0; background: var(--m-color-bg-canvas); }
+.sb-canvas { min-height: 100vh; padding: var(--m-space-6); }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-space-4); }
+.sb-stack { display: grid; gap: var(--m-space-4); max-width: 640px; }

@@ -1,0 +1,188 @@
+"""
+Generates react/stories/<Component>.stories.tsx from the manifest + the story bodies below.
+Docs (description, when to use, content rules, accessibility) come from manifest/components.json,
+so the Storybook docs never drift from what agents read.
+Run: python3 scripts/gen_stories.py
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+manifest = json.load(open(os.path.join(ROOT, "manifest/components.json"), encoding="utf-8"))
+OUT = os.path.join(ROOT, "react/stories")
+os.makedirs(OUT, exist_ok=True)
+
+GROUP = {"action": "Actions", "input": "Fields", "ai": "AI", "commerce": "Credits", "feedback": "Feedback", "overlay": "Overlays",
+         "navigation": "Navigation", "progress": "Progress", "display": "Display", "layout": "Layout", "data": "Back-office"}
+
+# name -> (imports, args for Playground or None, extra stories as {name: jsx}, wrapper-free render for playground)
+S = {
+ "Button": ("Button, IconCredits", {"children": "Continuer mon mémoire", "variant": "primary", "size": "md"}, {
+   "Variants": '<div className="sb-row"><Button>Continuer mon mémoire</Button><Button variant="secondary">Voir le plan</Button><Button variant="ghost">Plus tard</Button><Button variant="danger">Supprimer le chapitre</Button></div>',
+   "Sizes": '<div className="sb-row"><Button size="sm">Envoyer</Button><Button>Continuer</Button><Button size="lg">Continuer – 3 100 FCFA</Button></div>',
+   "Pill": '<div className="sb-row"><Button variant="secondary" size="sm" shape="pill">Relire</Button><Button variant="secondary" size="sm" shape="pill">Anti-plagiat</Button><Button variant="secondary" size="sm" shape="pill">Soutenance orale</Button></div>',
+   "States": '<div className="sb-row"><Button icon={<IconCredits size={20} />}>Acheter des crédits</Button><Button loading>Martha cherche…</Button><Button disabled>Indisponible</Button></div>',
+ }),
+ "IconButton": ("IconButton, IconExport, IconCitation, IconSearch, IconPlan", None, {
+   "Toolbar": '<div className="sb-row"><IconButton label="Exporter" icon={<IconExport size={22} />} /><IconButton label="Citer" icon={<IconCitation size={22} />} /><IconButton label="Rechercher" icon={<IconSearch size={22} />} /><IconButton label="Plan" icon={<IconPlan size={22} />} /></div>',
+ }),
+ "Tag": ("Tag", {"children": "Articles", "pressed": True}, {
+   "Filters": '<div className="sb-row"><Tag pressed>Articles</Tag><Tag>Thèses</Tag><Tag>Ouvrages</Tag><Tag>Moins de 5 ans</Tag></div>',
+ }),
+ "TextField": ("TextField, IconSearch", {"label": "Titre du mémoire", "hint": "Une phrase, 180 caractères max.", "placeholder": "Ex. L’impact du mobile money sur l’épargne des ménages", "maxLength": 180}, {
+   "WithIcon": '<div className="sb-stack"><TextField label="Rechercher un document" icon={<IconSearch size={20} />} placeholder="Ex. mobile money" /></div>',
+   "Error": '<div className="sb-stack"><TextField label="Adresse e-mail de ton encadrant" defaultValue="encadrant@univ" error="Il manque la fin de l’adresse. Vérifie-la, par exemple nom@univ-douala.cm." /></div>',
+ }),
+ "TextArea": ("TextArea", {"label": "Ta problématique", "hint": "Une question, pas une affirmation.", "defaultValue": "En quoi le mobile money modifie-t-il les pratiques d’épargne des ménages urbains au Cameroun ?", "maxLength": 400}, {}),
+ "Select": ("Select", {"label": "Norme de citation de ton école", "options": [{"value": "apa", "label": "APA 7"}, {"value": "iso", "label": "ISO 690"}, {"value": "chicago", "label": "Chicago"}]}, {}),
+ "Checkbox": ("Checkbox", {"label": "J’ai vérifié mes sources", "defaultChecked": True}, {
+   "Group": '<div className="sb-stack"><Checkbox label="J’ai vérifié mes sources" defaultChecked /><Checkbox label="Partager mon plan avec mon encadrant" /></div>',
+ }),
+ "Radio": ("Radio", None, {
+   "Group": '<fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12 }}><legend className="m-field__label" style={{ marginBottom: 8 }}>Ton niveau</legend><Radio name="niveau" label="Licence" /><Radio name="niveau" label="Master" defaultChecked /></fieldset>',
+ }),
+ "Switch": ("Switch", {"label": "Me rappeler chaque soir à 20 h", "defaultChecked": True}, {}),
+ "Badge": ("Badge", {"children": "Source vérifiée", "tone": "success"}, {
+   "Tones": '<div className="sb-row"><Badge>Brouillon</Badge><Badge tone="ai">Proposé par Martha</Badge><Badge tone="author">Écrit par toi</Badge><Badge tone="success">Source vérifiée</Badge><Badge tone="warning">À vérifier</Badge><Badge tone="danger">Lien cassé</Badge><Badge tone="info">Nouveau</Badge></div>',
+ }),
+ "ProvenanceMark": ("ProvenanceMark, Passage", {"source": "ai"}, {
+   "AllSources": '<div className="sb-row"><ProvenanceMark source="author" /><ProvenanceMark source="ai" /><ProvenanceMark source="mixed" /></div>',
+   "InTheEditor": '<div className="sb-stack"><Passage>Le mobile money s’est imposé dans les villes camerounaises en moins de dix ans.</Passage><Passage source="ai">Tu pourrais appuyer cette affirmation avec les données de la BEAC sur les comptes de monnaie électronique.</Passage></div>',
+ }),
+ "GeneratingIndicator": ("GeneratingIndicator", {"label": "Martha cherche des articles…"}, {}),
+ "ChatMessage": ("ChatMessage, Thread, SourceCard, IconDocument", None, {
+   "Conversation": '<Thread style={{ maxWidth: 640 }}><ChatMessage role="student">Je ne sais pas comment commencer ma revue de littérature.</ChatMessage><ChatMessage role="assistant">Commence par regrouper tes sources en trois ou quatre thèmes. Pour chacun, note ce que les auteurs disent, puis là où ils ne sont pas d’accord. C’est ce désaccord qui va justifier ta problématique.</ChatMessage><ChatMessage role="assistant" streaming streamingLabel="Martha prépare un exemple…" /></Thread>',
+   "WithSources": '<Thread style={{ maxWidth: 640 }}><ChatMessage role="assistant" sources={<SourceCard title="Mobile money et inclusion financière en Afrique centrale" authors="Ndiaye, A. et Fotso, J." year={2023} publication="Revue d’économie du développement" url="https://example.org/article" status="verified" icon={<IconDocument size={36} />} />}>Voici un article solide pour ta première partie.</ChatMessage></Thread>',
+ }),
+ "PromptComposer": ("PromptComposer, IconButton, IconDocument", None, {
+   "Default": '<div style={{ maxWidth: 560 }}><PromptComposer tools={<IconButton label="Joindre un document" icon={<IconDocument size={22} />} />} /></div>',
+   "PaidRequest": '<div style={{ maxWidth: 560 }}><PromptComposer cost="500 FCFA" submitLabel="Lancer" /></div>',
+ }),
+ "SourceCard": ("SourceCard, IconDocument", None, {
+   "Statuses": '<div className="sb-stack"><SourceCard title="Mobile money et inclusion financière en Afrique centrale" authors="Ndiaye, A. et Fotso, J." year={2023} publication="Revue d’économie du développement" url="https://example.org/article" status="verified" icon={<IconDocument size={36} />} /><SourceCard title="Épargne informelle et tontines à Douala" authors="Mbarga, P." year={2019} publication="Cahiers africains" url="https://example.org/tontines" status="unreachable" icon={<IconDocument size={36} />} /></div>',
+ }),
+ "CostSummary": ("CostSummary, Dialog, Button", {"cost": 3100, "balanceAfter": 9300}, {
+   "InADialog": '<Dialog title="Lancer la recherche de sources ?" actions={<><Button variant="ghost">Annuler</Button><Button>Lancer – 3 100 FCFA</Button></>}><CostSummary cost={3100} balanceAfter={9300} failurePolicy="Si la recherche échoue, tes crédits ne sont pas débités." /></Dialog>',
+ }),
+ "CreditBalance": ("CreditBalance, IconCredits", None, {
+   "Default": '<CreditBalance amount={12400} icon={<IconCredits size={28} />} />',
+ }),
+ "Card": ("Card, IconPlan, IconDefense", None, {
+   "Default": '<div className="sb-row" style={{ alignItems: "stretch" }}><Card style={{ width: 300 }} icon={<IconPlan size={36} />} title="Ton plan"><p className="m-body-sm" style={{ color: "var(--m-color-text-secondary)" }}>3 parties, 8 sous-parties. Modifié hier.</p></Card><Card style={{ width: 300 }} interactive icon={<IconDefense size={36} />} title="Préparer ta soutenance"><p className="m-body-sm" style={{ color: "var(--m-color-text-secondary)" }}>Entraîne-toi avec les questions du jury.</p></Card></div>',
+ }),
+ "Alert": ("Alert", {"tone": "danger", "title": "La recherche n’a pas abouti.", "children": "Tes crédits n’ont pas été débités. Réessaie dans un instant."}, {
+   "Tones": '<div className="sb-stack"><Alert title="Ton encadrant a commenté ton plan.">Ouvre le chapitre 2 pour voir ses remarques.</Alert><Alert tone="success" title="Chapitre 1 enregistré.">Tu peux passer à la revue de littérature.</Alert><Alert tone="warning" title="2 sources n’ont pas de lien.">Ajoute-les ou retire-les avant d’exporter.</Alert><Alert tone="danger" title="La recherche n’a pas abouti.">Tes crédits n’ont pas été débités. Réessaie dans un instant.</Alert></div>',
+ }),
+ "Toast": ("Toast", {"message": "Plan enregistré.", "actionLabel": "Annuler"}, {}),
+ "Dialog": ("Dialog, Button, TextArea", None, {
+   "BottomSheet": '<div style={{ width: 375, background: "var(--m-color-bg-sunken)", paddingTop: 120 }}><Dialog variant="sheet" title="Démarrer avec Martha" actions={<Button fullWidth size="lg">Proposer un plan</Button>}><TextArea label="Ton sujet" hint="Le sujet, la question que tu te poses, ton terrain." rows={4} /></Dialog></div>',
+   "Destructive": '<Dialog title="Supprimer le chapitre 3 ?" actions={<><Button variant="secondary">Garder</Button><Button variant="danger">Supprimer</Button></>}><p className="m-body-md">Le texte et ses 4 sources seront supprimés. Tu ne pourras pas les récupérer.</p></Dialog>',
+ }),
+ "Tabs": ("Tabs, useState", None, {
+   "Default": '<TabsDemo />',
+ }),
+ "Tooltip": ("Tooltip", {"children": "Exporter en Word ou en PDF"}, {}),
+ "ProgressBar": ("ProgressBar", {"value": 40, "label": "Rédaction"}, {}),
+ "StepProgress": ("StepProgress", {"current": 1}, {
+   "Journey": '<div className="sb-stack"><StepProgress current={0} /><StepProgress current={3} /><StepProgress current={5} /></div>',
+ }),
+ "Avatar": ("Avatar", None, {
+   "All": '<div className="sb-row"><Avatar size="sm" initials="AK" label="Aminata K." /><Avatar initials="AK" label="Aminata K." /><Avatar size="lg" initials="AK" label="Aminata K." /><Avatar kind="martha" /><Avatar kind="martha" size="lg" /></div>',
+ }),
+ "EmptyState": ("EmptyState, Button, IconSearch", None, {
+   "NoSources": '<EmptyState icon={<IconSearch size={72} />} title="Pas encore de sources" text="Lance une recherche à partir de ta problématique. Martha te propose des articles que tu pourras vérifier." action={<Button>Chercher des sources</Button>} />',
+ }),
+ "Skeleton": ("Skeleton", None, {
+   "Lines": '<div className="sb-stack"><Skeleton height={20} width="55%" /><Skeleton height={14} /><Skeleton height={14} width="85%" /></div>',
+ }),
+ "DataTable": ("DataTable, Badge", None, {
+   "Students": '<div data-density="compact" style={{ maxWidth: 720 }}><DataTable rowKey={(r) => r.id} selected={["2"]} columns={[{ key: "name", header: "Étudiant" }, { key: "school", header: "École" }, { key: "step", header: "Étape", render: (r) => <Badge tone={r.step === "Soutenir" ? "success" : "info"}>{r.step}</Badge> }, { key: "credits", header: "Crédits", numeric: true }]} rows={[{ id: "1", name: "Aminata K.", school: "Université de Douala", step: "Rédiger", credits: "12 400 FCFA" }, { id: "2", name: "Junior M.", school: "ESSEC Douala", step: "Chercher", credits: "3 100 FCFA" }, { id: "3", name: "Ibrahim D.", school: "UCAD Dakar", step: "Soutenir", credits: "0 FCFA" }]} /></div>',
+ }),
+ "PageHeader": ("PageHeader, StepBadge, Button, IconSearch", None, {
+   "ToolPage": '<PageHeader breadcrumbs={[{ label: "Cadrer", href: "#" }, { label: "Analyse de titre" }]} eyebrow={<StepBadge index={1} label="Cadrer" />} title="Vérifie ton titre avant d’écrire" description="Martha relève ses points forts et ses points d’attention, puis te propose des reformulations. Gratuit, une vingtaine de secondes." actions={<Button icon={<IconSearch size={20} />}>Analyser un titre</Button>} />',
+   "ListPage": '<PageHeader breadcrumbs={[{ label: "Rédiger", href: "#" }, { label: "Mes documents" }]} title="Mes documents" description="1 document" actions={<><Button variant="secondary">Importer</Button><Button>Nouveau document</Button></>} />',
+ }),
+ "SidebarNav": ("SidebarNav, CreditBalance, Badge, Avatar, IconAssistant, IconSearch, IconPlan, IconDocument, IconCitation, IconStandards, IconDefense, IconMessage, IconCredits, MarthaSymbol", None, {
+   "AppShell": '<div style={{ height: 760, display: "flex", background: "var(--m-color-bg-canvas)" }}><SidebarNav header={<div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 12px 8px" }}><MarthaSymbol size={28} /><strong>Martha</strong></div>} groups={[{ items: [{ label: "Accueil", href: "#accueil", icon: <IconAssistant size={22} />, current: true }, { label: "Mes documents", href: "#docs", icon: <IconDocument size={22} /> }] }, { label: "Cadrer", items: [{ label: "Générateur de sujets", href: "#sujets", icon: <IconPlan size={22} />, badge: <Badge tone="info">Nouveau</Badge> }, { label: "Analyse de titre", href: "#titre", icon: <IconSearch size={22} /> }] }, { label: "Chercher", items: [{ label: "Revue de littérature", href: "#revue", icon: <IconCitation size={22} /> }] }, { label: "Perfectionner", items: [{ label: "Relecture", href: "#relecture", icon: <IconStandards size={22} /> }] }, { label: "Soutenir", items: [{ label: "Soutenance orale", href: "#oral", icon: <IconDefense size={22} /> }] }, { label: "Bientôt", items: [{ label: "Coaching humain", href: "#coaching", icon: <IconMessage size={22} />, disabled: true }] }]} footer={<><CreditBalance amount={12400} icon={<IconCredits size={28} />} /><div style={{ display: "flex", alignItems: "center", gap: 8 }}><Avatar size="sm" initials="SE" label="Serge E." /><span className="m-body-sm">Serge E.</span></div></>} /></div>',
+ }),
+ "BottomNav": ("BottomNav, IconAssistant, IconDocument, IconPlan, IconCommunity", None, {
+   "Mobile": '<div style={{ width: 375, border: "1px solid var(--m-color-border-subtle)" }}><BottomNav items={[{ label: "Accueil", href: "#a", icon: <IconAssistant size={24} />, current: true }, { label: "Documents", href: "#d", icon: <IconDocument size={24} /> }, { label: "Outils", href: "#o", icon: <IconPlan size={24} /> }, { label: "Compte", href: "#c", icon: <IconCommunity size={24} /> }]} /></div>',
+ }),
+ "StepBadge": ("StepBadge", {"label": "Chercher", "index": 2}, {
+   "Journey": '<div className="sb-row"><StepBadge index={1} label="Cadrer" /><StepBadge index={2} label="Chercher" /><StepBadge index={3} label="Enquêter" /><StepBadge index={4} label="Rédiger" /><StepBadge index={5} label="Perfectionner" /><StepBadge index={6} label="Soutenir" /></div>',
+ }),
+ "ChoiceCard": ("ChoiceCard, Badge, IconSearch, IconPlan, IconDocument, IconStandards, IconDefense", None, {
+   "Onboarding": '<fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12, maxWidth: 520 }}><legend className="m-heading-md" style={{ marginBottom: 12 }}>Où en es-tu dans ton mémoire ?</legend><ChoiceCard name="etape" icon={<IconSearch size={36} />} title="Je fais mes recherches" description="Je lis des articles, je construis ma bibliographie" defaultChecked /><ChoiceCard name="etape" icon={<IconPlan size={36} />} title="Je rédige mon plan" description="Je structure ma méthodologie avant d’écrire" /><ChoiceCard name="etape" icon={<IconDocument size={36} />} title="Je suis en pleine rédaction" description="J’écris les chapitres" /><ChoiceCard name="etape" icon={<IconStandards size={36} />} title="Je relis et je corrige" description="Mon mémoire est presque fini" /><ChoiceCard name="etape" icon={<IconDefense size={36} />} title="Je prépare ma soutenance" description="Mémoire déposé, je prépare l’oral" /></fieldset>',
+   "WithCost": '<fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12, maxWidth: 420 }}><legend className="m-heading-sm" style={{ marginBottom: 8 }}>Niveau d’analyse</legend><ChoiceCard name="niveau" title="Rapide" description="Environ 25 phrases testées. Dit s’il y a un risque, sans montrer les sources." cost="Gratuit" /><ChoiceCard name="niveau" title="Complète" description="Chaque paragraphe, sources visibles, correction en un clic." cost="1 crédit par phrase" meta={<Badge tone="success">Conseillé</Badge>} defaultChecked /></fieldset>',
+ }),
+ "FileDropzone": ("FileDropzone, IconDocument", None, {
+   "Default": '<div style={{ maxWidth: 560 }}><FileDropzone icon={<IconDocument size={40} />} hint="Word, PDF, ODT, RTF · 50 Mo max" accept=".docx,.pdf,.odt,.rtf" /></div>',
+   "Error": '<div style={{ maxWidth: 560 }}><FileDropzone icon={<IconDocument size={40} />} hint="Word, PDF, ODT, RTF · 50 Mo max" error="Ce fichier dépasse 50 Mo. Exporte-le en PDF ou coupe-le en deux." /></div>',
+ }),
+ "StepList": ("StepList", None, {
+   "WhatHappensNext": '<div className="m-card" style={{ maxWidth: 340 }}><h3 className="m-card__title" style={{ marginBottom: 12 }}>Ce qui suit</h3><StepList steps={[{ title: "Trouver", text: "articles et thèses pertinents" }, { title: "Lire", text: "méthodes et résultats extraits, sources citées à la page" }, { title: "Synthétiser", text: "comparer les études et les regrouper en thèmes" }, { title: "Rédiger", text: "la synthèse, dans la norme de citation de ton école" }]} /></div>',
+ }),
+ "DocumentCard": ("DocumentCard, Badge, Button", None, {
+   "Resume": '<div style={{ maxWidth: 880 }}><DocumentCard eyebrow="Reprendre" title="Mobile money et épargne des ménages urbains au Cameroun" meta="Économie · Master · modifié il y a 2 h" status={<><Badge>En rédaction</Badge><Badge tone="info">Chapitre 2 sur 5</Badge></>} action={<Button>Ouvrir le document</Button>} shortcuts={<><Button variant="secondary" size="sm" shape="pill">Relire</Button><Button variant="secondary" size="sm" shape="pill">Anti-plagiat</Button><Button variant="secondary" size="sm" shape="pill">Soutenance orale</Button></>} /></div>',
+ }),
+ "StatCard": ("StatCard, IconCredits, IconProgress, IconDocument", None, {
+   "Billing": '<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12, maxWidth: 960 }}><StatCard icon={<IconCredits size={36} />} label="Solde" value="12 400 FCFA" /><StatCard icon={<IconProgress size={36} />} label="Dépensé ce mois" value="3 100 FCFA" hint="1 chapitre rédigé" /><StatCard icon={<IconDocument size={36} />} label="Offre" value="Premium" hint="Renouvelée le 5 janvier" /></div>',
+ }),
+ "ScoreScale": ("ScoreScale", {"value": 82, "label": "Indice d’originalité"}, {
+   "ReadTheIndex": '<div style={{ maxWidth: 360 }}><ScoreScale label="Lire l’indice" /></div>',
+ }),
+ "Kbd": ("Kbd", None, {
+   "InHelpText": '<p className="m-body-md">Écris, puis fais une pause : Martha propose la suite. <Kbd>Tab</Kbd> pour la garder, <Kbd>Échap</Kbd> pour l’ignorer.</p>',
+ }),
+ "Menu": ("Menu, MenuItem, MenuLabel, MenuSeparator, Kbd", None, {
+   "OnSelection": '<div style={{ width: 280 }}><Menu label="Actions sur la sélection"><MenuLabel>Avec Martha</MenuLabel><MenuItem hint="2 crédits">Reformuler</MenuItem><MenuItem hint="2 crédits">Développer</MenuItem><MenuItem hint="1 crédit">Corriger l’orthographe</MenuItem><MenuItem hint="2 crédits">Traduire en anglais</MenuItem><MenuSeparator /><MenuItem hint={<Kbd>⌘ C</Kbd>}>Copier</MenuItem></Menu></div>',
+   "Account": '<div style={{ width: 240 }}><Menu label="Mon compte"><MenuItem>Mon profil</MenuItem><MenuItem>Facturation</MenuItem><MenuItem>Aide</MenuItem><MenuSeparator /><MenuItem tone="danger">Se déconnecter</MenuItem></Menu></div>',
+ }),
+ "CoachMark": ("CoachMark", None, {
+   "Tour": '<div className="sb-row" style={{ alignItems: "flex-start" }}><CoachMark title="Ton document en cours" step={1} total={5}>Reprends là où tu t’es arrêté, ou lance la relecture.</CoachMark><CoachMark title="Tes crédits" step={5} total={5}>Le coût de chaque action s’affiche avant que tu la lances.</CoachMark></div>',
+ }),
+ "ToolTile": ("ToolTile, Badge, IconSearch, IconCitation, IconStandards, IconMessage", None, {
+   "Panel": '<div style={{ maxWidth: 340, display: "grid", gap: 12 }}><span className="m-overline">Chercher</span><div className="m-tool-grid"><ToolTile icon={<IconSearch size={32} />} label="Recherche web" cost="5 crédits" /><ToolTile icon={<IconCitation size={32} />} label="Citations" cost="Gratuit" /><ToolTile icon={<IconStandards size={32} />} label="Vérification des faits" cost="1 crédit par fait" /></div><span className="m-overline">Bientôt</span><div className="m-tool-grid"><ToolTile icon={<IconMessage size={32} />} label="Coaching humain" badge={<Badge>Bientôt</Badge>} disabled /></div></div>',
+ }),
+ "Toolbar": ("Toolbar, ToolbarSeparator, IconButton, IconPlan, IconCitation, IconExport, IconSearch", None, {
+   "Editor": '<Toolbar label="Mise en forme"><IconButton label="Plan" icon={<IconPlan size={22} />} aria-pressed /><IconButton label="Insérer une citation" icon={<IconCitation size={22} />} /><ToolbarSeparator /><IconButton label="Rechercher dans le document" icon={<IconSearch size={22} />} /><IconButton label="Exporter" icon={<IconExport size={22} />} /></Toolbar>',
+ }),
+}
+
+def md(c):
+    L = [c.get("purpose", "")]
+    if c.get("whenToUse"): L += ["", "**When to use**", ""] + [f"- {x}" for x in c["whenToUse"]]
+    if c.get("whenNotToUse"): L += ["", "**When not to use**", ""] + [f"- {x}" for x in c["whenNotToUse"]]
+    if c.get("content"): L += ["", "**UI copy (French)**", ""] + [f"- {x}" for x in c["content"]]
+    if c.get("a11y"): L += ["", "**Accessibility**", ""] + [f"- {x}" for x in c["a11y"]]
+    L += ["", f"CSS: `{c['class']}` · Figma: {c['figma']}"]
+    return "\n".join(L)
+
+made = []
+for c in manifest["components"]:
+    n = c["name"]
+    imports, args, extra = S[n]
+    names = [x.strip() for x in imports.split(",")]
+    react_hooks = [x for x in names if x == "useState"]
+    lib = [x for x in names if x != "useState"]
+    lines = ["// Generated by scripts/gen_stories.py — edit the script, not this file.",
+             'import type { Meta, StoryObj } from "@storybook/react";']
+    if react_hooks: lines.append(f'import {{ {", ".join(react_hooks)} }} from "react";')
+    lines.append(f'import {{ {", ".join(lib)} }} from "../index";')
+    lines.append("")
+    if n == "Tabs":
+        lines += ['function TabsDemo() {', '  const [v, setV] = useState("plan");',
+                  '  return <Tabs label="Ton mémoire" value={v} onChange={setV} items={[{ value: "sujet", label: "Sujet" }, { value: "plan", label: "Plan" }, { value: "redaction", label: "Rédaction" }, { value: "sources", label: "Sources" }]} />;', '}', ""]
+    lines += ["const meta = {",
+              f'  title: "{GROUP[c["category"]]}/{n}",',
+              f"  component: {n},",
+              '  tags: ["autodocs"],',
+              f"  parameters: {{ docs: {{ description: {{ component: {json.dumps(md(c), ensure_ascii=False)} }} }} }},",
+              f"}} satisfies Meta<typeof {n}>;", "", "export default meta;", f"type Story = StoryObj<typeof meta>;", ""]
+    if args is not None:
+        lines.append(f"export const Playground: Story = {{ args: {json.dumps(args, ensure_ascii=False)} }};")
+    for sname, body in extra.items():
+        argdef = " args: {} as never,"
+        lines.append(f"export const {sname}: Story = {{{argdef} render: () => ({body}) }};")
+    open(os.path.join(OUT, f"{n}.stories.tsx"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    made.append(n)
+print(f"{len(made)} story files")

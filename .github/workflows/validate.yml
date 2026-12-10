@@ -8,10 +8,21 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - name: Rebuild tokens and CSS
-        run: python3 scripts/build.py
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+      - name: Rebuild tokens, CSS and stories
+        run: |
+          python3 scripts/build.py
+          python3 scripts/gen_stories.py
       - name: Fail if generated files are out of date
-        run: git diff --exit-code -- tokens build
-      - name: Validate
+        run: git diff --exit-code -- tokens build react/stories
+      - name: Validate (tokens, CSS, contrast, manifest, React, stories)
         run: node scripts/validate.mjs
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build React library
+        run: npx tsup
+      - name: Build Storybook
+        run: npx storybook build -o storybook-static --quiet
+      - uses: actions/upload-artifact@v4
+        with: { name: storybook, path: storybook-static, retention-days: 14 }

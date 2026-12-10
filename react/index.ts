@@ -1,0 +1,51 @@
+// Martha Design System — React components.
+// Styles: import "@martha/design-system/styles.css" once at the root of the app,
+// then set data-theme ("light" | "dark") and data-density ("comfortable" | "compact") on <html>.
+
+export { Button, IconButton, Tag } from "./components/actions";
+export type { ButtonProps, ButtonVariant, ButtonSize, IconButtonProps, TagProps } from "./components/actions";
+
+export { TextField, TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
+export type { TextFieldProps, TextAreaProps, SelectProps, SelectOption, CheckboxProps, RadioProps, SwitchProps } from "./components/fields";
+
+export { ProvenanceMark, Passage, GeneratingIndicator, GeneratingStar, ChatMessage, Thread, PromptComposer, SourceCard } from "./components/ai";
+export type { ProvenanceMarkProps, ProvenanceSource, PassageProps, GeneratingIndicatorProps, ChatMessageProps, PromptComposerProps, SourceCardProps, SourceStatus } from "./components/ai";
+
+export { CostSummary, CreditBalance, formatFCFA } from "./components/commerce";
+export type { CostSummaryProps, CreditBalanceProps } from "./components/commerce";
+
+export { Alert, Toast, EmptyState, Skeleton } from "./components/feedback";
+export type { AlertProps, AlertTone, ToastProps, EmptyStateProps, SkeletonProps } from "./components/feedback";
+
+export { Dialog, Tooltip } from "./components/overlay";
+export type { DialogProps } from "./components/overlay";
+
+export { Tabs } from "./components/navigation";
+export type { TabsProps, TabItem } from "./components/navigation";
+
+export { ProgressBar, StepProgress, DEFAULT_STEPS } from "./components/progress";
+export type { ProgressBarProps, StepProgressProps } from "./components/progress";
+
+export { Badge, Avatar } from "./components/display";
+export type { BadgeProps, BadgeTone, AvatarProps } from "./components/display";
+
+export { Card } from "./components/layout";
+export type { CardProps } from "./components/layout";
+
+export { DataTable } from "./components/data";
+export type { DataTableProps, DataTableColumn } from "./components/data";
+
+export { PageHeader, SidebarNav, BottomNav, StepBadge } from "./components/shell";
+export type { PageHeaderProps, Crumb, SidebarNavProps, NavGroup, NavItem, BottomNavProps, StepBadgeProps } from "./components/shell";
+
+export { ChoiceCard, FileDropzone } from "./components/choice";
+export type { ChoiceCardProps, FileDropzoneProps } from "./components/choice";
+
+export { StepList, DocumentCard, StatCard, ScoreScale, Kbd, DEFAULT_BANDS } from "./components/content";
+export type { StepListProps, DocumentCardProps, StatCardProps, ScoreScaleProps, ScoreBand } from "./components/content";
+
+export { Menu, MenuItem, MenuLabel, MenuSeparator, CoachMark, ToolTile, Toolbar, ToolbarSeparator } from "./components/menu";
+export type { MenuProps, MenuItemProps, CoachMarkProps, ToolTileProps, ToolbarProps } from "./components/menu";
+
+export * from "./icons";
+export { cx } from "./cx";

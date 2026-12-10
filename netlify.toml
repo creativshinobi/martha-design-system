@@ -1,0 +1,9 @@
+# Free hosting of Storybook on Netlify, with a preview URL on every pull request.
+# Netlify reads this file when you connect the GitHub repository (works with private repos on the free plan).
+[build]
+  command = "npm ci && python3 scripts/build.py && npx storybook build -o storybook-static --quiet"
+  publish = "storybook-static"
+
+[build.environment]
+  NODE_VERSION = "20"
+  PYTHON_VERSION = "3.12"

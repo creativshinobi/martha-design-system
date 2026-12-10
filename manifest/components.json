@@ -1,16 +1,29 @@
 {
   "$schema": "./components.schema.json",
   "system": "Martha Design System",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "docsLanguage": "en",
   "uiCopyLanguage": "fr",
-  "platforms": ["web", "mobile", "admin"],
+  "platforms": [
+    "web",
+    "mobile",
+    "admin"
+  ],
   "tokens": {
     "primitives": "tokens/primitives.tokens.json",
     "typography": "tokens/typography.tokens.json",
-    "themes": { "light": "tokens/semantic.light.tokens.json", "dark": "tokens/semantic.dark.tokens.json" },
-    "density": { "comfortable": "tokens/density.comfortable.tokens.json", "compact": "tokens/density.compact.tokens.json" },
-    "css": ["build/martha.css", "build/components.css"]
+    "themes": {
+      "light": "tokens/semantic.light.tokens.json",
+      "dark": "tokens/semantic.dark.tokens.json"
+    },
+    "density": {
+      "comfortable": "tokens/density.comfortable.tokens.json",
+      "compact": "tokens/density.compact.tokens.json"
+    },
+    "css": [
+      "build/martha.css",
+      "build/components.css"
+    ]
   },
   "components": [
     {
@@ -20,20 +33,96 @@
       "figma": "Button",
       "class": "m-btn",
       "purpose": "Trigger an action.",
-      "whenToUse": ["Complete a step", "Start a paid generation after CostSummary", "Open a dialog"],
-      "whenNotToUse": ["Navigate to another page (use a link)", "Show more than one primary action on the same screen"],
-      "props": [
-        { "name": "variant", "type": "enum", "values": ["primary", "secondary", "ghost", "danger"], "default": "primary", "description": "primary = tangerine, only one per screen. danger is reserved for irreversible actions." },
-        { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "md = 44 px (touch target). lg for the mobile CTA at the bottom of the screen." },
-        { "name": "fullWidth", "type": "boolean", "default": false, "attr": "data-full" },
-        { "name": "loading", "type": "boolean", "default": false, "attr": "data-loading", "description": "Replaces the icon with GeneratingIndicator; the label stays visible." },
-        { "name": "disabled", "type": "boolean", "default": false },
-        { "name": "icon", "type": "slot", "description": "20 px Martha icon, before the label." }
+      "whenToUse": [
+        "Complete a step",
+        "Start a paid generation after CostSummary",
+        "Open a dialog"
       ],
-      "tokens": ["color.action.primary.*", "color.action.secondary.*", "color.action.danger.*", "radius.md", "control.height-*", "typography.label-md"],
-      "a11y": ["Text on tangerine is always ink (4.84:1). Never white (3.3:1).", "Icon-only button: aria-label required.", "Loading state: aria-busy=\"true\"."],
-      "content": ["Infinitive or first-person verb: « Continuer mon mémoire », not « Terminer ».", "If the action costs credits, the price is in the label: « Continuer – 3 100 FCFA »."],
-      "example": "<button class=\"m-btn\" data-variant=\"primary\">Continuer mon mémoire</button>"
+      "whenNotToUse": [
+        "Navigate to another page (use a link)",
+        "Show more than one primary action on the same screen"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ],
+          "default": "primary",
+          "description": "primary = tangerine, only one per screen. danger is reserved for irreversible actions."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "description": "md = 44 px (touch target). lg for the mobile CTA at the bottom of the screen."
+        },
+        {
+          "name": "shape",
+          "type": "enum",
+          "values": [
+            "default",
+            "pill"
+          ],
+          "default": "default",
+          "attr": "data-shape",
+          "description": "pill = fully rounded, for shortcut rows under a document (« Relire », « Anti-plagiat »)."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": false,
+          "attr": "data-full"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false,
+          "attr": "data-loading",
+          "description": "Replaces the icon with GeneratingIndicator; the label stays visible."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "icon",
+          "type": "slot",
+          "description": "20 px Martha icon, before the label."
+        }
+      ],
+      "tokens": [
+        "color.action.primary.*",
+        "color.action.secondary.*",
+        "color.action.danger.*",
+        "radius.md",
+        "control.height-*",
+        "typography.label-md"
+      ],
+      "a11y": [
+        "Text on tangerine is always ink (4.84:1). Never white (3.3:1).",
+        "Icon-only button: aria-label required.",
+        "Loading state: aria-busy=\"true\"."
+      ],
+      "content": [
+        "Infinitive or first-person verb: « Continuer mon mémoire », not « Terminer ».",
+        "If the action costs credits, the price is in the label: « Continuer – 3 100 FCFA »."
+      ],
+      "example": "<button class=\"m-btn\" data-variant=\"primary\">Continuer mon mémoire</button>",
+      "react": {
+        "import": "import { Button } from \"@martha/design-system\";",
+        "story": "react/stories/Button.stories.tsx"
+      }
     },
     {
       "name": "IconButton",
@@ -42,12 +131,41 @@
       "figma": "Icon button",
       "class": "m-icon-btn",
       "purpose": "Compact secondary action shown as an icon.",
-      "whenToUse": ["Editor toolbars", "Closing a dialog"],
-      "whenNotToUse": ["Primary action", "Action whose icon is not universally understood"],
-      "props": [{ "name": "label", "type": "string", "required": true, "attr": "aria-label" }, { "name": "icon", "type": "icon", "required": true }],
-      "tokens": ["color.bg.hover", "color.text.primary", "control.height-md"],
-      "a11y": ["aria-label required", "44×44 hit area even though the icon is 22 px"],
-      "example": "<button class=\"m-icon-btn\" aria-label=\"Fermer\">…</button>"
+      "whenToUse": [
+        "Editor toolbars",
+        "Closing a dialog"
+      ],
+      "whenNotToUse": [
+        "Primary action",
+        "Action whose icon is not universally understood"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "attr": "aria-label"
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "required": true
+        }
+      ],
+      "tokens": [
+        "color.bg.hover",
+        "color.text.primary",
+        "control.height-md"
+      ],
+      "a11y": [
+        "aria-label required",
+        "44×44 hit area even though the icon is 22 px"
+      ],
+      "example": "<button class=\"m-icon-btn\" aria-label=\"Fermer\">…</button>",
+      "react": {
+        "import": "import { IconButton } from \"@martha/design-system\";",
+        "story": "react/stories/IconButton.stories.tsx"
+      }
     },
     {
       "name": "TextField",
@@ -57,16 +175,55 @@
       "class": "m-field",
       "purpose": "Single-line text input.",
       "props": [
-        { "name": "label", "type": "string", "required": true },
-        { "name": "hint", "type": "string" },
-        { "name": "error", "type": "string", "description": "Replaces the hint; sets data-invalid on .m-field." },
-        { "name": "placeholder", "type": "string", "description": "An example, never an instruction." },
-        { "name": "maxLength", "type": "number", "description": "Shows a counter to the right of the hint." }
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Replaces the hint; sets data-invalid on .m-field."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "An example, never an instruction."
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "description": "Shows a counter to the right of the hint."
+        },
+        {
+          "name": "icon",
+          "type": "slot",
+          "description": "20 px decorative icon before the text, e.g. search. Wraps the input in .m-field__wrap."
+        }
       ],
-      "tokens": ["color.bg.surface", "color.border.default", "color.border.focus", "color.feedback.danger.*", "radius.md"],
-      "a11y": ["<label for> always visible, never replaced by the placeholder.", "Error linked with aria-describedby + aria-invalid."],
-      "content": ["Error message = what happened + what to do: « Ton titre fait 240 caractères. Raccourcis-le sous 180. »"],
-      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"t\">Titre du mémoire</label><input id=\"t\" class=\"m-field__control\"><span class=\"m-field__hint\">Une phrase, 180 caractères max.</span></div>"
+      "tokens": [
+        "color.bg.surface",
+        "color.border.default",
+        "color.border.focus",
+        "color.feedback.danger.*",
+        "radius.md"
+      ],
+      "a11y": [
+        "<label for> always visible, never replaced by the placeholder.",
+        "Error linked with aria-describedby + aria-invalid."
+      ],
+      "content": [
+        "Error message = what happened + what to do: « Ton titre fait 240 caractères. Raccourcis-le sous 180. »"
+      ],
+      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"t\">Titre du mémoire</label><input id=\"t\" class=\"m-field__control\"><span class=\"m-field__hint\">Une phrase, 180 caractères max.</span></div>",
+      "react": {
+        "import": "import { TextField } from \"@martha/design-system\";",
+        "story": "react/stories/TextField.stories.tsx"
+      }
     },
     {
       "name": "TextArea",
@@ -75,9 +232,30 @@
       "figma": "Text area",
       "class": "m-field (textarea.m-field__control)",
       "purpose": "Multi-line text input.",
-      "props": [{ "name": "label", "type": "string", "required": true }, { "name": "rows", "type": "number", "default": 4 }, { "name": "maxLength", "type": "number" }],
-      "tokens": ["see TextField"],
-      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"p\">Ta problématique</label><textarea id=\"p\" class=\"m-field__control\"></textarea></div>"
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": 4
+        },
+        {
+          "name": "maxLength",
+          "type": "number"
+        }
+      ],
+      "tokens": [
+        "see TextField"
+      ],
+      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"p\">Ta problématique</label><textarea id=\"p\" class=\"m-field__control\"></textarea></div>",
+      "react": {
+        "import": "import { TextArea } from \"@martha/design-system\";",
+        "story": "react/stories/TextArea.stories.tsx"
+      }
     },
     {
       "name": "Select",
@@ -86,9 +264,27 @@
       "figma": "Select",
       "class": "m-field (select.m-field__control)",
       "purpose": "Pick one option from a list of 5 to 15 items.",
-      "whenNotToUse": ["Fewer than 5 options: RadioGroup", "More than 15: Combobox with search"],
-      "props": [{ "name": "label", "type": "string", "required": true }, { "name": "options", "type": "array<{value,label}>", "required": true }],
-      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"n\">Norme de citation</label><select id=\"n\" class=\"m-field__control\"><option>APA 7</option></select></div>"
+      "whenNotToUse": [
+        "Fewer than 5 options: RadioGroup",
+        "More than 15: Combobox with search"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "array<{value,label}>",
+          "required": true
+        }
+      ],
+      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"n\">Norme de citation</label><select id=\"n\" class=\"m-field__control\"><option>APA 7</option></select></div>",
+      "react": {
+        "import": "import { Select } from \"@martha/design-system\";",
+        "story": "react/stories/Select.stories.tsx"
+      }
     },
     {
       "name": "Checkbox",
@@ -97,10 +293,31 @@
       "figma": "Checkbox",
       "class": "m-check",
       "purpose": "Toggle an independent option inside a form.",
-      "props": [{ "name": "checked", "type": "boolean", "default": false }, { "name": "label", "type": "string", "required": true }],
-      "tokens": ["color.progress.fill", "color.border.strong", "radius.xs"],
-      "a11y": ["The native input stays in the DOM (visually hidden)."],
-      "example": "<label class=\"m-check\"><input type=\"checkbox\"><span class=\"m-check__box\"></span>J'ai vérifié mes sources</label>"
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "tokens": [
+        "color.progress.fill",
+        "color.border.strong",
+        "radius.xs"
+      ],
+      "a11y": [
+        "The native input stays in the DOM (visually hidden)."
+      ],
+      "example": "<label class=\"m-check\"><input type=\"checkbox\"><span class=\"m-check__box\"></span>J'ai vérifié mes sources</label>",
+      "react": {
+        "import": "import { Checkbox } from \"@martha/design-system\";",
+        "story": "react/stories/Checkbox.stories.tsx"
+      }
     },
     {
       "name": "Radio",
@@ -109,9 +326,26 @@
       "figma": "Radio",
       "class": "m-check[data-type=radio]",
       "purpose": "Pick one option among 2 to 4.",
-      "props": [{ "name": "name", "type": "string", "required": true }, { "name": "label", "type": "string", "required": true }],
-      "a11y": ["Group inside a <fieldset> with a <legend>."],
-      "example": "<label class=\"m-check\" data-type=\"radio\"><input type=\"radio\" name=\"niv\"><span class=\"m-check__box\"></span>Master</label>"
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "a11y": [
+        "Group inside a <fieldset> with a <legend>."
+      ],
+      "example": "<label class=\"m-check\" data-type=\"radio\"><input type=\"radio\" name=\"niv\"><span class=\"m-check__box\"></span>Master</label>",
+      "react": {
+        "import": "import { Radio } from \"@martha/design-system\";",
+        "story": "react/stories/Radio.stories.tsx"
+      }
     },
     {
       "name": "Switch",
@@ -120,10 +354,29 @@
       "figma": "Switch",
       "class": "m-switch",
       "purpose": "Turn on a setting that takes effect immediately.",
-      "whenNotToUse": ["A choice that needs a form submission: Checkbox"],
-      "props": [{ "name": "checked", "type": "boolean", "default": false }, { "name": "label", "type": "string", "required": true }],
-      "a11y": ["role=\"switch\" and aria-checked on the input."],
-      "example": "<label class=\"m-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"m-switch__track\"></span>Me rappeler chaque soir</label>"
+      "whenNotToUse": [
+        "A choice that needs a form submission: Checkbox"
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "a11y": [
+        "role=\"switch\" and aria-checked on the input."
+      ],
+      "example": "<label class=\"m-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"m-switch__track\"></span>Me rappeler chaque soir</label>",
+      "react": {
+        "import": "import { Switch } from \"@martha/design-system\";",
+        "story": "react/stories/Switch.stories.tsx"
+      }
     },
     {
       "name": "Badge",
@@ -132,10 +385,35 @@
       "figma": "Badge",
       "class": "m-badge",
       "purpose": "Non-interactive status or category.",
-      "props": [{ "name": "tone", "type": "enum", "values": ["neutral", "ai", "author", "success", "warning", "danger", "info"], "default": "neutral" }],
-      "tokens": ["color.ai.*", "color.author.*", "color.feedback.*"],
-      "content": ["1 to 3 words. No full stop."],
-      "example": "<span class=\"m-badge\" data-tone=\"success\">Source vérifiée</span>"
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "neutral",
+            "ai",
+            "author",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral"
+        }
+      ],
+      "tokens": [
+        "color.ai.*",
+        "color.author.*",
+        "color.feedback.*"
+      ],
+      "content": [
+        "1 to 3 words. No full stop."
+      ],
+      "example": "<span class=\"m-badge\" data-tone=\"success\">Source vérifiée</span>",
+      "react": {
+        "import": "import { Badge } from \"@martha/design-system\";",
+        "story": "react/stories/Badge.stories.tsx"
+      }
     },
     {
       "name": "Tag",
@@ -144,8 +422,19 @@
       "figma": "Tag",
       "class": "m-tag",
       "purpose": "Selectable filter.",
-      "props": [{ "name": "pressed", "type": "boolean", "default": false, "attr": "aria-pressed" }],
-      "example": "<button class=\"m-tag\" aria-pressed=\"true\">Articles</button>"
+      "props": [
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-pressed"
+        }
+      ],
+      "example": "<button class=\"m-tag\" aria-pressed=\"true\">Articles</button>",
+      "react": {
+        "import": "import { Tag } from \"@martha/design-system\";",
+        "story": "react/stories/Tag.stories.tsx"
+      }
     },
     {
       "name": "ProvenanceMark",
@@ -154,13 +443,44 @@
       "figma": "Provenance",
       "class": "m-provenance / m-passage",
       "purpose": "Shows who wrote what. Expresses the Authenticity value: the student stays the author.",
-      "whenToUse": ["Under every Martha message", "In the editor, on any passage suggested or rephrased by the AI", "In the export meant for the supervisor"],
-      "whenNotToUse": ["Never hide the AI mark, even if the student asks"],
-      "props": [{ "name": "source", "type": "enum", "values": ["author", "ai", "mixed"], "default": "author", "attr": "data-source" }],
-      "tokens": ["color.ai.*", "color.author.*"],
-      "content": ["author: « Écrit par toi »", "ai: « Proposé par Martha »", "mixed: « Reformulé avec Martha »"],
-      "a11y": ["Colour is never the only signal: the text label is required."],
-      "example": "<span class=\"m-provenance\" data-source=\"ai\">Proposé par Martha</span>"
+      "whenToUse": [
+        "Under every Martha message",
+        "In the editor, on any passage suggested or rephrased by the AI",
+        "In the export meant for the supervisor"
+      ],
+      "whenNotToUse": [
+        "Never hide the AI mark, even if the student asks"
+      ],
+      "props": [
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "author",
+            "ai",
+            "mixed"
+          ],
+          "default": "author",
+          "attr": "data-source"
+        }
+      ],
+      "tokens": [
+        "color.ai.*",
+        "color.author.*"
+      ],
+      "content": [
+        "author: « Écrit par toi »",
+        "ai: « Proposé par Martha »",
+        "mixed: « Reformulé avec Martha »"
+      ],
+      "a11y": [
+        "Colour is never the only signal: the text label is required."
+      ],
+      "example": "<span class=\"m-provenance\" data-source=\"ai\">Proposé par Martha</span>",
+      "react": {
+        "import": "import { ProvenanceMark } from \"@martha/design-system\";",
+        "story": "react/stories/ProvenanceMark.stories.tsx"
+      }
     },
     {
       "name": "GeneratingIndicator",
@@ -169,10 +489,25 @@
       "figma": "Generating",
       "class": "m-generating",
       "purpose": "Shows that Martha is working. The star (Support · AI) twinkles.",
-      "props": [{ "name": "label", "type": "string", "default": "Martha cherche…" }],
-      "a11y": ["role=\"status\" aria-live=\"polite\"", "Animation stopped under prefers-reduced-motion"],
-      "content": ["Say what is happening: « Martha cherche des articles… », not « Chargement… »"],
-      "example": "<span class=\"m-generating\" role=\"status\"><span class=\"m-generating__star\"></span>Martha cherche des articles…</span>"
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Martha cherche…"
+        }
+      ],
+      "a11y": [
+        "role=\"status\" aria-live=\"polite\"",
+        "Animation stopped under prefers-reduced-motion"
+      ],
+      "content": [
+        "Say what is happening: « Martha cherche des articles… », not « Chargement… »"
+      ],
+      "example": "<span class=\"m-generating\" role=\"status\"><span class=\"m-generating__star\"></span>Martha cherche des articles…</span>",
+      "react": {
+        "import": "import { GeneratingIndicator } from \"@martha/design-system\";",
+        "story": "react/stories/GeneratingIndicator.stories.tsx"
+      }
     },
     {
       "name": "ChatMessage",
@@ -182,14 +517,47 @@
       "class": "m-msg",
       "purpose": "One turn of the conversation between the student and Martha.",
       "props": [
-        { "name": "role", "type": "enum", "values": ["assistant", "student"], "required": true, "attr": "data-role" },
-        { "name": "streaming", "type": "boolean", "default": false, "description": "Shows GeneratingIndicator while the answer streams in." },
-        { "name": "sources", "type": "array<SourceCard>", "description": "Cited sources, shown under the bubble." }
+        {
+          "name": "role",
+          "type": "enum",
+          "values": [
+            "assistant",
+            "student"
+          ],
+          "required": true,
+          "attr": "data-role"
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "default": false,
+          "description": "Shows GeneratingIndicator while the answer streams in."
+        },
+        {
+          "name": "sources",
+          "type": "array<SourceCard>",
+          "description": "Cited sources, shown under the bubble."
+        }
       ],
-      "tokens": ["color.bg.surface", "color.author.bg", "radius.lg", "radius.xs"],
-      "anatomy": ["avatar (Martha = ink star on sun)", "bubble", "meta: ProvenanceMark + actions"],
-      "content": ["Martha uses « tu », explains the method, encourages without promising a grade."],
-      "example": "<div class=\"m-msg\" data-role=\"assistant\"><span class=\"m-avatar\" data-kind=\"martha\"><span class=\"m-avatar__star\"></span></span><div><div class=\"m-msg__bubble\">…</div><div class=\"m-msg__meta\"><span class=\"m-provenance\" data-source=\"ai\">Proposé par Martha</span></div></div></div>"
+      "tokens": [
+        "color.bg.surface",
+        "color.author.bg",
+        "radius.lg",
+        "radius.xs"
+      ],
+      "anatomy": [
+        "avatar (Martha = ink star on sun)",
+        "bubble",
+        "meta: ProvenanceMark + actions"
+      ],
+      "content": [
+        "Martha uses « tu », explains the method, encourages without promising a grade."
+      ],
+      "example": "<div class=\"m-msg\" data-role=\"assistant\"><span class=\"m-avatar\" data-kind=\"martha\"><span class=\"m-avatar__star\"></span></span><div><div class=\"m-msg__bubble\">…</div><div class=\"m-msg__meta\"><span class=\"m-provenance\" data-source=\"ai\">Proposé par Martha</span></div></div></div>",
+      "react": {
+        "import": "import { ChatMessage } from \"@martha/design-system\";",
+        "story": "react/stories/ChatMessage.stories.tsx"
+      }
     },
     {
       "name": "PromptComposer",
@@ -198,9 +566,26 @@
       "figma": "Composer",
       "class": "m-composer",
       "purpose": "Where the student writes to Martha.",
-      "props": [{ "name": "placeholder", "type": "string", "default": "Pose ta question sur ton mémoire…" }, { "name": "cost", "type": "number", "description": "If the request costs credits, the amount appears in the button." }],
-      "a11y": ["Enter = send, Shift+Enter = new line. Documented through aria-describedby."],
-      "example": "<div class=\"m-composer\"><textarea aria-label=\"Message à Martha\"></textarea><div class=\"m-composer__bar\"><button class=\"m-btn\" data-size=\"sm\">Envoyer</button></div></div>"
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "Pose ta question sur ton mémoire…"
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "description": "If the request costs credits, the amount appears in the button."
+        }
+      ],
+      "a11y": [
+        "Enter = send, Shift+Enter = new line. Documented through aria-describedby."
+      ],
+      "example": "<div class=\"m-composer\"><textarea aria-label=\"Message à Martha\"></textarea><div class=\"m-composer__bar\"><button class=\"m-btn\" data-size=\"sm\">Envoyer</button></div></div>",
+      "react": {
+        "import": "import { PromptComposer } from \"@martha/design-system\";",
+        "story": "react/stories/PromptComposer.stories.tsx"
+      }
     },
     {
       "name": "SourceCard",
@@ -210,14 +595,47 @@
       "class": "m-source",
       "purpose": "A source suggested by Martha that the student can check and show their supervisor. Rigor value.",
       "props": [
-        { "name": "title", "type": "string", "required": true },
-        { "name": "authors", "type": "string", "required": true },
-        { "name": "year", "type": "number", "required": true },
-        { "name": "url", "type": "url", "required": true, "description": "Never a source without a verifiable link." },
-        { "name": "status", "type": "enum", "values": ["verified", "unverified", "unreachable"], "default": "unverified" }
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "authors",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "url",
+          "required": true,
+          "description": "Never a source without a verifiable link."
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "verified",
+            "unverified",
+            "unreachable"
+          ],
+          "default": "unverified"
+        }
       ],
-      "content": ["verified: « Source vérifiée »", "unreachable: « Lien inaccessible. Vérifie avant de citer. »"],
-      "example": "<article class=\"m-source\">…</article>"
+      "content": [
+        "verified: « Source vérifiée »",
+        "unreachable: « Lien inaccessible. Vérifie avant de citer. »"
+      ],
+      "example": "<article class=\"m-source\">…</article>",
+      "react": {
+        "import": "import { SourceCard } from \"@martha/design-system\";",
+        "story": "react/stories/SourceCard.stories.tsx"
+      }
     },
     {
       "name": "CostSummary",
@@ -226,10 +644,34 @@
       "figma": "Cost summary",
       "class": "m-cost",
       "purpose": "Before a paid action: the cost, the remaining balance, and what happens if it fails (voice rule #3).",
-      "whenToUse": ["Always, before any action that spends credits"],
-      "props": [{ "name": "cost", "type": "money", "required": true }, { "name": "balanceAfter", "type": "money", "required": true }, { "name": "failurePolicy", "type": "string", "default": "Si ça échoue, tes crédits ne sont pas débités." }],
-      "content": ["Amounts in FCFA, non-breaking space before the unit: « 3 100 FCFA »."],
-      "example": "<div class=\"m-cost\"><div class=\"m-cost__row\"><span>Coût</span><strong>3 100 FCFA</strong></div>…</div>"
+      "whenToUse": [
+        "Always, before any action that spends credits"
+      ],
+      "props": [
+        {
+          "name": "cost",
+          "type": "money",
+          "required": true
+        },
+        {
+          "name": "balanceAfter",
+          "type": "money",
+          "required": true
+        },
+        {
+          "name": "failurePolicy",
+          "type": "string",
+          "default": "Si ça échoue, tes crédits ne sont pas débités."
+        }
+      ],
+      "content": [
+        "Amounts in FCFA, non-breaking space before the unit: « 3 100 FCFA »."
+      ],
+      "example": "<div class=\"m-cost\"><div class=\"m-cost__row\"><span>Coût</span><strong>3 100 FCFA</strong></div>…</div>",
+      "react": {
+        "import": "import { CostSummary } from \"@martha/design-system\";",
+        "story": "react/stories/CostSummary.stories.tsx"
+      }
     },
     {
       "name": "CreditBalance",
@@ -238,8 +680,18 @@
       "figma": "Credit balance",
       "class": "m-credits",
       "purpose": "The student's remaining credits.",
-      "props": [{ "name": "amount", "type": "money", "required": true }],
-      "example": "<span class=\"m-credits\"><img src=\"assets/icons/credits.svg\" alt=\"\">12 400 FCFA</span>"
+      "props": [
+        {
+          "name": "amount",
+          "type": "money",
+          "required": true
+        }
+      ],
+      "example": "<span class=\"m-credits\"><img src=\"assets/icons/credits.svg\" alt=\"\">12 400 FCFA</span>",
+      "react": {
+        "import": "import { CreditBalance } from \"@martha/design-system\";",
+        "story": "react/stories/CreditBalance.stories.tsx"
+      }
     },
     {
       "name": "Card",
@@ -248,10 +700,27 @@
       "figma": "Card",
       "class": "m-card",
       "purpose": "Groups related content on a surface.",
-      "props": [{ "name": "interactive", "type": "boolean", "default": false, "attr": "data-interactive" }],
-      "tokens": ["color.bg.surface", "color.border.subtle", "radius.lg"],
-      "a11y": ["Interactive card = a single link/button covering the card, no nested clicks."],
-      "example": "<div class=\"m-card\"><h3 class=\"m-card__title\">Chapitre 2</h3>…</div>"
+      "props": [
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "default": false,
+          "attr": "data-interactive"
+        }
+      ],
+      "tokens": [
+        "color.bg.surface",
+        "color.border.subtle",
+        "radius.lg"
+      ],
+      "a11y": [
+        "Interactive card = a single link/button covering the card, no nested clicks."
+      ],
+      "example": "<div class=\"m-card\"><h3 class=\"m-card__title\">Chapitre 2</h3>…</div>",
+      "react": {
+        "import": "import { Card } from \"@martha/design-system\";",
+        "story": "react/stories/Card.stories.tsx"
+      }
     },
     {
       "name": "Alert",
@@ -260,10 +729,35 @@
       "figma": "Alert",
       "class": "m-alert",
       "purpose": "A message that stays on screen until the situation changes.",
-      "props": [{ "name": "tone", "type": "enum", "values": ["info", "success", "warning", "danger"], "default": "info" }, { "name": "title", "type": "string" }],
-      "content": ["Say what happened, then what comes next: « La recherche n'a pas abouti. Tes crédits n'ont pas été débités. Réessaie dans un instant. »", "Never « Une erreur est survenue. »"],
-      "a11y": ["danger and warning: role=\"alert\". info and success: role=\"status\"."],
-      "example": "<div class=\"m-alert\" data-tone=\"danger\" role=\"alert\"><span class=\"m-alert__icon\"></span><div><strong class=\"m-alert__title\">La recherche n'a pas abouti.</strong>Tes crédits n'ont pas été débités.</div></div>"
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "info"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ],
+      "content": [
+        "Say what happened, then what comes next: « La recherche n'a pas abouti. Tes crédits n'ont pas été débités. Réessaie dans un instant. »",
+        "Never « Une erreur est survenue. »"
+      ],
+      "a11y": [
+        "danger and warning: role=\"alert\". info and success: role=\"status\"."
+      ],
+      "example": "<div class=\"m-alert\" data-tone=\"danger\" role=\"alert\"><span class=\"m-alert__icon\"></span><div><strong class=\"m-alert__title\">La recherche n'a pas abouti.</strong>Tes crédits n'ont pas été débités.</div></div>",
+      "react": {
+        "import": "import { Alert } from \"@martha/design-system\";",
+        "story": "react/stories/Alert.stories.tsx"
+      }
     },
     {
       "name": "Toast",
@@ -272,9 +766,27 @@
       "figma": "Toast",
       "class": "m-toast",
       "purpose": "Short confirmation of an action (5 s), optionally undoable.",
-      "whenNotToUse": ["Blocking error: Alert", "Information to keep: Alert"],
-      "props": [{ "name": "message", "type": "string", "required": true }, { "name": "action", "type": "string", "description": "E.g. « Annuler »" }],
-      "example": "<div class=\"m-toast\" role=\"status\">Plan enregistré.<button class=\"m-toast__action\">Annuler</button></div>"
+      "whenNotToUse": [
+        "Blocking error: Alert",
+        "Information to keep: Alert"
+      ],
+      "props": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "description": "E.g. « Annuler »"
+        }
+      ],
+      "example": "<div class=\"m-toast\" role=\"status\">Plan enregistré.<button class=\"m-toast__action\">Annuler</button></div>",
+      "react": {
+        "import": "import { Toast } from \"@martha/design-system\";",
+        "story": "react/stories/Toast.stories.tsx"
+      }
     },
     {
       "name": "Dialog",
@@ -283,9 +795,38 @@
       "figma": "Dialog",
       "class": "m-dialog",
       "purpose": "Asks for a decision before going on.",
-      "props": [{ "name": "title", "type": "string", "required": true }, { "name": "actions", "type": "slot", "description": "Primary on the right, secondary on the left." }],
-      "a11y": ["Native <dialog> or role=\"dialog\" aria-modal=\"true\"", "Focus trapped, Escape closes, focus returned to the trigger"],
-      "example": "<div class=\"m-dialog\" role=\"dialog\" aria-modal=\"true\">…</div>"
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "slot",
+          "description": "Primary on the right, secondary on the left."
+        },
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "dialog",
+            "sheet"
+          ],
+          "default": "dialog",
+          "attr": "data-variant",
+          "description": "sheet = bottom sheet on mobile: full width, top corners rounded, grab handle."
+        }
+      ],
+      "a11y": [
+        "Native <dialog> or role=\"dialog\" aria-modal=\"true\"",
+        "Focus trapped, Escape closes, focus returned to the trigger"
+      ],
+      "example": "<div class=\"m-dialog\" role=\"dialog\" aria-modal=\"true\">…</div>",
+      "react": {
+        "import": "import { Dialog } from \"@martha/design-system\";",
+        "story": "react/stories/Dialog.stories.tsx"
+      }
     },
     {
       "name": "Tabs",
@@ -294,8 +835,14 @@
       "figma": "Tabs",
       "class": "m-tabs",
       "purpose": "Switch between views of the same content.",
-      "a11y": ["role=tablist / tab / tabpanel, left/right arrows"],
-      "example": "<div class=\"m-tabs\" role=\"tablist\"><button class=\"m-tabs__tab\" role=\"tab\" aria-selected=\"true\">Plan</button></div>"
+      "a11y": [
+        "role=tablist / tab / tabpanel, left/right arrows"
+      ],
+      "example": "<div class=\"m-tabs\" role=\"tablist\"><button class=\"m-tabs__tab\" role=\"tab\" aria-selected=\"true\">Plan</button></div>",
+      "react": {
+        "import": "import { Tabs } from \"@martha/design-system\";",
+        "story": "react/stories/Tabs.stories.tsx"
+      }
     },
     {
       "name": "Tooltip",
@@ -304,8 +851,14 @@
       "figma": "Tooltip",
       "class": "m-tooltip",
       "purpose": "A short hint on hover or focus.",
-      "whenNotToUse": ["Essential information (it must be visible without hover, especially on mobile)"],
-      "example": "<span class=\"m-tooltip\" role=\"tooltip\">Exporter en Word</span>"
+      "whenNotToUse": [
+        "Essential information (it must be visible without hover, especially on mobile)"
+      ],
+      "example": "<span class=\"m-tooltip\" role=\"tooltip\">Exporter en Word</span>",
+      "react": {
+        "import": "import { Tooltip } from \"@martha/design-system\";",
+        "story": "react/stories/Tooltip.stories.tsx"
+      }
     },
     {
       "name": "ProgressBar",
@@ -314,10 +867,33 @@
       "figma": "Progress bar",
       "class": "m-progress",
       "purpose": "Shows how far a task has gone.",
-      "props": [{ "name": "value", "type": "number", "range": [0, 100], "required": true, "css": "--value" }, { "name": "label", "type": "string" }],
-      "tokens": ["color.progress.*"],
-      "a11y": ["role=\"progressbar\" aria-valuenow aria-valuemin aria-valuemax"],
-      "example": "<div class=\"m-progress\"><div class=\"m-progress__meta\"><span>Rédaction</span><span>40 %</span></div><div class=\"m-progress__track\" role=\"progressbar\" aria-valuenow=\"40\"><div class=\"m-progress__fill\" style=\"--value:40%\"></div></div></div>"
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "range": [
+            0,
+            100
+          ],
+          "required": true,
+          "css": "--value"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "tokens": [
+        "color.progress.*"
+      ],
+      "a11y": [
+        "role=\"progressbar\" aria-valuenow aria-valuemin aria-valuemax"
+      ],
+      "example": "<div class=\"m-progress\"><div class=\"m-progress__meta\"><span>Rédaction</span><span>40 %</span></div><div class=\"m-progress__track\" role=\"progressbar\" aria-valuenow=\"40\"><div class=\"m-progress__fill\" style=\"--value:40%\"></div></div></div>",
+      "react": {
+        "import": "import { ProgressBar } from \"@martha/design-system\";",
+        "story": "react/stories/ProgressBar.stories.tsx"
+      }
     },
     {
       "name": "StepProgress",
@@ -327,12 +903,36 @@
       "class": "m-steps",
       "purpose": "The thesis journey, from title to defense. Progress value (the arrow).",
       "props": [
-        { "name": "steps", "type": "array<string>", "default": ["Sujet", "Chercher", "Plan", "Rédiger", "Relire", "Soutenir"], "description": "Proposed labels, to be validated by product." },
-        { "name": "current", "type": "number", "required": true }
+        {
+          "name": "steps",
+          "type": "array<string>",
+          "default": [
+            "Sujet",
+            "Chercher",
+            "Plan",
+            "Rédiger",
+            "Relire",
+            "Soutenir"
+          ],
+          "description": "Proposed labels, to be validated by product."
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "required": true
+        }
       ],
-      "content": ["Label: « Étape 2 sur 6 · Chercher »"],
-      "a11y": ["<ol> with aria-current=\"step\" on the current step"],
-      "example": "<div class=\"m-steps\"><span class=\"m-steps__label\">Étape 2 sur 6 · Chercher</span><ol class=\"m-steps__list\"><li class=\"m-steps__item\" data-state=\"done\"><span>Sujet</span></li>…</ol></div>"
+      "content": [
+        "Label: « Étape 2 sur 6 · Chercher »"
+      ],
+      "a11y": [
+        "<ol> with aria-current=\"step\" on the current step"
+      ],
+      "example": "<div class=\"m-steps\"><span class=\"m-steps__label\">Étape 2 sur 6 · Chercher</span><ol class=\"m-steps__list\"><li class=\"m-steps__item\" data-state=\"done\"><span>Sujet</span></li>…</ol></div>",
+      "react": {
+        "import": "import { StepProgress } from \"@martha/design-system\";",
+        "story": "react/stories/StepProgress.stories.tsx"
+      }
     },
     {
       "name": "Avatar",
@@ -341,9 +941,35 @@
       "figma": "Avatar",
       "class": "m-avatar",
       "purpose": "Represents a person or Martha.",
-      "props": [{ "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md" }, { "name": "kind", "type": "enum", "values": ["person", "martha"], "default": "person" }],
-      "content": ["Martha = ink star on sun (ai.on-accent on ai.accent). Never a human face: Martha is a helper, not a person."],
-      "example": "<span class=\"m-avatar\" data-kind=\"martha\"><span class=\"m-avatar__star\"></span></span>"
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "person",
+            "martha"
+          ],
+          "default": "person"
+        }
+      ],
+      "content": [
+        "Martha = ink star on sun (ai.on-accent on ai.accent). Never a human face: Martha is a helper, not a person."
+      ],
+      "example": "<span class=\"m-avatar\" data-kind=\"martha\"><span class=\"m-avatar__star\"></span></span>",
+      "react": {
+        "import": "import { Avatar } from \"@martha/design-system\";",
+        "story": "react/stories/Avatar.stories.tsx"
+      }
     },
     {
       "name": "EmptyState",
@@ -352,9 +978,33 @@
       "figma": "Empty state",
       "class": "m-empty",
       "purpose": "Fills a screen that has no content yet and points to the next step.",
-      "props": [{ "name": "icon", "type": "icon" }, { "name": "title", "type": "string", "required": true }, { "name": "text", "type": "string" }, { "name": "action", "type": "Button" }],
-      "content": ["Encourage, then give the next step: « Pas encore de sources. Lance une recherche à partir de ta problématique. »"],
-      "example": "<div class=\"m-empty\">…</div>"
+      "props": [
+        {
+          "name": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "Button"
+        }
+      ],
+      "content": [
+        "Encourage, then give the next step: « Pas encore de sources. Lance une recherche à partir de ta problématique. »"
+      ],
+      "example": "<div class=\"m-empty\">…</div>",
+      "react": {
+        "import": "import { EmptyState } from \"@martha/design-system\";",
+        "story": "react/stories/EmptyState.stories.tsx"
+      }
     },
     {
       "name": "Skeleton",
@@ -363,30 +1013,884 @@
       "figma": "Skeleton",
       "class": "m-skeleton",
       "purpose": "Placeholder while known content loads.",
-      "whenNotToUse": ["During AI generation: GeneratingIndicator"],
-      "example": "<div class=\"m-skeleton\" style=\"height:16px;width:60%\"></div>"
+      "whenNotToUse": [
+        "During AI generation: GeneratingIndicator"
+      ],
+      "example": "<div class=\"m-skeleton\" style=\"height:16px;width:60%\"></div>",
+      "react": {
+        "import": "import { Skeleton } from \"@martha/design-system\";",
+        "story": "react/stories/Skeleton.stories.tsx"
+      }
     },
     {
       "name": "DataTable",
       "category": "data",
       "status": "stable",
-      "platforms": ["admin"],
+      "platforms": [
+        "admin"
+      ],
       "figma": "Data table",
       "class": "m-table",
       "purpose": "Back-office lists (students, transactions, reports).",
-      "props": [{ "name": "density", "type": "enum", "values": ["comfortable", "compact"], "default": "compact", "description": "The back-office sets data-density=\"compact\" on its root." }],
-      "tokens": ["table.row-height", "color.bg.selected"],
-      "content": ["Amounts right-aligned, tabular figures (class m-num)."],
-      "example": "<table class=\"m-table\">…</table>"
+      "props": [
+        {
+          "name": "density",
+          "type": "enum",
+          "values": [
+            "comfortable",
+            "compact"
+          ],
+          "default": "compact",
+          "description": "The back-office sets data-density=\"compact\" on its root."
+        }
+      ],
+      "tokens": [
+        "table.row-height",
+        "color.bg.selected"
+      ],
+      "content": [
+        "Amounts right-aligned, tabular figures (class m-num)."
+      ],
+      "example": "<table class=\"m-table\">…</table>",
+      "react": {
+        "import": "import { DataTable } from \"@martha/design-system\";",
+        "story": "react/stories/DataTable.stories.tsx"
+      }
+    },
+    {
+      "name": "PageHeader",
+      "category": "navigation",
+      "status": "stable",
+      "figma": "Page header",
+      "class": "m-page-header",
+      "purpose": "Top of every app page: breadcrumb (step › page), title, one-sentence description and the main action.",
+      "whenToUse": [
+        "Every page of the app, including tool pages and billing",
+        "Put a StepBadge in eyebrow on tool pages"
+      ],
+      "whenNotToUse": [
+        "Inside a dialog or a card",
+        "With more than one primary Button in actions"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "slot"
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "array<{label, href?}>",
+          "description": "From the step to the current page; the last item is the current page."
+        },
+        {
+          "name": "eyebrow",
+          "type": "slot",
+          "description": "Usually a StepBadge."
+        },
+        {
+          "name": "actions",
+          "type": "slot"
+        }
+      ],
+      "tokens": [
+        "typography.heading-xl",
+        "typography.label-sm",
+        "color.text.secondary"
+      ],
+      "content": [
+        "Title = what the student gets, with tu: « Vérifie ton titre avant d’écrire ».",
+        "Description: one sentence, what Martha does and what it costs if it costs something.",
+        "Breadcrumb uses the step names of the glossary: « Cadrer › Analyse de titre »."
+      ],
+      "a11y": [
+        "One h1 per page: the title.",
+        "Breadcrumb in <nav aria-label=\"Fil d’Ariane\"> with aria-current=\"page\" on the last item."
+      ],
+      "example": "<header class=\"m-page-header\"><nav aria-label=\"Fil d’Ariane\"><ol class=\"m-crumbs\"><li><a href=\"#\">Cadrer</a></li><li><span aria-current=\"page\">Analyse de titre</span></li></ol></nav><div class=\"m-page-header__row\"><div class=\"m-page-header__text\"><h1 class=\"m-page-header__title\">Vérifie ton titre avant d’écrire</h1><p class=\"m-page-header__desc\">Martha relève ses points forts et ses points d’attention. Gratuit.</p></div><div class=\"m-page-header__actions\"><button class=\"m-btn\">Analyser un titre</button></div></div></header>",
+      "react": {
+        "import": "import { PageHeader } from \"@martha/design-system\";",
+        "story": "react/stories/PageHeader.stories.tsx"
+      }
+    },
+    {
+      "name": "SidebarNav",
+      "category": "navigation",
+      "status": "stable",
+      "figma": "Sidebar nav",
+      "class": "m-nav",
+      "purpose": "Desktop navigation grouped by step of the thesis, with credits and account pinned at the bottom.",
+      "whenToUse": [
+        "App shell on screens ≥ 1024 px"
+      ],
+      "whenNotToUse": [
+        "On mobile (use BottomNav)",
+        "To list documents (use a list page)"
+      ],
+      "props": [
+        {
+          "name": "groups",
+          "type": "array<{label?, items}>",
+          "required": true,
+          "description": "Each item: label, href, icon, current, disabled, badge."
+        },
+        {
+          "name": "header",
+          "type": "slot"
+        },
+        {
+          "name": "footer",
+          "type": "slot",
+          "description": "CreditBalance then the account."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Navigation principale"
+        }
+      ],
+      "tokens": [
+        "color.bg.selected",
+        "color.text.selected",
+        "color.bg.hover",
+        "radius.sm"
+      ],
+      "content": [
+        "Group labels = step names of the glossary, in journey order.",
+        "One tool = one name, the same as its page title.",
+        "Items not available yet go in a « Bientôt » group, disabled, never mixed with live tools."
+      ],
+      "a11y": [
+        "<nav aria-label>; current page has aria-current=\"page\".",
+        "Disabled items are not links (aria-disabled)."
+      ],
+      "example": "<nav class=\"m-nav\" aria-label=\"Navigation principale\"><div class=\"m-nav__group\"><p class=\"m-nav__group-label\">Cadrer</p><ul class=\"m-nav__list\"><li><a class=\"m-nav__item\" href=\"#\" aria-current=\"page\">Analyse de titre</a></li></ul></div></nav>",
+      "react": {
+        "import": "import { SidebarNav } from \"@martha/design-system\";",
+        "story": "react/stories/SidebarNav.stories.tsx"
+      }
+    },
+    {
+      "name": "BottomNav",
+      "category": "navigation",
+      "status": "stable",
+      "figma": "Bottom nav",
+      "class": "m-bottom-nav",
+      "purpose": "Mobile navigation fixed at the bottom of the screen: 3 to 5 destinations with icon and label.",
+      "whenToUse": [
+        "App shell on screens < 1024 px (51% of Martha users are on mobile)"
+      ],
+      "whenNotToUse": [
+        "For actions (use a Button)",
+        "With more than 5 items"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "array<{label, href, icon, current}>",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Navigation principale"
+        }
+      ],
+      "tokens": [
+        "color.bg.selected",
+        "color.text.selected",
+        "typography.caption"
+      ],
+      "content": [
+        "One word per label: « Accueil », « Documents », « Outils », « Compte »."
+      ],
+      "a11y": [
+        "Labels always visible, never icon-only.",
+        "Each item ≥ 56 px high.",
+        "Respects the safe area at the bottom (env(safe-area-inset-bottom))."
+      ],
+      "example": "<nav class=\"m-bottom-nav\" aria-label=\"Navigation principale\"><a class=\"m-bottom-nav__item\" href=\"#\" aria-current=\"page\"><span class=\"m-bottom-nav__icon\"></span><span>Accueil</span></a></nav>",
+      "react": {
+        "import": "import { BottomNav } from \"@martha/design-system\";",
+        "story": "react/stories/BottomNav.stories.tsx"
+      }
+    },
+    {
+      "name": "StepBadge",
+      "category": "display",
+      "status": "stable",
+      "figma": "Step badge",
+      "class": "m-step-badge",
+      "purpose": "Tells which step of the thesis a page or tool belongs to.",
+      "whenToUse": [
+        "Above the title of a tool page (PageHeader eyebrow)",
+        "On a tool card"
+      ],
+      "whenNotToUse": [
+        "To show progress (use StepProgress)",
+        "As a status (use Badge)"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "description": "1-based step number."
+        },
+        {
+          "name": "icon",
+          "type": "slot"
+        }
+      ],
+      "tokens": [
+        "color.bg.sunken",
+        "color.bg.inverse",
+        "color.text.inverse"
+      ],
+      "content": [
+        "Step names come from the glossary (open decision: one list of 6 steps for site, app and DS)."
+      ],
+      "a11y": [
+        "Neutral: steps are told apart by number, icon and label, never by colour alone.",
+        "The number is announced: « Étape 2 · Chercher »."
+      ],
+      "example": "<span class=\"m-step-badge\"><span class=\"m-step-badge__index\" aria-hidden=\"true\">1</span><span>Cadrer</span></span>",
+      "react": {
+        "import": "import { StepBadge } from \"@martha/design-system\";",
+        "story": "react/stories/StepBadge.stories.tsx"
+      }
+    },
+    {
+      "name": "ChoiceCard",
+      "category": "input",
+      "status": "stable",
+      "figma": "Choice card",
+      "class": "m-choice",
+      "purpose": "A large selectable option with icon, title and description; radio (one choice) or checkbox (several).",
+      "whenToUse": [
+        "Onboarding questions (« Où en es-tu ? »)",
+        "Choosing how to start a tool",
+        "Choosing an analysis level with its cost"
+      ],
+      "whenNotToUse": [
+        "Short lists of plain labels (use Radio or Checkbox)",
+        "Navigation (use a link or Card)"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "slot"
+        },
+        {
+          "name": "icon",
+          "type": "slot"
+        },
+        {
+          "name": "meta",
+          "type": "slot",
+          "description": "Top-right Badge, e.g. « Conseillé »."
+        },
+        {
+          "name": "cost",
+          "type": "slot",
+          "description": "« 1 crédit par phrase », « Gratuit »."
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "values": [
+            "radio",
+            "checkbox"
+          ],
+          "default": "radio"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "tokens": [
+        "color.border.default",
+        "color.border.focus",
+        "color.bg.selected",
+        "radius.lg"
+      ],
+      "content": [
+        "Title in the first person when the student describes themselves: « Je fais mes recherches ».",
+        "If a choice costs credits, the cost is on the card, before the student continues.",
+        "At most one « Conseillé » per group."
+      ],
+      "a11y": [
+        "Native input inside a label: arrows move between radios of the same name.",
+        "Selected = 2 px focus-colour border + background, not colour alone.",
+        "Group them in a <fieldset> with a <legend>."
+      ],
+      "example": "<label class=\"m-choice\"><input type=\"radio\" name=\"etape\"><span class=\"m-choice__box\"><span class=\"m-choice__title\">Je fais mes recherches</span><span></span><span class=\"m-choice__desc\">Je lis des articles, je construis ma bibliographie</span></span></label>",
+      "react": {
+        "import": "import { ChoiceCard } from \"@martha/design-system\";",
+        "story": "react/stories/ChoiceCard.stories.tsx"
+      }
+    },
+    {
+      "name": "FileDropzone",
+      "category": "input",
+      "status": "stable",
+      "figma": "File dropzone",
+      "class": "m-dropzone",
+      "purpose": "Add a document by dropping it or browsing; states for dragging and error.",
+      "whenToUse": [
+        "Importing a thesis draft (Word, PDF, ODT, RTF)",
+        "Starting a review, a plagiarism check or a defense session from a file"
+      ],
+      "whenNotToUse": [
+        "When the student can pick a document already in Martha: show that list first, the dropzone second"
+      ],
+      "props": [
+        {
+          "name": "hint",
+          "type": "slot",
+          "description": "Formats and size limit."
+        },
+        {
+          "name": "error",
+          "type": "slot"
+        },
+        {
+          "name": "icon",
+          "type": "slot"
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "description": "e.g. .docx,.pdf,.odt,.rtf"
+        },
+        {
+          "name": "onFiles",
+          "type": "function"
+        }
+      ],
+      "tokens": [
+        "color.border.default",
+        "color.border.focus",
+        "color.bg.selected",
+        "color.feedback.danger.*",
+        "radius.lg"
+      ],
+      "content": [
+        "Label: « Glisse ton fichier ici ou parcours tes fichiers ».",
+        "Hint: formats then limit, « Word, PDF, ODT, RTF · 50 Mo max ».",
+        "Error = what happened + what to do: « Ce fichier dépasse 50 Mo. Exporte-le en PDF ou coupe-le en deux. »"
+      ],
+      "a11y": [
+        "The whole zone is a native file input: works with keyboard and screen readers.",
+        "Error announced with role=\"alert\" and linked with aria-describedby."
+      ],
+      "example": "<div class=\"m-dropzone\"><label class=\"m-dropzone__label\" for=\"f\">Glisse ton fichier ici ou <u>parcours tes fichiers</u></label><span class=\"m-dropzone__hint\">Word, PDF, ODT, RTF · 50 Mo max</span><input id=\"f\" type=\"file\"></div>",
+      "react": {
+        "import": "import { FileDropzone } from \"@martha/design-system\";",
+        "story": "react/stories/FileDropzone.stories.tsx"
+      }
+    },
+    {
+      "name": "StepList",
+      "category": "display",
+      "status": "stable",
+      "figma": "Step list",
+      "class": "m-step-list",
+      "purpose": "What will happen, in order, before the student starts a tool (« Ce qui suit », « Déroulement »).",
+      "whenToUse": [
+        "Side column of a tool page",
+        "Explaining a multi-step process before a paid action"
+      ],
+      "whenNotToUse": [
+        "Thesis progress (use StepProgress)",
+        "More than 5 steps"
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "array<{title, text?}>",
+          "required": true
+        }
+      ],
+      "tokens": [
+        "color.bg.sunken",
+        "color.text.secondary",
+        "typography.body-sm"
+      ],
+      "content": [
+        "Each step starts with a bold verb: « Trouver · articles et thèses pertinents »."
+      ],
+      "a11y": [
+        "Ordered list <ol>: the number is read by screen readers."
+      ],
+      "example": "<ol class=\"m-step-list\"><li class=\"m-step-list__item\"><span><b>Trouver</b> · articles et thèses pertinents</span></li></ol>",
+      "react": {
+        "import": "import { StepList } from \"@martha/design-system\";",
+        "story": "react/stories/StepList.stories.tsx"
+      }
+    },
+    {
+      "name": "DocumentCard",
+      "category": "layout",
+      "status": "stable",
+      "figma": "Document card",
+      "class": "m-doc-card",
+      "purpose": "A thesis document with its status, the action to open it and shortcuts to the next tools.",
+      "whenToUse": [
+        "Home: « Reprendre » the document in progress",
+        "Mes documents list"
+      ],
+      "whenNotToUse": [
+        "For sources (use SourceCard)",
+        "With more than one primary action"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "meta",
+          "type": "slot"
+        },
+        {
+          "name": "eyebrow",
+          "type": "slot"
+        },
+        {
+          "name": "status",
+          "type": "slot",
+          "description": "Badge(s)."
+        },
+        {
+          "name": "action",
+          "type": "slot",
+          "description": "Primary Button « Ouvrir le document »."
+        },
+        {
+          "name": "shortcuts",
+          "type": "slot",
+          "description": "Secondary pill Buttons, scroll horizontally on mobile."
+        }
+      ],
+      "tokens": [
+        "color.bg.surface",
+        "color.border.subtle",
+        "radius.lg",
+        "typography.heading-md"
+      ],
+      "content": [
+        "Meta: field · level · last change, « Économie · Master · modifié il y a 2 h ».",
+        "Never show a default name like « Document - 05/02/2026 11:21 » as the only title: ask for the thesis title."
+      ],
+      "a11y": [
+        "<article> with an h3 title.",
+        "Shortcut buttons say where they go: « Relire ce document » if the label alone is ambiguous."
+      ],
+      "example": "<article class=\"m-doc-card\"><div class=\"m-doc-card__main\"><span class=\"m-overline\">Reprendre</span><h3 class=\"m-doc-card__title\">Mobile money et épargne des ménages</h3><p class=\"m-doc-card__meta\">Économie · Master · modifié il y a 2 h</p></div><div class=\"m-doc-card__aside\"><button class=\"m-btn\">Ouvrir le document</button></div></article>",
+      "react": {
+        "import": "import { DocumentCard } from \"@martha/design-system\";",
+        "story": "react/stories/DocumentCard.stories.tsx"
+      }
+    },
+    {
+      "name": "StatCard",
+      "category": "display",
+      "status": "stable",
+      "figma": "Stat card",
+      "class": "m-stat",
+      "purpose": "One key figure with its label (billing, admin).",
+      "whenToUse": [
+        "Billing overview: balance, usage this month, plan, next payment",
+        "Back-office dashboards"
+      ],
+      "whenNotToUse": [
+        "To show a cost before an action (use CostSummary)"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "slot"
+        },
+        {
+          "name": "icon",
+          "type": "slot"
+        }
+      ],
+      "tokens": [
+        "typography.heading-md",
+        "color.text.secondary"
+      ],
+      "content": [
+        "Amounts in FCFA, formatted in French: « 12 400 FCFA ».",
+        "No « N/A »: write what it means, « Aucun paiement prévu »."
+      ],
+      "a11y": [
+        "Label before value in the DOM."
+      ],
+      "example": "<div class=\"m-stat\"><span class=\"m-stat__label\">Solde</span><span class=\"m-stat__value\">12 400 FCFA</span></div>",
+      "react": {
+        "import": "import { StatCard } from \"@martha/design-system\";",
+        "story": "react/stories/StatCard.stories.tsx"
+      }
+    },
+    {
+      "name": "ScoreScale",
+      "category": "display",
+      "status": "stable",
+      "figma": "Score scale",
+      "class": "m-score",
+      "purpose": "A score out of 100 read against named thresholds (originality, review, defense).",
+      "whenToUse": [
+        "Explaining how to read a score before or after an analysis"
+      ],
+      "whenNotToUse": [
+        "Progress through a task (use ProgressBar)"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "bands",
+          "type": "array<{upTo, label, tone}>",
+          "description": "Defaults: < 75 Risqué, 75–89 À revoir, ≥ 90 Bon."
+        },
+        {
+          "name": "label",
+          "type": "slot"
+        }
+      ],
+      "tokens": [
+        "color.feedback.danger.icon",
+        "color.feedback.warning.icon",
+        "color.feedback.success.icon"
+      ],
+      "content": [
+        "The verdict is always written next to the number: « 82 / 100 · À revoir »."
+      ],
+      "a11y": [
+        "role=\"meter\" with aria-valuetext including the verdict.",
+        "Colour is never the only cue: thresholds and labels are written."
+      ],
+      "example": "<div class=\"m-score\"><div class=\"m-score__bar\" role=\"meter\" aria-valuenow=\"82\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuetext=\"82 sur 100, À revoir\"><span class=\"m-score__band\" data-tone=\"danger\" style=\"width:75%\"></span><span class=\"m-score__band\" data-tone=\"warning\" style=\"width:15%\"></span><span class=\"m-score__band\" data-tone=\"success\" style=\"width:10%\"></span></div></div>",
+      "react": {
+        "import": "import { ScoreScale } from \"@martha/design-system\";",
+        "story": "react/stories/ScoreScale.stories.tsx"
+      }
+    },
+    {
+      "name": "Kbd",
+      "category": "display",
+      "status": "stable",
+      "figma": "Kbd",
+      "class": "m-kbd",
+      "purpose": "A keyboard key in help text.",
+      "whenToUse": [
+        "Editor help: « Appuie sur Tab pour garder la suggestion »"
+      ],
+      "whenNotToUse": [
+        "On mobile-only screens (no keyboard shortcuts)"
+      ],
+      "props": [],
+      "tokens": [
+        "color.border.default",
+        "radius.xs",
+        "font.mono"
+      ],
+      "content": [
+        "French key names: « Tab », « Échap », « Entrée »."
+      ],
+      "a11y": [
+        "Native <kbd> element."
+      ],
+      "example": "<kbd class=\"m-kbd\">Tab</kbd>",
+      "react": {
+        "import": "import { Kbd } from \"@martha/design-system\";",
+        "story": "react/stories/Kbd.stories.tsx"
+      }
+    },
+    {
+      "name": "Menu",
+      "category": "overlay",
+      "status": "stable",
+      "figma": "Menu",
+      "class": "m-menu",
+      "purpose": "A list of actions opened from a button: account menu, actions on a text selection.",
+      "whenToUse": [
+        "Account menu",
+        "« Avec Martha » actions on a selection (reformuler, développer, traduire…)"
+      ],
+      "whenNotToUse": [
+        "Navigation between pages (use SidebarNav)",
+        "Choosing a value in a form (use Select)"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "MenuItem | MenuLabel | MenuSeparator"
+        }
+      ],
+      "tokens": [
+        "color.bg.surface-raised",
+        "shadow.overlay",
+        "radius.md",
+        "color.bg.hover"
+      ],
+      "content": [
+        "Items are verbs: « Reformuler », « Se déconnecter ».",
+        "Any item that costs credits shows the cost in hint: « 2 crédits ».",
+        "Group titles in French: « Avec Martha », never « AI ACTIONS »."
+      ],
+      "a11y": [
+        "role=\"menu\" / \"menuitem\"; Up/Down, Home/End move focus.",
+        "Close on Escape and return focus to the trigger (handled by the popover)."
+      ],
+      "example": "<div class=\"m-menu\" role=\"menu\" aria-label=\"Actions sur la sélection\"><p class=\"m-menu__label\">Avec Martha</p><button class=\"m-menu__item\" role=\"menuitem\"><span>Reformuler</span><span class=\"m-menu__hint\">2 crédits</span></button></div>",
+      "react": {
+        "import": "import { Menu } from \"@martha/design-system\";",
+        "story": "react/stories/Menu.stories.tsx"
+      }
+    },
+    {
+      "name": "CoachMark",
+      "category": "overlay",
+      "status": "stable",
+      "figma": "Coach mark",
+      "class": "m-coach",
+      "purpose": "One step of a guided tour pointing at a part of the screen.",
+      "whenToUse": [
+        "First visit of a screen, 3 to 6 steps at most"
+      ],
+      "whenNotToUse": [
+        "For errors or required information (use Alert)",
+        "On every page visit"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onNext",
+          "type": "function"
+        },
+        {
+          "name": "onSkip",
+          "type": "function"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string"
+        }
+      ],
+      "tokens": [
+        "color.bg.surface-raised",
+        "shadow.overlay",
+        "radius.lg"
+      ],
+      "content": [
+        "Title = the area: « Ton document en cours ». Text: one sentence, what it is for.",
+        "Buttons: « Passer la visite », « Suivant », « Terminer »."
+      ],
+      "a11y": [
+        "role=\"dialog\" with a label.",
+        "Once skipped or finished, it never comes back by itself (store the state)."
+      ],
+      "example": "<div class=\"m-coach\" role=\"dialog\" aria-label=\"Ton document en cours\"><h3 class=\"m-coach__title\">Ton document en cours</h3><p class=\"m-coach__text\">Reprends là où tu t’es arrêté.</p></div>",
+      "react": {
+        "import": "import { CoachMark } from \"@martha/design-system\";",
+        "story": "react/stories/CoachMark.stories.tsx"
+      }
+    },
+    {
+      "name": "ToolTile",
+      "category": "action",
+      "status": "stable",
+      "figma": "Tool tile",
+      "class": "m-tool-tile",
+      "purpose": "A tool in the editor's tool panel, with its cost; placed in a .m-tool-grid.",
+      "whenToUse": [
+        "Editor tool panel, grouped by step"
+      ],
+      "whenNotToUse": [
+        "Main navigation (use SidebarNav)",
+        "A single action (use Button)"
+      ],
+      "props": [
+        {
+          "name": "icon",
+          "type": "slot",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cost",
+          "type": "slot",
+          "description": "« 5 crédits », « Gratuit »."
+        },
+        {
+          "name": "badge",
+          "type": "slot"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "tokens": [
+        "color.border.subtle",
+        "color.bg.sunken",
+        "radius.md"
+      ],
+      "content": [
+        "Label = the tool's name from the glossary, the same as its page.",
+        "Cost under the label for every paid tool.",
+        "Tools not available yet: badge « Bientôt » + disabled, grouped at the end."
+      ],
+      "a11y": [
+        "Native button; disabled tiles are not focusable."
+      ],
+      "example": "<div class=\"m-tool-grid\"><button class=\"m-tool-tile\"><span>Recherche web</span><span class=\"m-tool-tile__cost\">5 crédits</span></button></div>",
+      "react": {
+        "import": "import { ToolTile } from \"@martha/design-system\";",
+        "story": "react/stories/ToolTile.stories.tsx"
+      }
+    },
+    {
+      "name": "Toolbar",
+      "category": "navigation",
+      "status": "stable",
+      "figma": "Toolbar",
+      "class": "m-toolbar",
+      "purpose": "A row of IconButtons, e.g. text formatting in the editor.",
+      "whenToUse": [
+        "Editor formatting",
+        "Grouped icon actions on a panel"
+      ],
+      "whenNotToUse": [
+        "Main actions of a page (use Buttons in PageHeader)"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "tokens": [
+        "color.bg.selected",
+        "color.border.subtle",
+        "radius.md"
+      ],
+      "content": [
+        "Every IconButton has a French label: « Gras », « Titre 2 », « Annuler »."
+      ],
+      "a11y": [
+        "role=\"toolbar\" with a label; Left/Right arrows move focus.",
+        "Toggle buttons use aria-pressed."
+      ],
+      "example": "<div class=\"m-toolbar\" role=\"toolbar\" aria-label=\"Mise en forme\"><button class=\"m-icon-btn\" aria-label=\"Gras\" aria-pressed=\"false\">B</button></div>",
+      "react": {
+        "import": "import { Toolbar } from \"@martha/design-system\";",
+        "story": "react/stories/Toolbar.stories.tsx"
+      }
     }
   ],
   "icons": {
     "path": "assets/icons/",
-    "rules": ["Filled, never outlined", "Three shapes at most", "Fit inside a square", "Fixed brandbook colours: do not recolour"],
-    "list": ["assistant", "community", "standards", "progress", "document", "citation", "search", "defense", "plan", "credits", "message", "export"]
+    "rules": [
+      "Filled, never outlined",
+      "Three shapes at most",
+      "Fit inside a square",
+      "Fixed brandbook colours: do not recolour"
+    ],
+    "list": [
+      "assistant",
+      "community",
+      "standards",
+      "progress",
+      "document",
+      "citation",
+      "search",
+      "defense",
+      "plan",
+      "credits",
+      "message",
+      "export"
+    ]
   },
   "logo": {
     "path": "assets/logo/",
-    "rules": ["Fixed module order: star, characters, frame, arrow", "Clear space = 1 module", "Minimum sizes: horizontal 96 px, symbol 24 px, star alone 16 px", "Do not tilt, recolour, add a shadow, outline, or place it on a background that erases it"]
+    "rules": [
+      "Fixed module order: star, characters, frame, arrow",
+      "Clear space = 1 module",
+      "Minimum sizes: horizontal 96 px, symbol 24 px, star alone 16 px",
+      "Do not tilt, recolour, add a shadow, outline, or place it on a background that erases it"
+    ]
+  },
+  "react": {
+    "package": "@martha/design-system",
+    "styles": "@martha/design-system/styles.css",
+    "source": "react/index.ts",
+    "stories": "react/stories/",
+    "storybook": "npm run storybook"
   }
 }

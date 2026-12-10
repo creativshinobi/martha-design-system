@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Introduction" />
+
+# Martha Design System
+
+Every screen keeps one promise: **move forward on your thesis without ever stopping being its author.**
+
+This Storybook shows the real React components of the Martha app (web, mobile, back-office). Names and docs are in English; **UI copy is in French**.
+
+## Use the toolbar
+
+- **Theme**: Light / Dark.
+- **Density**: Comfortable (web, mobile) / Compact (back-office).
+- **Accessibility** tab: every story is checked automatically (contrast, labels, roles).
+
+## Install in the app
+
+```bash
+npm install github:creativshinobi/martha-design-system
+```
+
+```tsx
+import "@martha/design-system/styles.css";
+import { Button, CostSummary } from "@martha/design-system";
+
+// on <html>: data-theme="light" | "dark", data-density="comfortable" | "compact"
+<Button>Continuer mon mémoire</Button>;
+```
+
+## Golden rules
+
+- Only semantic tokens, never a raw value. One primary action (tangerine) per screen.
+- No gradients; shadows only on floating surfaces.
+- Anything Martha suggests carries `ProvenanceMark`. Any paid action is preceded by `CostSummary`.
+- UI copy follows Martha's voice: « tu » for the student, say what happened then what comes next, cost and risk first, plain French, encourage without promising.
+
+## Sources of truth
+
+- Figma: [Martha Design System](https://www.figma.com/design/8pWaTi0h1pOKz8ZMYpcwKq)
+- Documentation: [Notion — 05 · Design system](https://app.notion.com/p/40c03fa6c7b4811b8cc3c84b7cef29eb)
+- Code: `tokens/`, `build/`, `react/`, `manifest/components.json`, `AGENTS.md`

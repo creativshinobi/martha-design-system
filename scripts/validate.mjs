@@ -67,6 +67,22 @@ for (const c of manifest.components) {
   for (const p of c.props || []) if (p.type === "enum" && p.default && !p.values.includes(p.default)) fail(`manifest › ${c.name}.${p.name}`, "default not among allowed values");
 }
 
+// 6. React package: every manifest component is exported and has a story -----
+const reactIndex = read("react/index.ts");
+const exported = new Set([...reactIndex.matchAll(/export \{([^}]+)\}/g)].flatMap((m) => m[1].split(",").map((x) => x.trim())));
+for (const c of manifest.components) {
+  if (!exported.has(c.name)) fail(`react › ${c.name}`, "not exported from react/index.ts");
+  let story = "";
+  try { story = read(`react/stories/${c.name}.stories.tsx`); } catch { fail(`react › ${c.name}`, "missing react/stories/" + c.name + ".stories.tsx (run scripts/gen_stories.py)"); }
+  if (story && !story.includes(`component: ${c.name},`)) fail(`react › ${c.name}`, "story does not document this component");
+}
+// React components must not carry raw colours either
+for (const f of readdirSync(join(ROOT, "react/components"))) {
+  read(`react/components/${f}`).split("\n").forEach((line, i) => {
+    if (/#[0-9a-fA-F]{3,8}\b|\brgba?\(/.test(line)) fail(`react/components/${f}:${i + 1}`, "raw colour in a React component");
+  });
+}
+
 // Report ---------------------------------------------------------------------
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
-console.log(`✓ ${index.size} tokens, ${manifest.components.length} components, ${defined.size} CSS variables — all compliant.`);
+console.log(`✓ ${index.size} tokens, ${manifest.components.length} components (CSS + React + stories), ${defined.size} CSS variables — all compliant.`);
