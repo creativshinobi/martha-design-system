@@ -1060,7 +1060,7 @@
     {
       "name": "PageHeader",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "figma": "Page header",
       "class": "m-page-header",
       "purpose": "Top of every app page: breadcrumb (step › page), title, one-sentence description and the main action.",
@@ -1120,7 +1120,7 @@
     {
       "name": "SidebarNav",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "figma": "Sidebar nav",
       "class": "m-nav",
       "purpose": "Desktop navigation grouped by step of the thesis, with credits and account pinned at the bottom.",
@@ -1177,7 +1177,7 @@
     {
       "name": "BottomNav",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "figma": "Bottom nav",
       "class": "m-bottom-nav",
       "purpose": "Mobile navigation fixed at the bottom of the screen: 3 to 5 destinations with icon and label.",
@@ -1222,7 +1222,7 @@
     {
       "name": "StepBadge",
       "category": "display",
-      "status": "beta",
+      "status": "stable",
       "figma": "Step badge",
       "class": "m-step-badge",
       "purpose": "Tells which step of the thesis a page or tool belongs to.",
@@ -1271,7 +1271,7 @@
     {
       "name": "ChoiceCard",
       "category": "input",
-      "status": "beta",
+      "status": "stable",
       "figma": "Choice card",
       "class": "m-choice",
       "purpose": "A large selectable option with icon, title and description; radio (one choice) or checkbox (several).",
@@ -1352,7 +1352,7 @@
     {
       "name": "FileDropzone",
       "category": "input",
-      "status": "beta",
+      "status": "stable",
       "figma": "File dropzone",
       "class": "m-dropzone",
       "purpose": "Add a document by dropping it or browsing; states for dragging and error.",
@@ -1412,7 +1412,7 @@
     {
       "name": "StepList",
       "category": "display",
-      "status": "beta",
+      "status": "stable",
       "figma": "Step list",
       "class": "m-step-list",
       "purpose": "What will happen, in order, before the student starts a tool (« Ce qui suit », « Déroulement »).",
@@ -1451,7 +1451,7 @@
     {
       "name": "DocumentCard",
       "category": "layout",
-      "status": "beta",
+      "status": "stable",
       "figma": "Document card",
       "class": "m-doc-card",
       "purpose": "A thesis document with its status, the action to open it and shortcuts to the next tools.",
@@ -1516,7 +1516,7 @@
     {
       "name": "StatCard",
       "category": "display",
-      "status": "beta",
+      "status": "stable",
       "figma": "Stat card",
       "class": "m-stat",
       "purpose": "One key figure with its label (billing, admin).",
@@ -1567,7 +1567,7 @@
     {
       "name": "ScoreScale",
       "category": "display",
-      "status": "beta",
+      "status": "stable",
       "figma": "Score scale",
       "class": "m-score",
       "purpose": "A score out of 100 read against named thresholds (originality, review, defense).",
@@ -1618,7 +1618,7 @@
     {
       "name": "Kbd",
       "category": "display",
-      "status": "beta",
+      "status": "stable",
       "figma": "Kbd",
       "class": "m-kbd",
       "purpose": "A keyboard key in help text.",
@@ -1649,7 +1649,7 @@
     {
       "name": "Menu",
       "category": "overlay",
-      "status": "beta",
+      "status": "stable",
       "figma": "Menu",
       "class": "m-menu",
       "purpose": "A list of actions opened from a button: account menu, actions on a text selection.",
@@ -1696,7 +1696,7 @@
     {
       "name": "CoachMark",
       "category": "overlay",
-      "status": "beta",
+      "status": "stable",
       "figma": "Coach mark",
       "class": "m-coach",
       "purpose": "One step of a guided tour pointing at a part of the screen.",
@@ -1758,7 +1758,7 @@
     {
       "name": "ToolTile",
       "category": "action",
-      "status": "beta",
+      "status": "stable",
       "figma": "Tool tile",
       "class": "m-tool-tile",
       "purpose": "A tool in the editor's tool panel, with its cost; placed in a .m-tool-grid.",
@@ -1817,7 +1817,7 @@
     {
       "name": "Toolbar",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "figma": "Toolbar",
       "class": "m-toolbar",
       "purpose": "A row of IconButtons, e.g. text formatting in the editor.",

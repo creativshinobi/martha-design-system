@@ -97,6 +97,7 @@ Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a
 
 ## Status of components
 
-- `stable`: in code, Storybook and Figma.
-- `beta`: in code and Storybook, not yet in the Figma library. The 15 components added in v1.3 (from the December 2026 inventory of the live app) are beta: PageHeader, SidebarNav, BottomNav, StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu, CoachMark, ToolTile, Toolbar.
+- `stable`: ready to use in code, documented in Storybook. Whether a component is also in the Figma library is tracked in the Notion Components database (« In Figma »).
+- `beta`: API may still change.
+- The 15 components added in v1.3 (from the December 2026 inventory of the live app) are in Figma on the Components page: PageHeader, SidebarNav (with Nav item), BottomNav (with Bottom nav item), StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu (with Menu item), CoachMark, ToolTile, Toolbar. Button has a `Shape=Pill` variant and Text field a `Show icon` property. The Dialog `sheet` variant exists in code only (Dialog is not in Figma yet).
 - Step names (StepBadge, SidebarNav groups, StepProgress) are an open decision: use the labels the product team gives you, never invent new ones.
