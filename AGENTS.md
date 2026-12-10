@@ -94,3 +94,10 @@ Fixed module order: star, characters, frame, arrow. Clear space = 1 module. Mini
 ## Before handing in your work
 
 Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a broken alias, a gradient, a contrast pair below threshold, or if a manifest component has no React export or no story.
+
+## Status of components
+
+- `stable`: ready to use in code, documented in Storybook. Whether a component is also in the Figma library is tracked in the Notion Components database (« In Figma »).
+- `beta`: API may still change.
+- The 15 components added in v1.3 (from the December 2026 inventory of the live app) are in Figma on the Components page: PageHeader, SidebarNav (with Nav item), BottomNav (with Bottom nav item), StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu (with Menu item), CoachMark, ToolTile, Toolbar. Button has a `Shape=Pill` variant and Text field a `Show icon` property. The Dialog `sheet` variant exists in code only (Dialog is not in Figma yet).
+- Step names (StepBadge, SidebarNav groups, StepProgress) are an open decision: use the labels the product team gives you, never invent new ones.

@@ -15,11 +15,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
   /** 20 px Martha icon, before the label. */
   icon?: ReactNode;
+  /** pill = fully rounded, for shortcut rows (e.g. « Relire », « Anti-plagiat » under a document). */
+  shape?: "default" | "pill";
 }
 
 /** Trigger an action. UI copy: infinitive or first-person verb; include the price if the action costs credits. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "primary", size = "md", fullWidth, loading, icon, className, children, disabled, type = "button", ...rest },
+  { variant = "primary", size = "md", shape = "default", fullWidth, loading, icon, className, children, disabled, type = "button", ...rest },
   ref,
 ) {
   return (
@@ -29,6 +31,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={cx("m-btn", className)}
       data-variant={variant}
       data-size={size === "md" ? undefined : size}
+      data-shape={shape === "pill" ? "pill" : undefined}
       data-full={fullWidth || undefined}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}

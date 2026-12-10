@@ -35,18 +35,19 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   hint?: ReactNode;
   /** Replaces the hint. What happened + what to do. */
   error?: ReactNode;
+  /** 20 px icon inside the field, before the text (e.g. search). Decorative. */
+  icon?: ReactNode;
 }
 
 /** Single-line text input. The placeholder is an example, never an instruction. */
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { label, hint, error, id, className, maxLength, value, defaultValue, ...rest },
+  { label, hint, error, icon, id, className, maxLength, value, defaultValue, ...rest },
   ref,
 ) {
   const autoId = useId();
   const fid = id ?? autoId;
   const len = String(value ?? defaultValue ?? "").length;
-  return (
-    <FieldShell id={fid} label={label} hint={hint} error={error} count={maxLength ? `${len}/${maxLength}` : undefined} className={className}>
+  const input = (
       <input
         ref={ref}
         id={fid}
@@ -58,6 +59,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         defaultValue={defaultValue}
         {...rest}
       />
+  );
+  return (
+    <FieldShell id={fid} label={label} hint={hint} error={error} count={maxLength ? `${len}/${maxLength}` : undefined} className={className}>
+      {icon ? <span className="m-field__wrap"><span className="m-field__icon" aria-hidden="true">{icon}</span>{input}</span> : input}
     </FieldShell>
   );
 });

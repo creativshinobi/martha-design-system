@@ -35,5 +35,17 @@ export type { CardProps } from "./components/layout";
 export { DataTable } from "./components/data";
 export type { DataTableProps, DataTableColumn } from "./components/data";
 
+export { PageHeader, SidebarNav, BottomNav, StepBadge } from "./components/shell";
+export type { PageHeaderProps, Crumb, SidebarNavProps, NavGroup, NavItem, BottomNavProps, StepBadgeProps } from "./components/shell";
+
+export { ChoiceCard, FileDropzone } from "./components/choice";
+export type { ChoiceCardProps, FileDropzoneProps } from "./components/choice";
+
+export { StepList, DocumentCard, StatCard, ScoreScale, Kbd, DEFAULT_BANDS } from "./components/content";
+export type { StepListProps, DocumentCardProps, StatCardProps, ScoreScaleProps, ScoreBand } from "./components/content";
+
+export { Menu, MenuItem, MenuLabel, MenuSeparator, CoachMark, ToolTile, Toolbar, ToolbarSeparator } from "./components/menu";
+export type { MenuProps, MenuItemProps, CoachMarkProps, ToolTileProps, ToolbarProps } from "./components/menu";
+
 export * from "./icons";
 export { cx } from "./cx";
