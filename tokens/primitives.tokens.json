@@ -672,32 +672,31 @@
       "$type": "fontFamily",
       "display": {
         "$value": [
-          "GC North Sans",
-          "Figtree",
-          "system-ui",
-          "sans-serif"
+          "Playfair Display",
+          "Georgia",
+          "Times New Roman",
+          "serif"
         ],
-        "$extensions": {
-          "com.martha": {
-            "license": "GC North Sans: commercial license to be confirmed before release."
-          }
-        }
+        "$description": "Playfair Display: large titles only (chapter openings, page title, key phrase). One per screen."
       },
       "body": {
         "$value": [
-          "Figtree",
+          "DM Sans",
           "system-ui",
           "-apple-system",
           "Segoe UI",
           "sans-serif"
-        ]
+        ],
+        "$description": "DM Sans: text and interface. Regular, Medium, SemiBold, Bold."
       },
       "mono": {
         "$value": [
-          "JetBrains Mono",
+          "Google Sans Code",
           "ui-monospace",
+          "SFMono-Regular",
           "monospace"
-        ]
+        ],
+        "$description": "Google Sans Code: code, keyboard keys, identifiers."
       }
     },
     "weight": {

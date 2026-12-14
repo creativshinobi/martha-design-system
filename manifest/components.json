@@ -1,7 +1,7 @@
 {
   "$schema": "./components.schema.json",
   "system": "Martha Design System",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "docsLanguage": "en",
   "uiCopyLanguage": "fr",
   "platforms": [
@@ -907,14 +907,14 @@
           "name": "steps",
           "type": "array<string>",
           "default": [
-            "Sujet",
+            "Cadrer",
             "Chercher",
-            "Plan",
+            "Enquêter",
             "Rédiger",
-            "Relire",
+            "Perfectionner",
             "Soutenir"
           ],
-          "description": "Proposed labels, to be validated by product."
+          "description": "The 6 steps of the brand book. Do not rename, merge or add steps."
         },
         {
           "name": "current",
@@ -928,7 +928,7 @@
       "a11y": [
         "<ol> with aria-current=\"step\" on the current step"
       ],
-      "example": "<div class=\"m-steps\"><span class=\"m-steps__label\">Étape 2 sur 6 · Chercher</span><ol class=\"m-steps__list\"><li class=\"m-steps__item\" data-state=\"done\"><span>Sujet</span></li>…</ol></div>",
+      "example": "<div class=\"m-steps\"><span class=\"m-steps__label\">Étape 2 sur 6 · Chercher</span><ol class=\"m-steps__list\"><li class=\"m-steps__item\" data-state=\"done\"><span>Cadrer</span></li>…</ol></div>",
       "react": {
         "import": "import { StepProgress } from \"@martha/design-system\";",
         "story": "react/stories/StepProgress.stories.tsx"

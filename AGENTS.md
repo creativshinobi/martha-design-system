@@ -43,9 +43,13 @@ Functional additions outside the brandbook, flagged in the tokens with `$extensi
 
 ## Typography
 
-- **GC North Sans**: logo and large headings (`display-*`, `heading-xl`). Never for body text.
-- **Figtree**: everything else, 4 weights (400, 500, 600, 700).
-- **Only one strong heading per screen.** Everything else steps back.
+Source: brand book « Mémoire de marque » (December 2026), Typographie.
+
+- **Playfair Display** (`--m-font-display`): large titles only, chapter openings, the page title, a key phrase. Roles `display-lg`, `display-md`, `heading-xl`. Never for body text, labels or buttons.
+- **DM Sans** (`--m-font-body`): all text and interface, 4 weights (400, 500, 600, 700).
+- **Google Sans Code** (`--m-font-mono`): code, keyboard keys (`Kbd`), identifiers.
+- **GC North Sans** is the wordmark's typeface only. It ships as part of the logo image; never set text in it.
+- **Only one strong title per screen.** Everything else steps back.
 
 ## Themes and density
 
@@ -80,9 +84,29 @@ Formats: amounts `3 100 FCFA` (non-breaking space), dates `12 mars 2027`, French
 - Colour is never the only signal (provenance, status and errors always have a label).
 - Animations stop under `prefers-reduced-motion`.
 
+## The thesis journey: 6 steps
+
+Always these names, in this order (brand book and marketing site): **1 Cadrer · 2 Chercher · 3 Enquêter · 4 Rédiger · 5 Perfectionner · 6 Soutenir**. Label format: « Étape 2 sur 6 · Chercher ». Use them in `StepProgress`, `StepBadge`, `SidebarNav` group labels and breadcrumbs. Never rename, merge or add a step.
+
 ## Logo
 
-Fixed module order: star, characters, frame, arrow. Clear space = 1 module. Minimum sizes: horizontal 96 px, symbol 24 px, star alone 16 px (favicon). Do not tilt it, recolour it, add a shadow, outline it, change the module order, or place it on a background that erases it.
+- Four modules on a 2 × 2 grid, always in this order: star (Soleil, support), characters (Lagon, transmission), framed circle (Mandarine, rigour), arrow (Iris, progress).
+- Variants: horizontal, vertical, on dark, symbol only, ink monochrome, light monochrome, app icon. Use `MarthaLogo` / `MarthaSymbol`; never redraw it.
+- Clear space = 1 module on every side.
+- Minimum sizes: horizontal 96 px, vertical 64 px, symbol 24 px, star alone 16 px (favicon).
+- Never: tilt it, recolour it, change the module order, place it on a background that erases it, add a shadow, draw it as an outline.
+
+## Icons
+
+- Use only the Martha set (`Icon*` exports, Figma Brand page). If an icon is missing, report it.
+- Filled shapes, at most 3 shapes, rounded corners. Never outlined.
+- At most 2 colours: one palette colour plus ink or white.
+- 24 px grid, 20 px live area. Sizes: 20, 24, 32, 48 px only.
+- One colour per family: Soleil = the assistant, Lagon = exchange, Mandarine = standards, Iris = progression.
+
+## Patterns (brand moments, not UI components)
+
+Frise (page edges, headers, cards), Carré (openings, social visuals), Escalate (cards, backgrounds, fills). Two palette colours per pattern, always with a calm zone that carries the message. Never behind body text or a form.
 
 ## React components
 
@@ -100,4 +124,4 @@ Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a
 - `stable`: ready to use in code, documented in Storybook. Whether a component is also in the Figma library is tracked in the Notion Components database (« In Figma »).
 - `beta`: API may still change.
 - The 15 components added in v1.3 (from the December 2026 inventory of the live app) are in Figma on the Components page: PageHeader, SidebarNav (with Nav item), BottomNav (with Bottom nav item), StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu (with Menu item), CoachMark, ToolTile, Toolbar. Button has a `Shape=Pill` variant and Text field a `Show icon` property. The Dialog `sheet` variant exists in code only (Dialog is not in Figma yet).
-- Step names (StepBadge, SidebarNav groups, StepProgress) are an open decision: use the labels the product team gives you, never invent new ones.
+- Step names are settled by the brand book: see « The thesis journey: 6 steps ».

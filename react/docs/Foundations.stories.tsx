@@ -64,7 +64,7 @@ function Typography() {
     <div className="sb-stack" style={{ maxWidth: 900 }}>
       <h1 className="m-heading-xl">Typography</h1>
       <p className="m-body-md" style={{ color: "var(--m-color-text-secondary)" }}>
-        GC North Sans for the logo and large headings (license to confirm; Figtree Bold stands in). Figtree for everything else. One strong heading per screen.
+        Playfair Display for large titles (display-*, heading-xl): one strong title per screen. DM Sans for text and interface. Google Sans Code for code and keys. GC North Sans is reserved for the wordmark, which ships as an image.
       </p>
       {styles.map((s) => (
         <div key={s} style={{ display: "grid", gridTemplateColumns: "160px 1fr", gap: 24, alignItems: "baseline", borderTop: "1px solid var(--m-color-border-subtle)", paddingTop: 12 }}>

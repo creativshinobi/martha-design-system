@@ -22,7 +22,8 @@ export function ProgressBar({ value, label, className, ...rest }: ProgressBarPro
   );
 }
 
-export const DEFAULT_STEPS = ["Sujet", "Chercher", "Plan", "Rédiger", "Relire", "Soutenir"];
+/** The 6 steps of the brand book « Mémoire de marque ». */
+export const DEFAULT_STEPS = ["Cadrer", "Chercher", "Enquêter", "Rédiger", "Perfectionner", "Soutenir"];
 
 export interface StepProgressProps extends HTMLAttributes<HTMLDivElement> {
   /** Proposed labels, to be validated by product. */

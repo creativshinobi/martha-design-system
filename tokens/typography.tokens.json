@@ -11,10 +11,10 @@
         },
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": {
-          "value": -1.12,
+          "value": -0.56,
           "unit": "px"
         },
-        "lineHeight": 1.071
+        "lineHeight": 1.107
       }
     },
     "display-md": {
@@ -26,10 +26,10 @@
         },
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": {
-          "value": -0.8,
+          "value": -0.4,
           "unit": "px"
         },
-        "lineHeight": 1.1
+        "lineHeight": 1.15
       }
     },
     "heading-xl": {
@@ -41,7 +41,7 @@
         },
         "fontWeight": "{font.weight.bold}",
         "letterSpacing": {
-          "value": -0.32,
+          "value": 0,
           "unit": "px"
         },
         "lineHeight": 1.188

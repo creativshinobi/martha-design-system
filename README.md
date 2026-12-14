@@ -49,7 +49,13 @@ import { Button, CostSummary, ChatMessage } from "@martha/design-system";
 // on <html>: data-theme="light" | "dark", data-density="comfortable" | "compact"
 ```
 
-Load Figtree once (Google Fonts) in the app's HTML head.
+Load the three brand fonts once (Google Fonts) in the app's HTML head:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400;600;700&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
+```
 
 ## Storybook (free)
 
@@ -93,6 +99,5 @@ Tools exposed: `list_components`, `get_component`, `get_tokens`, `check_contrast
 
 ## Open decisions
 
-- **GC North Sans license** to be confirmed before release (flagged in the brandbook). Figtree stands in meanwhile.
 - **Additions outside the brandbook**: `ink.400` (#5E5E5E; grey 300 fails AA as text) and a `red` family for destructive errors. Marked `brandAddition` in the tokens.
 - **Labels of the 6 steps** (Sujet, Chercher, Plan, Rédiger, Relire, Soutenir): only « Chercher » comes from the brandbook, the rest are a proposal.

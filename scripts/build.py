@@ -11,7 +11,7 @@ import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---------------------------------------------------------------------------
-# 1. PRIMITIVES — taken from Brandbook v4 (chapter 04). Do not invent values.
+# 1. PRIMITIVES — taken from the brand book (palette identical in v4 « Récit » and « Mémoire de marque »). Do not invent values.
 #    Brandbook names: sun = Soleil, lagoon = Lagon, tangerine = Mandarine, iris = Iris, ink = Encre, cotton = Coton.
 # ---------------------------------------------------------------------------
 PALETTE = {
@@ -40,16 +40,17 @@ ROLE = {
 SPACE = {"0": 0, "0-5": 2, "1": 4, "1-5": 6, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64, "20": 80}
 RADIUS = {"none": 0, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "full": 9999}
 FONT_FAMILY = {
-    "display": ["GC North Sans", "Figtree", "system-ui", "sans-serif"],
-    "body": ["Figtree", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-    "mono": ["JetBrains Mono", "ui-monospace", "monospace"],
+    # Brand book « Mémoire de marque » (Dec 2026), Typographie: three families, all on Google Fonts.
+    "display": ["Playfair Display", "Georgia", "Times New Roman", "serif"],
+    "body": ["DM Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+    "mono": ["Google Sans Code", "ui-monospace", "SFMono-Regular", "monospace"],
 }
 FONT_WEIGHT = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
 # UI scale (~1.25 ratio), derived from the brandbook hierarchy (Poster/Title/Body/Caption)
 TYPE = {
-    "display-lg": ("display", 56, 60, "bold", -0.02),
-    "display-md": ("display", 40, 44, "bold", -0.02),
-    "heading-xl": ("display", 32, 38, "bold", -0.01),
+    "display-lg": ("display", 56, 62, "bold", -0.01),
+    "display-md": ("display", 40, 46, "bold", -0.01),
+    "heading-xl": ("display", 32, 38, "bold", 0),
     "heading-lg": ("body", 24, 30, "bold", -0.01),
     "heading-md": ("body", 20, 26, "semibold", 0),
     "heading-sm": ("body", 17, 24, "semibold", 0),
@@ -223,7 +224,9 @@ def build_primitives():
       "duration": {"$type": "duration", **{k: {"$value": {"value": v, "unit": "ms"}} for k, v in DURATION.items()}},
       "easing": {"$type": "cubicBezier", **{k: {"$value": v} for k, v in EASING.items()}},
     }
-    t["font"]["family"]["display"]["$extensions"] = {"com.martha": {"license": "GC North Sans: commercial license to be confirmed before release."}}
+    t["font"]["family"]["display"]["$description"] = "Playfair Display: large titles only (chapter openings, page title, key phrase). One per screen."
+    t["font"]["family"]["body"]["$description"] = "DM Sans: text and interface. Regular, Medium, SemiBold, Bold."
+    t["font"]["family"]["mono"]["$description"] = "Google Sans Code: code, keyboard keys, identifiers."
     return t
 
 def build_typography():
