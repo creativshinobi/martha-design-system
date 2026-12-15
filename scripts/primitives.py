@@ -114,8 +114,10 @@ FONT_FAMILY = {
 FONT_WEIGHT = [400, 500, 600, 700]
 FONT_SIZE = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56]
 LINE_HEIGHT = [16, 20, 24, 26, 28, 30, 34, 38, 42, 46, 54, 62]
-DURATION = [0, 120, 200, 320, 480]
-EASING = {"standard": [0.2, 0, 0, 1], "enter": [0, 0, 0, 1], "exit": [0.3, 0, 1, 1]}
+DURATION = [0, 150, 250, 400, 600]   # slower scale, validated 15 Dec 2026
+EASING = {"standard": [0.2, 0, 0, 1], "enter": [0, 0, 0, 1], "exit": [0.3, 0, 1, 1],
+          "emphasized-enter": [0.05, 0.7, 0.1, 1], "emphasized-exit": [0.3, 0, 0.8, 0.15],
+          "spring": [0.34, 1.56, 0.64, 1], "linear": [0, 0, 1, 1]}
 
 def px(v): return {"value": v, "unit": "px"}
 
