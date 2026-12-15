@@ -111,7 +111,7 @@ FONT_FAMILY = {
     "dm-sans": ["DM Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
     "google-sans-code": ["Google Sans Code", "ui-monospace", "SFMono-Regular", "monospace"],
 }
-FONT_WEIGHT = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+FONT_WEIGHT = [400, 500, 600, 700]   # regular, medium, semibold, bold only
 FONT_SIZE = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56]
 LINE_HEIGHT = [16, 20, 24, 26, 28, 30, 34, 38, 42, 46, 54, 62]
 DURATION = [0, 150, 250, 400, 600]   # slower scale, validated 15 Dec 2026

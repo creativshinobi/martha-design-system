@@ -15,15 +15,6 @@
     },
     "weight": {
       "$type": "fontWeight",
-      "100": {
-        "$value": "{font.weight.100}"
-      },
-      "200": {
-        "$value": "{font.weight.200}"
-      },
-      "300": {
-        "$value": "{font.weight.300}"
-      },
       "400": {
         "$value": "{font.weight.400}"
       },
@@ -35,12 +26,6 @@
       },
       "700": {
         "$value": "{font.weight.700}"
-      },
-      "800": {
-        "$value": "{font.weight.800}"
-      },
-      "900": {
-        "$value": "{font.weight.900}"
       }
     },
     "display": {

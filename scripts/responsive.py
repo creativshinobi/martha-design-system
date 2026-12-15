@@ -17,12 +17,11 @@ MODES = ["desktop", "mobile", "desktop-compact"]
 
 # Families (alias → __root font/family/*) and the weights each one really has.
 FAMILIES = {
-    "display": {"root": "playfair-display", "name": "Playfair Display", "weights": [400, 500, 600, 700, 800, 900]},
-    "body":    {"root": "dm-sans",          "name": "DM Sans",          "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900]},
-    "code":    {"root": "google-sans-code", "name": "Google Sans Code", "weights": [300, 400, 500, 600, 700, 800]},
+    "display": {"root": "playfair-display", "name": "Playfair Display", "weights": [400, 500, 600, 700]},
+    "body":    {"root": "dm-sans",          "name": "DM Sans",          "weights": [400, 500, 600, 700]},
+    "code":    {"root": "google-sans-code", "name": "Google Sans Code", "weights": [400, 500, 600, 700]},
 }
-WEIGHT_NAMES = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium",
-                600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
+WEIGHT_NAMES = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}   # the 4 weights kept (15 Dec 2026)
 
 # Type scale validated 15 Dec 2026. (size, line-height) per mode, in px, both must exist in __root.
 # default = the weight the role uses when nothing else is said.
