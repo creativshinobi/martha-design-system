@@ -257,7 +257,7 @@
   },
   "styles": [
     {
-      "name": "display/lg/400",
+      "name": "display/lg/regular",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -269,7 +269,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/lg/500",
+      "name": "display/lg/medium",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -281,7 +281,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/lg/600",
+      "name": "display/lg/semibold",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -293,7 +293,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/lg/700",
+      "name": "display/lg/bold",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -305,7 +305,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/lg/800",
+      "name": "display/lg/extrabold",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -317,7 +317,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/lg/900",
+      "name": "display/lg/black",
       "role": "display/lg",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -329,7 +329,7 @@
       "use": "Home hook, chapter opening"
     },
     {
-      "name": "display/md/400",
+      "name": "display/md/regular",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -341,7 +341,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "display/md/500",
+      "name": "display/md/medium",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -353,7 +353,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "display/md/600",
+      "name": "display/md/semibold",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -365,7 +365,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "display/md/700",
+      "name": "display/md/bold",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -377,7 +377,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "display/md/800",
+      "name": "display/md/extrabold",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -389,7 +389,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "display/md/900",
+      "name": "display/md/black",
       "role": "display/md",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -401,7 +401,7 @@
       "use": "Key phrase"
     },
     {
-      "name": "heading/xl/400",
+      "name": "heading/xl/regular",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -413,7 +413,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/xl/500",
+      "name": "heading/xl/medium",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -425,7 +425,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/xl/600",
+      "name": "heading/xl/semibold",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -437,7 +437,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/xl/700",
+      "name": "heading/xl/bold",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -449,7 +449,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/xl/800",
+      "name": "heading/xl/extrabold",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -461,7 +461,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/xl/900",
+      "name": "heading/xl/black",
       "role": "heading/xl",
       "family": "display",
       "fontFamily": "Playfair Display",
@@ -473,7 +473,7 @@
       "use": "Page title, one per screen"
     },
     {
-      "name": "heading/lg/100",
+      "name": "heading/lg/thin",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -485,7 +485,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/200",
+      "name": "heading/lg/extralight",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -497,7 +497,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/300",
+      "name": "heading/lg/light",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -509,7 +509,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/400",
+      "name": "heading/lg/regular",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -521,7 +521,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/500",
+      "name": "heading/lg/medium",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -533,7 +533,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/600",
+      "name": "heading/lg/semibold",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -545,7 +545,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/700",
+      "name": "heading/lg/bold",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -557,7 +557,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/800",
+      "name": "heading/lg/extrabold",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -569,7 +569,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/lg/900",
+      "name": "heading/lg/black",
       "role": "heading/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -581,7 +581,7 @@
       "use": "Section title"
     },
     {
-      "name": "heading/md/100",
+      "name": "heading/md/thin",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -593,7 +593,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/200",
+      "name": "heading/md/extralight",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -605,7 +605,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/300",
+      "name": "heading/md/light",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -617,7 +617,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/400",
+      "name": "heading/md/regular",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -629,7 +629,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/500",
+      "name": "heading/md/medium",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -641,7 +641,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/600",
+      "name": "heading/md/semibold",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -653,7 +653,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/700",
+      "name": "heading/md/bold",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -665,7 +665,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/800",
+      "name": "heading/md/extrabold",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -677,7 +677,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/md/900",
+      "name": "heading/md/black",
       "role": "heading/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -689,7 +689,7 @@
       "use": "Card title"
     },
     {
-      "name": "heading/sm/100",
+      "name": "heading/sm/thin",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -701,7 +701,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/200",
+      "name": "heading/sm/extralight",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -713,7 +713,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/300",
+      "name": "heading/sm/light",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -725,7 +725,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/400",
+      "name": "heading/sm/regular",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -737,7 +737,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/500",
+      "name": "heading/sm/medium",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -749,7 +749,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/600",
+      "name": "heading/sm/semibold",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -761,7 +761,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/700",
+      "name": "heading/sm/bold",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -773,7 +773,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/800",
+      "name": "heading/sm/extrabold",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -785,7 +785,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "heading/sm/900",
+      "name": "heading/sm/black",
       "role": "heading/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -797,7 +797,7 @@
       "use": "Subtitle"
     },
     {
-      "name": "body/lg/100",
+      "name": "body/lg/thin",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -809,7 +809,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/200",
+      "name": "body/lg/extralight",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -821,7 +821,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/300",
+      "name": "body/lg/light",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -833,7 +833,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/400",
+      "name": "body/lg/regular",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -845,7 +845,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/500",
+      "name": "body/lg/medium",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -857,7 +857,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/600",
+      "name": "body/lg/semibold",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -869,7 +869,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/700",
+      "name": "body/lg/bold",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -881,7 +881,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/800",
+      "name": "body/lg/extrabold",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -893,7 +893,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/lg/900",
+      "name": "body/lg/black",
       "role": "body/lg",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -905,7 +905,7 @@
       "use": "Long reading, editor"
     },
     {
-      "name": "body/md/100",
+      "name": "body/md/thin",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -917,7 +917,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/200",
+      "name": "body/md/extralight",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -929,7 +929,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/300",
+      "name": "body/md/light",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -941,7 +941,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/400",
+      "name": "body/md/regular",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -953,7 +953,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/500",
+      "name": "body/md/medium",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -965,7 +965,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/600",
+      "name": "body/md/semibold",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -977,7 +977,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/700",
+      "name": "body/md/bold",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -989,7 +989,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/800",
+      "name": "body/md/extrabold",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1001,7 +1001,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/md/900",
+      "name": "body/md/black",
       "role": "body/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1013,7 +1013,7 @@
       "use": "Running text"
     },
     {
-      "name": "body/sm/100",
+      "name": "body/sm/thin",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1025,7 +1025,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/200",
+      "name": "body/sm/extralight",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1037,7 +1037,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/300",
+      "name": "body/sm/light",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1049,7 +1049,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/400",
+      "name": "body/sm/regular",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1061,7 +1061,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/500",
+      "name": "body/sm/medium",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1073,7 +1073,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/600",
+      "name": "body/sm/semibold",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1085,7 +1085,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/700",
+      "name": "body/sm/bold",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1097,7 +1097,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/800",
+      "name": "body/sm/extrabold",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1109,7 +1109,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "body/sm/900",
+      "name": "body/sm/black",
       "role": "body/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1121,7 +1121,7 @@
       "use": "Secondary text"
     },
     {
-      "name": "label/md/100",
+      "name": "label/md/thin",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1133,7 +1133,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/200",
+      "name": "label/md/extralight",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1145,7 +1145,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/300",
+      "name": "label/md/light",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1157,7 +1157,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/400",
+      "name": "label/md/regular",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1169,7 +1169,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/500",
+      "name": "label/md/medium",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1181,7 +1181,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/600",
+      "name": "label/md/semibold",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1193,7 +1193,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/700",
+      "name": "label/md/bold",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1205,7 +1205,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/800",
+      "name": "label/md/extrabold",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1217,7 +1217,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/md/900",
+      "name": "label/md/black",
       "role": "label/md",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1229,7 +1229,7 @@
       "use": "Buttons, tabs"
     },
     {
-      "name": "label/sm/100",
+      "name": "label/sm/thin",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1241,7 +1241,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/200",
+      "name": "label/sm/extralight",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1253,7 +1253,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/300",
+      "name": "label/sm/light",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1265,7 +1265,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/400",
+      "name": "label/sm/regular",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1277,7 +1277,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/500",
+      "name": "label/sm/medium",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1289,7 +1289,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/600",
+      "name": "label/sm/semibold",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1301,7 +1301,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/700",
+      "name": "label/sm/bold",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1313,7 +1313,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/800",
+      "name": "label/sm/extrabold",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1325,7 +1325,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "label/sm/900",
+      "name": "label/sm/black",
       "role": "label/sm",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1337,7 +1337,7 @@
       "use": "Field labels, badges"
     },
     {
-      "name": "caption/100",
+      "name": "caption/thin",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1349,7 +1349,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/200",
+      "name": "caption/extralight",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1361,7 +1361,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/300",
+      "name": "caption/light",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1373,7 +1373,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/400",
+      "name": "caption/regular",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1385,7 +1385,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/500",
+      "name": "caption/medium",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1397,7 +1397,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/600",
+      "name": "caption/semibold",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1409,7 +1409,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/700",
+      "name": "caption/bold",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1421,7 +1421,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/800",
+      "name": "caption/extrabold",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1433,7 +1433,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "caption/900",
+      "name": "caption/black",
       "role": "caption",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1445,7 +1445,7 @@
       "use": "Metadata, hints"
     },
     {
-      "name": "overline/100",
+      "name": "overline/thin",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1457,7 +1457,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/200",
+      "name": "overline/extralight",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1469,7 +1469,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/300",
+      "name": "overline/light",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1481,7 +1481,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/400",
+      "name": "overline/regular",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1493,7 +1493,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/500",
+      "name": "overline/medium",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1505,7 +1505,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/600",
+      "name": "overline/semibold",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1517,7 +1517,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/700",
+      "name": "overline/bold",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1529,7 +1529,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/800",
+      "name": "overline/extrabold",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1541,7 +1541,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "overline/900",
+      "name": "overline/black",
       "role": "overline",
       "family": "body",
       "fontFamily": "DM Sans",
@@ -1553,7 +1553,7 @@
       "use": "Eyebrow, uppercase"
     },
     {
-      "name": "code/300",
+      "name": "code/light",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",
@@ -1565,7 +1565,7 @@
       "use": "Code, keyboard keys"
     },
     {
-      "name": "code/400",
+      "name": "code/regular",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",
@@ -1577,7 +1577,7 @@
       "use": "Code, keyboard keys"
     },
     {
-      "name": "code/500",
+      "name": "code/medium",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",
@@ -1589,7 +1589,7 @@
       "use": "Code, keyboard keys"
     },
     {
-      "name": "code/600",
+      "name": "code/semibold",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",
@@ -1601,7 +1601,7 @@
       "use": "Code, keyboard keys"
     },
     {
-      "name": "code/700",
+      "name": "code/bold",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",
@@ -1613,7 +1613,7 @@
       "use": "Code, keyboard keys"
     },
     {
-      "name": "code/800",
+      "name": "code/extrabold",
       "role": "code",
       "family": "code",
       "fontFamily": "Google Sans Code",

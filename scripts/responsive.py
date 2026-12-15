@@ -94,7 +94,7 @@ def styles():
     for name, r in ROLES.items():
         fam = FAMILIES[r["family"]]
         for w in fam["weights"]:
-            out.append({"name": f"{name}/{w}", "role": name, "family": r["family"], "fontFamily": fam["name"],
+            out.append({"name": f"{name}/{WEIGHT_NAMES[w].lower()}", "role": name, "family": r["family"], "fontFamily": fam["name"],
                         "weight": w, "fontStyle": WEIGHT_NAMES[w], "default": w == r["default"],
                         "letterSpacingPercent": r["tracking"], "textCase": r.get("case", "original"), "use": r["use"]})
     return out
