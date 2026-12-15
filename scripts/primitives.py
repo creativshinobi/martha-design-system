@@ -112,7 +112,7 @@ FONT_FAMILY = {
     "google-sans-code": ["Google Sans Code", "ui-monospace", "SFMono-Regular", "monospace"],
 }
 FONT_WEIGHT = [400, 500, 600, 700]
-FONT_SIZE = [12, 13, 14, 15, 16, 17, 18, 20, 24, 28, 32, 36, 40, 48, 56]
+FONT_SIZE = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56]
 LINE_HEIGHT = [16, 20, 24, 26, 28, 30, 34, 38, 42, 46, 54, 62]
 DURATION = [0, 120, 200, 320, 480]
 EASING = {"standard": [0.2, 0, 0, 1], "enter": [0, 0, 0, 1], "exit": [0.3, 0, 1, 1]}
