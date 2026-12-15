@@ -1,0 +1,1628 @@
+{
+  "$description": "Text styles: one per role × available weight. Bound to responsive typography/* variables.",
+  "roles": {
+    "display/lg": {
+      "family": "display",
+      "default": 700,
+      "tracking": -1,
+      "use": "Home hook, chapter opening",
+      "desktop": {
+        "size": 56,
+        "lineHeight": 62
+      },
+      "mobile": {
+        "size": 40,
+        "lineHeight": 46
+      },
+      "desktop-compact": {
+        "size": 56,
+        "lineHeight": 62
+      }
+    },
+    "display/md": {
+      "family": "display",
+      "default": 700,
+      "tracking": -1,
+      "use": "Key phrase",
+      "desktop": {
+        "size": 40,
+        "lineHeight": 46
+      },
+      "mobile": {
+        "size": 32,
+        "lineHeight": 38
+      },
+      "desktop-compact": {
+        "size": 40,
+        "lineHeight": 46
+      }
+    },
+    "heading/xl": {
+      "family": "display",
+      "default": 700,
+      "tracking": -1,
+      "use": "Page title, one per screen",
+      "desktop": {
+        "size": 32,
+        "lineHeight": 38
+      },
+      "mobile": {
+        "size": 28,
+        "lineHeight": 34
+      },
+      "desktop-compact": {
+        "size": 28,
+        "lineHeight": 34
+      }
+    },
+    "heading/lg": {
+      "family": "body",
+      "default": 700,
+      "tracking": 0,
+      "use": "Section title",
+      "desktop": {
+        "size": 24,
+        "lineHeight": 30
+      },
+      "mobile": {
+        "size": 20,
+        "lineHeight": 26
+      },
+      "desktop-compact": {
+        "size": 20,
+        "lineHeight": 26
+      }
+    },
+    "heading/md": {
+      "family": "body",
+      "default": 600,
+      "tracking": 0,
+      "use": "Card title",
+      "desktop": {
+        "size": 20,
+        "lineHeight": 26
+      },
+      "mobile": {
+        "size": 18,
+        "lineHeight": 24
+      },
+      "desktop-compact": {
+        "size": 18,
+        "lineHeight": 24
+      }
+    },
+    "heading/sm": {
+      "family": "body",
+      "default": 600,
+      "tracking": 0,
+      "use": "Subtitle",
+      "desktop": {
+        "size": 18,
+        "lineHeight": 24
+      },
+      "mobile": {
+        "size": 16,
+        "lineHeight": 24
+      },
+      "desktop-compact": {
+        "size": 16,
+        "lineHeight": 20
+      }
+    },
+    "body/lg": {
+      "family": "body",
+      "default": 400,
+      "tracking": 0,
+      "use": "Long reading, editor",
+      "desktop": {
+        "size": 18,
+        "lineHeight": 28
+      },
+      "mobile": {
+        "size": 18,
+        "lineHeight": 28
+      },
+      "desktop-compact": {
+        "size": 16,
+        "lineHeight": 24
+      }
+    },
+    "body/md": {
+      "family": "body",
+      "default": 400,
+      "tracking": 0,
+      "use": "Running text",
+      "desktop": {
+        "size": 16,
+        "lineHeight": 24
+      },
+      "mobile": {
+        "size": 16,
+        "lineHeight": 24
+      },
+      "desktop-compact": {
+        "size": 14,
+        "lineHeight": 20
+      }
+    },
+    "body/sm": {
+      "family": "body",
+      "default": 400,
+      "tracking": 0,
+      "use": "Secondary text",
+      "desktop": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "mobile": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "desktop-compact": {
+        "size": 12,
+        "lineHeight": 16
+      }
+    },
+    "label/md": {
+      "family": "body",
+      "default": 600,
+      "tracking": 0,
+      "use": "Buttons, tabs",
+      "desktop": {
+        "size": 16,
+        "lineHeight": 20
+      },
+      "mobile": {
+        "size": 16,
+        "lineHeight": 20
+      },
+      "desktop-compact": {
+        "size": 14,
+        "lineHeight": 20
+      }
+    },
+    "label/sm": {
+      "family": "body",
+      "default": 600,
+      "tracking": 0,
+      "use": "Field labels, badges",
+      "desktop": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "mobile": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "desktop-compact": {
+        "size": 12,
+        "lineHeight": 16
+      }
+    },
+    "caption": {
+      "family": "body",
+      "default": 500,
+      "tracking": 0,
+      "use": "Metadata, hints",
+      "desktop": {
+        "size": 12,
+        "lineHeight": 16
+      },
+      "mobile": {
+        "size": 12,
+        "lineHeight": 16
+      },
+      "desktop-compact": {
+        "size": 12,
+        "lineHeight": 16
+      }
+    },
+    "overline": {
+      "family": "body",
+      "default": 700,
+      "tracking": 8,
+      "case": "upper",
+      "use": "Eyebrow, uppercase",
+      "desktop": {
+        "size": 12,
+        "lineHeight": 16
+      },
+      "mobile": {
+        "size": 12,
+        "lineHeight": 16
+      },
+      "desktop-compact": {
+        "size": 12,
+        "lineHeight": 16
+      }
+    },
+    "code": {
+      "family": "code",
+      "default": 400,
+      "tracking": 0,
+      "use": "Code, keyboard keys",
+      "desktop": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "mobile": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "desktop-compact": {
+        "size": 12,
+        "lineHeight": 16
+      }
+    }
+  },
+  "styles": [
+    {
+      "name": "display/lg/400",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/lg/500",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/lg/600",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/lg/700",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": true,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/lg/800",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/lg/900",
+      "role": "display/lg",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Home hook, chapter opening"
+    },
+    {
+      "name": "display/md/400",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "display/md/500",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "display/md/600",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "display/md/700",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": true,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "display/md/800",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "display/md/900",
+      "role": "display/md",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Key phrase"
+    },
+    {
+      "name": "heading/xl/400",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/xl/500",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/xl/600",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/xl/700",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": true,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/xl/800",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/xl/900",
+      "role": "heading/xl",
+      "family": "display",
+      "fontFamily": "Playfair Display",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": -1,
+      "textCase": "original",
+      "use": "Page title, one per screen"
+    },
+    {
+      "name": "heading/lg/100",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/200",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/300",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/400",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/500",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/600",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/700",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/800",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/lg/900",
+      "role": "heading/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Section title"
+    },
+    {
+      "name": "heading/md/100",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/200",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/300",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/400",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/500",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/600",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/700",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/800",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/md/900",
+      "role": "heading/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Card title"
+    },
+    {
+      "name": "heading/sm/100",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/200",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/300",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/400",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/500",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/600",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/700",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/800",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "heading/sm/900",
+      "role": "heading/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Subtitle"
+    },
+    {
+      "name": "body/lg/100",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/200",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/300",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/400",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/500",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/600",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/700",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/800",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/lg/900",
+      "role": "body/lg",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Long reading, editor"
+    },
+    {
+      "name": "body/md/100",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/200",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/300",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/400",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/500",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/600",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/700",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/800",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/md/900",
+      "role": "body/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Running text"
+    },
+    {
+      "name": "body/sm/100",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/200",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/300",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/400",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/500",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/600",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/700",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/800",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "body/sm/900",
+      "role": "body/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Secondary text"
+    },
+    {
+      "name": "label/md/100",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/200",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/300",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/400",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/500",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/600",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/700",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/800",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/md/900",
+      "role": "label/md",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Buttons, tabs"
+    },
+    {
+      "name": "label/sm/100",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/200",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/300",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/400",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/500",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/600",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/700",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/800",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "label/sm/900",
+      "role": "label/sm",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Field labels, badges"
+    },
+    {
+      "name": "caption/100",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/200",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/300",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/400",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/500",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/600",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/700",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/800",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "caption/900",
+      "role": "caption",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Metadata, hints"
+    },
+    {
+      "name": "overline/100",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 100,
+      "fontStyle": "Thin",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/200",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 200,
+      "fontStyle": "ExtraLight",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/300",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/400",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/500",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/600",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/700",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": true,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/800",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "overline/900",
+      "role": "overline",
+      "family": "body",
+      "fontFamily": "DM Sans",
+      "weight": 900,
+      "fontStyle": "Black",
+      "default": false,
+      "letterSpacingPercent": 8,
+      "textCase": "upper",
+      "use": "Eyebrow, uppercase"
+    },
+    {
+      "name": "code/300",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 300,
+      "fontStyle": "Light",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    },
+    {
+      "name": "code/400",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 400,
+      "fontStyle": "Regular",
+      "default": true,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    },
+    {
+      "name": "code/500",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 500,
+      "fontStyle": "Medium",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    },
+    {
+      "name": "code/600",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 600,
+      "fontStyle": "SemiBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    },
+    {
+      "name": "code/700",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 700,
+      "fontStyle": "Bold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    },
+    {
+      "name": "code/800",
+      "role": "code",
+      "family": "code",
+      "fontFamily": "Google Sans Code",
+      "weight": 800,
+      "fontStyle": "ExtraBold",
+      "default": false,
+      "letterSpacingPercent": 0,
+      "textCase": "original",
+      "use": "Code, keyboard keys"
+    }
+  ]
+}

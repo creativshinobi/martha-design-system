@@ -1,0 +1,195 @@
+{
+  "$description": "Martha — responsive, mode « desktop ». Aliases to __root only.",
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": "{font.family.playfair-display}"
+      },
+      "body": {
+        "$value": "{font.family.dm-sans}"
+      },
+      "code": {
+        "$value": "{font.family.google-sans-code}"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "100": {
+        "$value": "{font.weight.100}"
+      },
+      "200": {
+        "$value": "{font.weight.200}"
+      },
+      "300": {
+        "$value": "{font.weight.300}"
+      },
+      "400": {
+        "$value": "{font.weight.400}"
+      },
+      "500": {
+        "$value": "{font.weight.500}"
+      },
+      "600": {
+        "$value": "{font.weight.600}"
+      },
+      "700": {
+        "$value": "{font.weight.700}"
+      },
+      "800": {
+        "$value": "{font.weight.800}"
+      },
+      "900": {
+        "$value": "{font.weight.900}"
+      }
+    },
+    "display": {
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.56}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.62}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.40}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.46}"
+        }
+      }
+    },
+    "heading": {
+      "xl": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.32}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.38}"
+        }
+      },
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.24}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.30}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.20}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.26}"
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.18}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.24}"
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.18}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.28}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.16}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.24}"
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.14}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.20}"
+        }
+      }
+    },
+    "label": {
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.16}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.20}"
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font.size.14}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{font.line-height.20}"
+        }
+      }
+    },
+    "caption": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.16}"
+      }
+    },
+    "overline": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.16}"
+      }
+    },
+    "code": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.14}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.20}"
+      }
+    }
+  }
+}
