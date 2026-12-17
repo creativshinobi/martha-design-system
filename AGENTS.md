@@ -76,6 +76,14 @@ Martha speaks like an **older sister who defended her master's a few years ago**
 
 Formats: amounts `3 100 FCFA` (non-breaking space), dates `12 mars 2027`, French quotes « ».
 
+## Field sizes
+
+Inputs (text-field, email-field, phone-field, password-field) have a `size` property:
+- `lg` — 48 px (`size/control/lg`), 16 px text, 24 px icons. Mobile and tablet; main forms.
+- `md` — 40 px, 16 px text, 20 px icons. Desktop: secondary forms, settings, dialogs.
+- `sm` — 32 px, 14 px text, 16 px icons. Desktop-compact (back-office) only. **Never on a touch screen.**
+Default by mode: mobile → lg, desktop → md, desktop-compact → sm. On touch screens the touch target is ≥ 44 px and the text in a field is ≥ 16 px (iOS zooms below).
+
 ## Accessibility (WCAG 2.2 AA, checked by `scripts/validate.mjs`)
 
 - Text ≥ 4.5:1, non-text elements ≥ 3:1 in both themes. The report is in `build/contrast-report.json`.
