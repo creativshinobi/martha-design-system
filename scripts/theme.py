@@ -7,7 +7,7 @@ Grammar (decided 17 Dec 2026): color / element / role / modifier / state
             main (Mandarine) · ai (Soleil) · author (Lagon) · progress (Iris)
             feedback/default · valid · invalid · attention · info · new
   modifier  subtle · solid · strong · contrast
-  state     initial · hover · pressed · checked · focus · inactive · completed · visited · fetching
+  state     initial · hover · pressed · checked · focus · inactive · read-only · completed · visited · fetching
 No hierarchy words (primary, secondary…). Every value aliases a __root primitive.
 
 Step 1: only the roles used by input_password, input_text-field and _content
