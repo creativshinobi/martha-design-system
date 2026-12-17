@@ -1,0 +1,129 @@
+{
+  "$description": "Martha — theme, mode « dark ». Aliases to __root only.",
+  "color": {
+    "background": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.ink.950}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.ink.850}",
+        "inactive": {
+          "$type": "color",
+          "$value": "{color.ink.800}"
+        }
+      },
+      "feedback": {
+        "valid": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{color.opacity.lagoon.20}"
+          }
+        },
+        "invalid": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{color.opacity.red.20}"
+          }
+        },
+        "attention": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{color.opacity.sun.20}"
+          }
+        }
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.ink.50}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.ink.400}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{color.ink.500}"
+      },
+      "main": {
+        "$type": "color",
+        "$value": "{color.tangerine.400}"
+      },
+      "feedback": {
+        "valid": {
+          "$type": "color",
+          "$value": "{color.lagoon.300}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{color.red.300}"
+        }
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.ink.50}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.ink.400}"
+      },
+      "feedback": {
+        "valid": {
+          "$type": "color",
+          "$value": "{color.lagoon.400}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{color.red.400}"
+        },
+        "attention": {
+          "$type": "color",
+          "$value": "{color.sun.500}"
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.ink.800}",
+        "hover": {
+          "$type": "color",
+          "$value": "{color.tangerine.700}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.tangerine.500}"
+        }
+      },
+      "feedback": {
+        "valid": {
+          "$type": "color",
+          "$value": "{color.lagoon.400}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{color.red.400}"
+        },
+        "attention": {
+          "$type": "color",
+          "$value": "{color.sun.500}"
+        }
+      }
+    },
+    "shadow": {
+      "focus": {
+        "$type": "color",
+        "$value": "{color.opacity.tangerine.20}"
+      }
+    }
+  }
+}
