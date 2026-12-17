@@ -6,7 +6,7 @@ component: phone-field
 archetype: field
 extends: text-field
 status: ready
-version: 1.0.0
+version: 1.1.0
 purpose: Phone number input with the country flag (Cameroon by default).
 use_when: The student gives a phone number (account, Mobile Money payment, contact).
 dont_use: [any other number]
@@ -32,7 +32,7 @@ anatomy_differences:
   country: { holds: country-chip, before: value }
   country-chip: { background: color/background/subtle, height: same as _value-chip, padding-x: { lg: spacing/padding/sm, md: spacing/padding/sm, sm: spacing/padding/xs }, radius: same as _value-chip }
   CM: { component: CM (flag), size: { lg: size/icon/md, md: size/icon/sm, sm: size/icon/xs } }
-  hint: { only: feedback=invalid, icon: info-circle }
+  hint: { only: feedback=invalid, icon: none, note: "the error icon lives in the control only" }
 
 states_differences:
   read-only: { country-chip.background: color/background/subtle/inactive }

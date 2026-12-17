@@ -7,7 +7,7 @@
 component: text-field
 archetype: field                 # shared with password-field, phone-field, email-field
 status: ready
-version: 1.0.0
+version: 1.1.0
 purpose: Single-line input with a label, an optional marker and a hint.
 use_when: The student types a short value (name, title, university).
 dont_use:
@@ -63,7 +63,7 @@ anatomy:
   value-text: { element: native <input type="text">, text-style: { lg: body/md/regular, md: body/md/regular, sm: body/sm/regular } }
   info-circle: { when: feedback=invalid, size: { lg: size/icon/md, md: size/icon/sm, sm: size/icon/xs }, color: color/icon/feedback/invalid }
   hint: { layout: horizontal, gap: spacing/gap/xs }
-  lightbulb: { size: size/icon/xs, color: color/icon/subtle, swapped_for: info-circle when invalid }
+  lightbulb: { size: size/icon/xs, color: color/icon/subtle, hidden: feedback=invalid }
   hint-text: { text-style: caption/regular, color: color/text/subtle }
 
 # ---------------------------------------------------------------------------
@@ -90,7 +90,7 @@ feedback:
     control.border: color/border/feedback/invalid
     _value-chip: { feedback: invalid, background: color/background/feedback/invalid/subtle }
     info-circle: visible
-    hint: { icon: info-circle (color/icon/feedback/invalid), text-style: caption/medium, color: color/text/feedback/invalid }
+    hint: { icon: none, text-style: caption/medium, color: color/text/feedback/invalid }   # the error icon lives in the control only (decided 17 Dec 2026)
   only_with: [focus, completed]
 
 # ---------------------------------------------------------------------------

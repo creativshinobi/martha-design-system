@@ -5,7 +5,7 @@ component: email-field
 archetype: field
 extends: phone-field
 status: ready
-version: 1.0.0
+version: 1.1.0
 purpose: E-mail address input.
 use_when: The student gives an e-mail address (sign-up, receipts, password reset).
 dont_use: [sign-in with Google or Facebook → buttons]

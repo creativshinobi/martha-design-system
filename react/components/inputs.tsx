@@ -43,7 +43,7 @@ interface ShellProps {
   trailing?: ReactNode;          // status icon or show / hide button
   meter?: boolean;
   hint?: ReactNode;
-  hintIcon: keyof typeof ICON;
+  hintIcon?: keyof typeof ICON;   // none on an error: the icon is already in the control
   live?: boolean;                // announce the hint (errors, strength, match)
   className?: string;
   children: ReactNode;           // the _value-chip
@@ -72,7 +72,7 @@ function Shell(p: ShellProps) {
       </div>
       {p.hint ? (
         <div className="m-input__hint" id={`${p.id}-hint`} aria-live={p.live ? "polite" : undefined}>
-          <Icon name={p.hintIcon} />
+          {p.hintIcon ? <Icon name={p.hintIcon} /> : null}
           <span className="m-input__hint-text">{p.hint}</span>
         </div>
       ) : null}
@@ -119,7 +119,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     <Shell component="text-field" id={fid} label={label} optional={optional} size={size} className={className}
       feedback={error ? "invalid" : "default"} inactive={disabled} readOnly={readOnly}
       trailing={error ? <Icon name="info-circle" className="m-input__status-icon" /> : null}
-      hint={message} hintIcon={error ? "info-circle" : "lightbulb"} live={!!error}>
+      hint={message} hintIcon={error ? undefined : "lightbulb"} live={!!error}>
       <span className="m-input__value-chip" data-value={v.current || placeholder || ""} data-empty={!v.current || undefined}>
         <input ref={ref} id={fid} className="m-input__value-text" size={1} type="text" value={value} defaultValue={defaultValue}
           placeholder={placeholder} disabled={disabled} readOnly={readOnly}
@@ -146,7 +146,7 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(function
       feedback={error ? "invalid" : "default"} inactive={disabled} readOnly={readOnly}
       prefix={<Icon name="at" />}
       trailing={error ? <Icon name="info-circle" className="m-input__status-icon" /> : null}
-      hint={error} hintIcon="info-circle" live>
+      hint={error} live>
       <span className="m-input__value-chip" data-value={v.current || placeholder} data-empty={!v.current || undefined}>
         <input ref={ref} id={fid} className="m-input__value-text" size={1} type="email" inputMode="email" autoComplete="email"
           autoCapitalize="off" spellCheck={false} value={value} defaultValue={defaultValue} placeholder={placeholder}
@@ -177,7 +177,7 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(function
       feedback={error ? "invalid" : "default"} inactive={disabled} readOnly={readOnly}
       prefix={<><FlagCM size={24} /><span className="m-visually-hidden">{countryLabel}</span></>}
       trailing={error ? <Icon name="info-circle" className="m-input__status-icon" /> : null}
-      hint={error} hintIcon="info-circle" live>
+      hint={error} live>
       <span className="m-input__value-chip" data-value={v.current || placeholder} data-empty={!v.current || undefined}>
         <input ref={ref} id={fid} className="m-input__value-text" size={1} type="tel" inputMode="tel" autoComplete="tel"
           value={value} defaultValue={defaultValue} placeholder={placeholder} disabled={disabled} readOnly={readOnly}

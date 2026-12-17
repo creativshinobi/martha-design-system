@@ -1470,7 +1470,7 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-input__icon-button::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); } /* 44 × 44 hit area */
 .m-input__icon-button:focus-visible { outline: var(--m-border-width-md) solid var(--m-color-border-default-focus); outline-offset: var(--m-spacing-gap-2xs); }
 
-/* hint: lightbulb + help text, or info-circle + error */
+/* hint: lightbulb + help text, or the error alone (its icon is already in the control) */
 .m-input__hint { display: flex; align-items: center; gap: var(--m-spacing-gap-xs); }
 .m-input__hint svg { width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); flex: none; color: var(--m-color-icon-subtle); }
 .m-input__hint-text { font: var(--m-text-caption-regular); color: var(--m-color-text-subtle); }
@@ -1505,7 +1505,6 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-input[data-feedback="invalid"] .m-input__control:hover { border-color: var(--m-color-border-feedback-invalid); }
 .m-input[data-feedback="invalid"] .m-input__value-chip:not([data-empty]) { background: var(--m-color-background-feedback-invalid-subtle); }
 .m-input[data-feedback="invalid"] .m-input__status-icon { color: var(--m-color-icon-feedback-invalid); }
-.m-input[data-feedback="invalid"] .m-input__hint svg { color: var(--m-color-icon-feedback-invalid); }
 .m-input[data-feedback="invalid"] .m-input__hint-text { font: var(--m-text-caption-medium); color: var(--m-color-text-feedback-invalid); }
 .m-input[data-feedback="valid"] .m-input__control,
 .m-input[data-feedback="valid"] .m-input__control:hover { border-color: var(--m-color-border-feedback-valid); }
