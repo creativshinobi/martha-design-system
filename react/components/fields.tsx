@@ -29,43 +29,7 @@ function FieldShell({ id, label, hint, error, count, children, className }: Fiel
 
 const describe = (id: string, hint?: ReactNode, error?: ReactNode) => (hint || error ? `${id}-hint` : undefined);
 
-export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
-  /** Always visible, never replaced by the placeholder. */
-  label: string;
-  hint?: ReactNode;
-  /** Replaces the hint. What happened + what to do. */
-  error?: ReactNode;
-  /** 20 px icon inside the field, before the text (e.g. search). Decorative. */
-  icon?: ReactNode;
-}
-
-/** Single-line text input. The placeholder is an example, never an instruction. */
-export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { label, hint, error, icon, id, className, maxLength, value, defaultValue, ...rest },
-  ref,
-) {
-  const autoId = useId();
-  const fid = id ?? autoId;
-  const len = String(value ?? defaultValue ?? "").length;
-  const input = (
-      <input
-        ref={ref}
-        id={fid}
-        className="m-field__control"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describe(fid, hint, error)}
-        maxLength={maxLength}
-        value={value}
-        defaultValue={defaultValue}
-        {...rest}
-      />
-  );
-  return (
-    <FieldShell id={fid} label={label} hint={hint} error={error} count={maxLength ? `${len}/${maxLength}` : undefined} className={className}>
-      {icon ? <span className="m-field__wrap"><span className="m-field__icon" aria-hidden="true">{icon}</span>{input}</span> : input}
-    </FieldShell>
-  );
-});
+// TextField moved to ./inputs (field archetype v2, aligned with Figma and contracts/text-field.contract.yaml).
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;

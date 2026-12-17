@@ -1,0 +1,52 @@
+# Contract — phone-field
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+# Same anatomy, sizes and states as text-field (text-field.contract.yaml); only the differences are listed.
+
+component: phone-field
+archetype: field
+extends: text-field
+status: ready
+version: 1.0.0
+purpose: Phone number input with the country flag (Cameroon by default).
+use_when: The student gives a phone number (account, Mobile Money payment, contact).
+dont_use: [any other number]
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Inputs, node: "80:2602", set: phone-field, variants: 24 }
+  react: { name: PhoneField, file: react/components/inputs.tsx }
+  css: { root: '.m-input[data-component="phone-field"]', file: build/fields.css }
+  docs: { notion: "Field components — contracts" }
+
+props:
+  size: { values: [lg, md, sm], default: by-mode }
+  state: { values: [initial, hover, focus, completed, inactive, read-only] }
+  feedback: { values: [default, invalid], code: "error?: ReactNode" }
+  label: { type: boolean, default: true }
+  optional: { type: boolean, default: true, code: "optional?: boolean (default false)" }
+  hint: { type: boolean, default: true, note: "shown only with feedback=invalid" }
+  help-icon: { type: boolean, default: false }
+  code_only:
+    countryLabel: { type: string, default: "Cameroun, +237", note: text alternative of the flag }
+
+anatomy_differences:
+  country: { holds: country-chip, before: value }
+  country-chip: { background: color/background/subtle, height: same as _value-chip, padding-x: { lg: spacing/padding/sm, md: spacing/padding/sm, sm: spacing/padding/xs }, radius: same as _value-chip }
+  CM: { component: CM (flag), size: { lg: size/icon/md, md: size/icon/sm, sm: size/icon/xs } }
+  hint: { only: feedback=invalid, icon: info-circle }
+
+states_differences:
+  read-only: { country-chip.background: color/background/subtle/inactive }
+
+content:
+  label: "« Numéro de téléphone »"
+  placeholder: "« Ex. : 6 96 89 58 36 »"
+  format: pairs after the first digit (6 96 89 58 36)
+  error: "« Numéro invalide : vérifie les 9 chiffres. »"
+
+accessibility:
+  - <input type="tel" inputmode="tel" autocomplete="tel">.
+  - The flag has a text alternative (« Cameroun, +237 »), the image itself is aria-hidden.
+  - Error linked with aria-describedby, aria-invalid, announced (aria-live="polite"); never colour alone.
+
+example:
+  react: "<PhoneField error=\"Numéro invalide : vérifie les 9 chiffres.\" defaultValue=\"6 97 32\" />"

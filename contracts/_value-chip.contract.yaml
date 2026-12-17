@@ -1,0 +1,43 @@
+# Contract — _value-chip (internal part, starts with « _ »: not published, used inside the field archetype)
+# Token names = Figma variable names. CSS: .m-input__value-chip in build/fields.css.
+
+component: _value-chip
+archetype: field
+status: ready
+version: 1.0.0
+purpose: The pill behind the typed value. It hugs the text, so the student sees exactly what was typed.
+internal: true                       # never used on its own
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Inputs, node: "37:7348", set: _value-chip, variants: 11 }
+  css: { part: .m-input__value-chip, file: build/fields.css }
+  react: { file: react/components/inputs.tsx, note: "rendered by every field, not exported" }
+
+props:
+  content: { values: [placeholder, revealed, masked], code: "data-empty when there is no value; masked = password, revealed=false" }
+  feedback: { values: [default, valid, invalid, attention], code: "inherits data-feedback from the field root" }
+  state: { values: [initial, inactive, read-only], code: "inherits data-inactive / data-read-only from the field root" }
+
+anatomy:
+  root:
+    layout: horizontal, hug width
+    height: { field lg: size/control/md, field md: size/control/sm, field sm: size/control/xs }
+    padding-x: spacing/padding/sm
+    gap: spacing/gap/sm
+    radius: { field lg: radius/sm, field md: radius/sm, field sm: radius/xs }
+  value-text: { text-style: "body/md/regular (sm field: body/sm/regular)", color: color/text/default }
+  placeholder-text: { text-style: same as value-text, color: color/text/placeholder }
+  masked: "          \"one dot per character (Figma: dot icons), same height as the text\""
+
+backgrounds:
+  placeholder: none
+  default: color/background/subtle
+  valid: color/background/feedback/valid/subtle
+  invalid: color/background/feedback/invalid/subtle
+  attention: color/background/feedback/attention/subtle
+  inactive: color/background/subtle/inactive      # and the chip fills the whole width
+  read-only: color/background/subtle/inactive     # text stays color/text/default
+
+code_note: >
+  In code the chip wraps the native <input>. Its width comes from an invisible copy of the value
+  (data-value + ::after), so it hugs the text like the Figma HUG, and never overflows the control.

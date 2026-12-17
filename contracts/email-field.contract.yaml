@@ -1,0 +1,45 @@
+# Contract — email-field
+# Built on the phone-field model: the flag becomes the « at » icon. Only the differences are listed.
+
+component: email-field
+archetype: field
+extends: phone-field
+status: ready
+version: 1.0.0
+purpose: E-mail address input.
+use_when: The student gives an e-mail address (sign-up, receipts, password reset).
+dont_use: [sign-in with Google or Facebook → buttons]
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Inputs, node: "98:654", set: email-field, variants: 24 }
+  react: { name: EmailField, file: react/components/inputs.tsx }
+  css: { root: '.m-input[data-component="email-field"]', file: build/fields.css }
+  docs: { notion: "Field components — contracts" }
+
+props:
+  size: { values: [lg, md, sm], default: by-mode }
+  state: { values: [initial, hover, focus, completed, inactive, read-only] }
+  feedback: { values: [default, invalid], code: "error?: ReactNode" }
+  label: { type: boolean, default: true }
+  optional: { type: boolean, default: true, code: "optional?: boolean (default false)" }
+  hint: { type: boolean, default: true, note: "shown only with feedback=invalid" }
+  help-icon: { type: boolean, default: false }
+
+anatomy_differences:
+  prefix: { holds: prefix-chip }
+  prefix-chip: { same as phone-field country-chip }
+  at: { icon: at, color: color/icon/default, size: { lg: size/icon/md, md: size/icon/sm, sm: size/icon/xs }, decorative: true }
+
+content:
+  label: "« Adresse e-mail »"
+  placeholder: "« Ex. : awa.ndiaye@gmail.com »"
+  error: "« Adresse invalide : vérifie le @ et le domaine. »"
+  check: when the field is left, not on every key.
+
+accessibility:
+  - <input type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">.
+  - The @ icon is decorative (aria-hidden).
+  - Error linked with aria-describedby, aria-invalid, announced (aria-live="polite"); never colour alone.
+
+example:
+  react: "<EmailField error=\"Adresse invalide : vérifie le @ et le domaine.\" defaultValue=\"awa.ndiaye@\" />"

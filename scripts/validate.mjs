@@ -63,7 +63,7 @@ for (const c of manifest.components) {
   for (const k of ["name", "category", "class", "example", "figma"]) if (!c[k]) fail(`manifest › ${c.name ?? "?"}`, `missing field "${k}"`);
   if (names.has(c.name)) fail(`manifest › ${c.name}`, "duplicate name"); names.add(c.name);
   const cls = (c.class.match(/m-[\w-]+/) || [])[0];
-  if (cls && !css.includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css`);
+  if (cls && !css.includes(`.${cls}`) && !read("build/fields.css").includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css and fields.css`);
   for (const p of c.props || []) if (p.type === "enum" && p.default && !p.values.includes(p.default)) fail(`manifest › ${c.name}.${p.name}`, "default not among allowed values");
 }
 
@@ -83,6 +83,45 @@ for (const f of readdirSync(join(ROOT, "react/components"))) {
   });
 }
 
+// 7. Field archetype v2 (build/fields.css) — reads ONLY build/tokens.css -------
+const v2Css = read("build/tokens.css");
+const v2Defined = new Set([...v2Css.matchAll(/(--m-[\w-]+)\s*:/g)].map((m) => m[1]));
+const fieldsCss = read("build/fields.css");
+const localDefined = new Set([...fieldsCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]).filter((n) => !n.startsWith("--m-")));
+fieldsCss.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).split("\n").forEach((code, i) => {
+  const where = `fields.css:${i + 1}`;
+  if (/#[0-9a-fA-F]{3,8}\b/.test(code)) fail(where, "raw hex colour");
+  if (/\b(rgb|rgba|hsl|hsla)\(/.test(code)) fail(where, "raw rgb/hsl colour");
+  if (/--m-color-(sun|lagoon|tangerine|iris|ink|cotton|white|red|opacity)-/.test(code)) fail(where, "__root primitive used directly");
+  if (/--m-(size|radius|border-width|font|opacity|duration|easing)-\d/.test(code) && !/--m-(duration|easing)-/.test(code)) fail(where, "__root primitive used directly (use a responsive role)");
+  for (const m of code.matchAll(/var\((--[\w-]+)/g)) if (!v2Defined.has(m[1]) && !localDefined.has(m[1])) fail(where, `undefined variable ${m[1]} (not in build/tokens.css)`);
+});
+
+// 8. Contracts — every token name exists in the Figma collections, every React name is exported
+const figmaNames = new Set();
+const flat = (node, path = []) => { for (const [k, v] of Object.entries(node || {})) {
+  if (k.startsWith("$") && k !== "$root") continue; if (!v || typeof v !== "object") continue;
+  const p = k === "$root" ? path : [...path, k]; if ("$value" in v) figmaNames.add(p.join("/")); flat(v, p); } };
+flat(json("tokens/root.tokens.json")); flat(json("tokens/responsive.desktop.tokens.json")); flat(json("tokens/theme.light.tokens.json"));
+const textStyles = new Set(json("tokens/text-styles.json").styles.map((s) => s.name));
+const tokenRe = /\b((?:color|spacing|size|radius|border\/width|typography)\/[a-z0-9\/-]+[a-z0-9])/g;
+for (const f of readdirSync(join(ROOT, "contracts")).filter((x) => x.endsWith(".contract.yaml"))) {
+  const text = read(`contracts/${f}`);
+  for (const line of text.split("\n")) {
+    if (line.trim().startsWith("#")) continue;
+    for (const m of line.matchAll(tokenRe)) {
+      const n = m[1];
+      if (n.endsWith("/*") || /\/\*$/.test(n)) continue;
+      if (!figmaNames.has(n)) fail(`contracts/${f}`, `unknown token ${n} (not a Figma variable)`);
+    }
+    for (const m of line.matchAll(/text-style:\s*"?([a-z]+\/[a-z]+(?:\/[a-z]+)?)/g))
+      if (!textStyles.has(m[1])) fail(`contracts/${f}`, `unknown text style ${m[1]}`);
+  }
+  const r = text.match(/react:\s*\{\s*name:\s*(\w+)/);
+  if (r && !exported.has(r[1])) fail(`contracts/${f}`, `React component ${r[1]} not exported`);
+  if (!/figma:\s*\{[^}]*node:\s*"\d+:\d+"/.test(text)) fail(`contracts/${f}`, "missing Figma node");
+}
+
 // Report ---------------------------------------------------------------------
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
-console.log(`✓ ${index.size} tokens, ${manifest.components.length} components (CSS + React + stories), ${defined.size} CSS variables — all compliant.`);
+console.log(`✓ ${index.size} tokens, ${manifest.components.length} components (CSS + React + stories), ${defined.size + v2Defined.size} CSS variables, ${readdirSync(join(ROOT, "contracts")).length} contracts — all compliant.`);

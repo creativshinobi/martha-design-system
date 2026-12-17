@@ -1,0 +1,167 @@
+/*
+ * Martha Design System — field archetype (v2): text-field, password-field, phone-field, email-field.
+ * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
+ * Contract of each component: contracts/<name>.contract.yaml. Figma: page « Inputs ».
+ * Class names = Figma layer names: .m-input__label-row ↔ layer « label-row », etc.
+ * Checked by scripts/validate.mjs (no raw colour, no primitive, every variable defined).
+ */
+
+/* ---------- Size: lg · md · sm (Figma property « size ») ---------- */
+.m-input,
+.m-input[data-size="lg"] {
+  --field-height: var(--m-size-control-lg);
+  --field-chip-height: var(--m-size-control-md);
+  --field-icon: var(--m-size-icon-md);
+  --field-radius: var(--m-radius-md);
+  --field-chip-radius: var(--m-radius-sm);
+  --field-padding-start: var(--m-spacing-padding-xs);
+  --field-padding-end: var(--m-spacing-padding-md);
+  --field-prefix-padding: var(--m-spacing-padding-sm);
+  --field-value-font: var(--m-text-body-md-regular);
+}
+.m-input[data-size="md"] {
+  --field-height: var(--m-size-control-md);
+  --field-chip-height: var(--m-size-control-sm);
+  --field-icon: var(--m-size-icon-sm);
+  --field-padding-end: var(--m-spacing-padding-sm);
+}
+.m-input[data-size="sm"] {                       /* desktop-compact only, never on a touch screen */
+  --field-height: var(--m-size-control-sm);
+  --field-chip-height: var(--m-size-control-xs);
+  --field-icon: var(--m-size-icon-xs);
+  --field-radius: var(--m-radius-sm);
+  --field-chip-radius: var(--m-radius-xs);
+  --field-padding-end: var(--m-spacing-padding-sm);
+  --field-prefix-padding: var(--m-spacing-padding-xs);
+  --field-value-font: var(--m-text-body-sm-regular);
+}
+/* No size given: the responsive mode decides. mobile → lg · desktop → md · desktop-compact → sm */
+@media (min-width: 1024px) {
+  :root:not([data-mode="mobile"]) .m-input:not([data-size]) {
+    --field-height: var(--m-size-control-md);
+    --field-chip-height: var(--m-size-control-sm);
+    --field-icon: var(--m-size-icon-sm);
+    --field-padding-end: var(--m-spacing-padding-sm);
+  }
+  [data-mode="desktop-compact"] .m-input:not([data-size]) {
+    --field-height: var(--m-size-control-sm);
+    --field-chip-height: var(--m-size-control-xs);
+    --field-icon: var(--m-size-icon-xs);
+    --field-radius: var(--m-radius-sm);
+    --field-chip-radius: var(--m-radius-xs);
+    --field-padding-end: var(--m-spacing-padding-sm);
+    --field-prefix-padding: var(--m-spacing-padding-xs);
+    --field-value-font: var(--m-text-body-sm-regular);
+  }
+}
+[data-mode="desktop"] .m-input:not([data-size]) {
+  --field-height: var(--m-size-control-md);
+  --field-chip-height: var(--m-size-control-sm);
+  --field-icon: var(--m-size-icon-sm);
+  --field-padding-end: var(--m-spacing-padding-sm);
+}
+
+/* ---------- Anatomy ---------- */
+.m-input { display: flex; flex-direction: column; gap: var(--m-spacing-gap-sm); min-width: 0; }
+
+.m-input__label-row { display: flex; align-items: center; justify-content: space-between; gap: var(--m-spacing-gap-sm); }
+.m-input__label { font: var(--m-text-label-sm-medium); color: var(--m-color-text-default); }
+.m-input__optional-marker { font: var(--m-text-label-sm-medium); color: var(--m-color-text-main); }
+.m-input__match-message { font: var(--m-text-label-sm-medium); }
+.m-input[data-feedback="valid"] .m-input__match-message { color: var(--m-color-text-feedback-valid); }
+.m-input[data-feedback="invalid"] .m-input__match-message { color: var(--m-color-text-feedback-invalid); }
+
+.m-input__control {
+  position: relative; display: flex; align-items: center; gap: var(--m-spacing-gap-sm);
+  height: var(--field-height);
+  padding-inline: var(--field-padding-start) var(--field-padding-end);
+  background: var(--m-color-background-surface);
+  border: var(--m-border-width-sm) solid var(--m-color-border-default);
+  border-radius: var(--field-radius);
+  transition: border-color var(--m-duration-150) var(--m-easing-standard), box-shadow var(--m-duration-150) var(--m-easing-standard);
+}
+
+/* prefix-chip: the flag (phone-field) or the @ icon (email-field) */
+.m-input__prefix-chip {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  height: var(--field-chip-height); padding-inline: var(--field-prefix-padding);
+  border-radius: var(--field-chip-radius); background: var(--m-color-background-subtle);
+  color: var(--m-color-icon-default);
+}
+.m-input__prefix-chip svg { width: var(--field-icon); height: var(--field-icon); }
+
+/* value + _value-chip: the chip hugs the text (Figma HUG), the native input sits inside it */
+.m-input__value { flex: 1; min-width: 0; display: flex; align-items: center; }
+.m-input__value-chip {
+  display: inline-grid; align-items: center; max-width: 100%;
+  height: var(--field-chip-height); padding-inline: var(--m-spacing-padding-sm);
+  border-radius: var(--field-chip-radius); background: var(--m-color-background-subtle);
+  font: var(--field-value-font); color: var(--m-color-text-default);
+}
+.m-input__value-chip::after {                    /* invisible copy of the value: gives the chip its width */
+  content: attr(data-value) " "; grid-area: 1 / 1; visibility: hidden; white-space: pre; overflow: hidden;
+}
+.m-input__value-text {
+  grid-area: 1 / 1; width: 100%; min-width: 1ch; margin: 0; padding: 0; border: 0; outline: 0;
+  background: transparent; font: inherit; color: inherit;
+}
+.m-input__value-text::placeholder { color: var(--m-color-text-placeholder); opacity: 1; }
+.m-input__value-chip[data-empty] { background: transparent; }        /* content=placeholder */
+
+/* trailing icons: status (info-circle, check-circle) and the show / hide button */
+.m-input__status-icon, .m-input__icon-button svg { width: var(--field-icon); height: var(--field-icon); flex: none; }
+.m-input__icon-button {
+  position: relative; flex: none; display: inline-grid; place-items: center; padding: 0; border: 0;
+  background: transparent; color: var(--m-color-icon-default); cursor: pointer; border-radius: var(--m-radius-xs);
+}
+.m-input__icon-button::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); } /* 44 × 44 hit area */
+.m-input__icon-button:focus-visible { outline: var(--m-border-width-md) solid var(--m-color-border-default-focus); outline-offset: var(--m-spacing-gap-2xs); }
+
+/* hint: lightbulb + help text, or info-circle + error */
+.m-input__hint { display: flex; align-items: center; gap: var(--m-spacing-gap-xs); }
+.m-input__hint svg { width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); flex: none; color: var(--m-color-icon-subtle); }
+.m-input__hint-text { font: var(--m-text-caption-regular); color: var(--m-color-text-subtle); }
+
+/* meter (password-field, kind=new): the border that fills from the left while focused */
+.m-input__meter {
+  position: absolute; inset: calc(-1 * var(--m-border-width-sm)); pointer-events: none;
+  border: var(--m-border-width-md) solid transparent; border-radius: var(--field-radius);
+  clip-path: inset(0 calc(100% - var(--meter-fill, 0%)) 0 0); opacity: 0;
+  transition: clip-path var(--m-duration-250) var(--m-easing-standard), opacity var(--m-duration-150) var(--m-easing-standard);
+}
+.m-input__control:focus-within .m-input__meter { opacity: 1; }
+.m-input[data-strength="weak"]   .m-input__meter { --meter-fill: 20%;  border-color: var(--m-color-border-feedback-invalid); }
+.m-input[data-strength="fair"]   .m-input__meter { --meter-fill: 40%;  border-color: var(--m-color-border-feedback-attention); }
+.m-input[data-strength="strong"] .m-input__meter { --meter-fill: 100%; border-color: var(--m-color-border-feedback-valid); }
+
+/* ---------- States (Figma « state ») ---------- */
+.m-input__control:hover { border-color: var(--m-color-border-default-hover); }                         /* hover */
+.m-input__control:focus-within {                                                                        /* focus */
+  border-color: var(--m-color-border-default-focus);
+  box-shadow: 0 0 0 var(--m-border-width-lg) var(--m-color-shadow-focus);
+}
+.m-input[data-inactive] .m-input__control:hover { border-color: var(--m-color-border-default); }        /* inactive */
+.m-input[data-inactive] .m-input__value-chip { width: 100%; max-width: none; background: var(--m-color-background-subtle-inactive); color: var(--m-color-text-placeholder); }
+.m-input[data-inactive] .m-input__value-text { cursor: not-allowed; }
+.m-input[data-read-only] .m-input__control:hover { border-color: var(--m-color-border-default); }       /* read-only */
+.m-input[data-read-only] .m-input__value-chip,
+.m-input[data-read-only] .m-input__prefix-chip { background: var(--m-color-background-subtle-inactive); }
+
+/* ---------- Feedback (Figma « feedback ») ---------- */
+.m-input[data-feedback="invalid"] .m-input__control,
+.m-input[data-feedback="invalid"] .m-input__control:hover { border-color: var(--m-color-border-feedback-invalid); }
+.m-input[data-feedback="invalid"] .m-input__value-chip:not([data-empty]) { background: var(--m-color-background-feedback-invalid-subtle); }
+.m-input[data-feedback="invalid"] .m-input__status-icon { color: var(--m-color-icon-feedback-invalid); }
+.m-input[data-feedback="invalid"] .m-input__hint svg { color: var(--m-color-icon-feedback-invalid); }
+.m-input[data-feedback="invalid"] .m-input__hint-text { font: var(--m-text-caption-medium); color: var(--m-color-text-feedback-invalid); }
+.m-input[data-feedback="valid"] .m-input__control,
+.m-input[data-feedback="valid"] .m-input__control:hover { border-color: var(--m-color-border-feedback-valid); }
+.m-input[data-feedback="valid"] .m-input__value-chip:not([data-empty]) { background: var(--m-color-background-feedback-valid-subtle); }
+.m-input[data-feedback="valid"] .m-input__status-icon { color: var(--m-color-icon-feedback-valid); }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-input__control, .m-input__meter { transition: none; }
+}
+
+.m-input__status-icon > svg { width: 100%; height: 100%; }
+.m-input .m-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

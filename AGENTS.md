@@ -9,9 +9,10 @@ Read this whole file before producing any interface. If it conflicts with anothe
 ## Lookup order
 
 1. `manifest/components.json`: does the component exist? Use it with its declared props. In a React app, import it from `@martha/design-system` (see `react` in each entry) instead of rewriting the markup.
-2. `tokens/semantic.*.tokens.json`: does the colour role exist?
-3. The "Martha Design System" Figma file for the visual result.
-4. If nothing fits, **stop and report it**. Do not invent anything.
+2. `contracts/<name>.contract.yaml` when the entry has a `contract`: it is the source of truth for that component (properties, anatomy, tokens, sizes, states, copy, accessibility). Figma, code and Notion follow it.
+3. Tokens: for a component with a contract, the v2 collections (`tokens/root`, `responsive.*`, `theme.*`, CSS `build/tokens.css`); otherwise `tokens/semantic.*.tokens.json`.
+4. The "Martha Design System" Figma file for the visual result.
+5. If nothing fits, **stop and report it**. Do not invent anything.
 
 ## Never
 
@@ -84,6 +85,20 @@ Inputs (text-field, email-field, phone-field, password-field) have a `size` prop
 - `sm` — 32 px, 14 px text, 16 px icons. Desktop-compact (back-office) only. **Never on a touch screen.**
 Default by mode: mobile → lg, desktop → md, desktop-compact → sm. On touch screens the touch target is ≥ 44 px and the text in a field is ≥ 16 px (iOS zooms below).
 
+## Contracts and the three sources
+
+A component with a contract exists in three places that must say the same thing:
+- **Figma** (`8pWaTi0h1pOKz8ZMYpcwKq`): the component set, its properties and its layers.
+- **Code**: the React component, its CSS (`build/fields.css` for the field archetype) and `build/tokens.css`.
+- **Docs**: Notion « 05 · Design system » and the component description in Figma.
+
+Names are shared, character for character:
+- Token = Figma variable name. CSS = `--m-` + name with `/` → `-`: `color/border/default` → `var(--m-color-border-default)`. The Figma variables carry this as their code syntax.
+- Property and value = Figma property and value (`size: lg · md · sm`, `feedback: default · invalid`). `state` is never a prop in code: hover and focus come from the browser, `inactive` = `disabled`, `read-only` = `readOnly`.
+- CSS part = Figma layer: layer `label-row` → `.m-input__label-row`.
+
+Changing a component with a contract: change the contract first, then Figma and code, then run `node scripts/validate.mjs` (it checks that every token in a contract is a Figma variable and every React name is exported).
+
 ## Accessibility (WCAG 2.2 AA, checked by `scripts/validate.mjs`)
 
 - Text ≥ 4.5:1, non-text elements ≥ 3:1 in both themes. The report is in `build/contrast-report.json`.
@@ -131,5 +146,6 @@ Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a
 
 - `stable`: ready to use in code, documented in Storybook. Whether a component is also in the Figma library is tracked in the Notion Components database (« In Figma »).
 - `beta`: API may still change.
+- Contracts (v2, aligned Figma · code · docs): text-field, password-field, phone-field, email-field, _value-chip. Other components are still v1 (manifest + `build/components.css` + semantic tokens) until they get a contract.
 - The 15 components added in v1.3 (from the December 2026 inventory of the live app) are in Figma on the Components page: PageHeader, SidebarNav (with Nav item), BottomNav (with Bottom nav item), StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu (with Menu item), CoachMark, ToolTile, Toolbar. Button has a `Shape=Pill` variant and Text field a `Show icon` property. The Dialog `sheet` variant exists in code only (Dialog is not in Figma yet).
 - Step names are settled by the brand book: see « The thesis journey: 6 steps ».

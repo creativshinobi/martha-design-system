@@ -5,8 +5,10 @@
 export { Button, IconButton, Tag } from "./components/actions";
 export type { ButtonProps, ButtonVariant, ButtonSize, IconButtonProps, TagProps } from "./components/actions";
 
-export { TextField, TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
-export type { TextFieldProps, TextAreaProps, SelectProps, SelectOption, CheckboxProps, RadioProps, SwitchProps } from "./components/fields";
+export { TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
+export { TextField, PasswordField, PhoneField, EmailField } from "./components/inputs";
+export type { TextFieldProps, PasswordFieldProps, PhoneFieldProps, EmailFieldProps, FieldSize, Strength } from "./components/inputs";
+export type { TextAreaProps, SelectProps, SelectOption, CheckboxProps, RadioProps, SwitchProps } from "./components/fields";
 
 export { ProvenanceMark, Passage, GeneratingIndicator, GeneratingStar, ChatMessage, Thread, PromptComposer, SourceCard } from "./components/ai";
 export type { ProvenanceMarkProps, ProvenanceSource, PassageProps, GeneratingIndicatorProps, ChatMessageProps, PromptComposerProps, SourceCardProps, SourceStatus } from "./components/ai";

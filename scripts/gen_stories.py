@@ -28,9 +28,21 @@ S = {
  "Tag": ("Tag", {"children": "Articles", "pressed": True}, {
    "Filters": '<div className="sb-row"><Tag pressed>Articles</Tag><Tag>Thèses</Tag><Tag>Ouvrages</Tag><Tag>Moins de 5 ans</Tag></div>',
  }),
- "TextField": ("TextField, IconSearch", {"label": "Titre du mémoire", "hint": "Une phrase, 180 caractères max.", "placeholder": "Ex. L’impact du mobile money sur l’épargne des ménages", "maxLength": 180}, {
-   "WithIcon": '<div className="sb-stack"><TextField label="Rechercher un document" icon={<IconSearch size={20} />} placeholder="Ex. mobile money" /></div>',
-   "Error": '<div className="sb-stack"><TextField label="Adresse e-mail de ton encadrant" defaultValue="encadrant@univ" error="Il manque la fin de l’adresse. Vérifie-la, par exemple nom@univ-douala.cm." /></div>',
+ "TextField": ("TextField", {"label": "Nom complet", "hint": "Indique ton nom tel qu’il figure sur ta carte d’étudiant.", "placeholder": "Ex. : Awa Ndiaye"}, {
+   "Sizes": '<div className="sb-stack"><TextField size="lg" label="Nom complet (lg · mobile)" placeholder="Ex. : Awa Ndiaye" /><TextField size="md" label="Nom complet (md · desktop)" placeholder="Ex. : Awa Ndiaye" /><TextField size="sm" label="Nom complet (sm · desktop-compact)" placeholder="Ex. : Awa Ndiaye" /></div>',
+   "States": '<div className="sb-stack"><TextField label="Nom complet" defaultValue="Mirai Lhiam" optional /><TextField label="Nom complet" defaultValue="Mirai" error="Nom incomplet : ajoute ton nom de famille." /><TextField label="Nom complet" placeholder="Ex. : Awa Ndiaye" disabled /><TextField label="Nom complet" defaultValue="Mirai Lhiam" readOnly /></div>',
+ }),
+ "PasswordField": ("PasswordField", {"kind": "new", "strength": "fair", "guessTime": "31 ans"}, {
+   "Strength": '<div className="sb-stack"><PasswordField strength="weak" guessTime="1 jour" defaultValue="Ben" /><PasswordField strength="fair" guessTime="31 ans" defaultValue="Benjamin" /><PasswordField strength="strong" guessTime="des siècles" defaultValue="Benjamin1242024" /></div>',
+   "Confirm": '<div className="sb-stack"><PasswordField kind="confirm" /><PasswordField kind="confirm" feedback="valid" defaultValue="Benjamin1242024" /><PasswordField kind="confirm" feedback="invalid" defaultValue="Benj" /></div>',
+ }),
+ "PhoneField": ("PhoneField", {"optional": True}, {
+   "States": '<div className="sb-stack"><PhoneField defaultValue="6 97 32 58 69" /><PhoneField defaultValue="6 97 32" error="Numéro invalide : vérifie les 9 chiffres." /><PhoneField disabled /><PhoneField defaultValue="6 96 89 58 36" readOnly /></div>',
+   "Sizes": '<div className="sb-stack"><PhoneField size="lg" /><PhoneField size="md" /><PhoneField size="sm" /></div>',
+ }),
+ "EmailField": ("EmailField", {}, {
+   "States": '<div className="sb-stack"><EmailField defaultValue="awa.ndiaye@gmail.com" /><EmailField defaultValue="awa.ndiaye@" error="Adresse invalide : vérifie le @ et le domaine." /><EmailField disabled /><EmailField defaultValue="awa.ndiaye@gmail.com" readOnly /></div>',
+   "Sizes": '<div className="sb-stack"><EmailField size="lg" /><EmailField size="md" /><EmailField size="sm" /></div>',
  }),
  "TextArea": ("TextArea", {"label": "Ta problématique", "hint": "Une question, pas une affirmation.", "defaultValue": "En quoi le mobile money modifie-t-il les pratiques d’épargne des ménages urbains au Cameroun ?", "maxLength": 400}, {}),
  "Select": ("Select", {"label": "Norme de citation de ton école", "options": [{"value": "apa", "label": "APA 7"}, {"value": "iso", "label": "ISO 690"}, {"value": "chicago", "label": "Chicago"}]}, {}),

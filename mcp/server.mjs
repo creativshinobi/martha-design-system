@@ -2,7 +2,7 @@
 // Martha DS — MCP server (stdio, JSON-RPC 2.0, no dependencies).
 // Gives agents (Claude Code, Cursor, Codex…) machine-readable access to the design system.
 //   claude mcp add martha-ds -- node /chemin/vers/martha-ds/mcp/server.mjs
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
@@ -40,6 +40,8 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { theme: { type: "string", enum: ["light", "dark"], default: "light" }, prefix: { type: "string", description: "E.g. \"action\", \"ai\", \"feedback.danger\"" } } } },
   { name: "check_contrast", description: "Computes the WCAG contrast ratio between two hex colours and says whether AA is met.",
     inputSchema: { type: "object", properties: { fg: { type: "string" }, bg: { type: "string" }, largeText: { type: "boolean", default: false } }, required: ["fg", "bg"] } },
+  { name: "get_contract", description: "Returns a component contract (YAML): the source of truth shared by Figma, code and docs — properties with the Figma names, anatomy with the Figma layer names, tokens with the Figma variable names, sizes, states, French copy, accessibility. Read it before using or changing a component that has one.",
+    inputSchema: { type: "object", properties: { name: { type: "string", description: "Contract name (text-field, password-field…) or React name (TextField…). Empty: list the contracts." } } } },
   { name: "get_rules", description: "Returns the agent rules (prohibitions, Martha's voice, accessibility, logo). Read before writing any UI copy.",
     inputSchema: { type: "object", properties: {} } },
 ];
@@ -63,6 +65,14 @@ function call(name, args = {}) {
       const [a, b] = [lum(args.fg), lum(args.bg)].sort((x, y) => y - x);
       const r = (a + 0.05) / (b + 0.05), min = args.largeText ? 3 : 4.5;
       return `${r.toFixed(2)}:1 — ${r >= min ? "passes" : "FAILS"} AA (minimum ${min}:1)`;
+    }
+    case "get_contract": {
+      const files = readdirSync(join(ROOT, "contracts")).filter((f) => f.endsWith(".contract.yaml"));
+      if (!args.name) return "Contracts: " + files.map((f) => f.replace(".contract.yaml", "")).join(", ");
+      const byReact = manifest.components.find((c) => c.name.toLowerCase() === String(args.name).toLowerCase() && c.contract);
+      const file = byReact ? byReact.contract.replace("contracts/", "") : `${String(args.name).toLowerCase()}.contract.yaml`;
+      if (!files.includes(file)) return `No contract for "${args.name}". Available: ${files.map((f) => f.replace(".contract.yaml", "")).join(", ")}`;
+      return read(`contracts/${file}`);
     }
     case "get_rules": return read("AGENTS.md");
     default: throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 });

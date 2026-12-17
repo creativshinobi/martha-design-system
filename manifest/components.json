@@ -22,8 +22,25 @@
     },
     "css": [
       "build/martha.css",
-      "build/components.css"
-    ]
+      "build/tokens.css",
+      "build/components.css",
+      "build/fields.css"
+    ],
+    "v2": {
+      "description": "The three Figma collections. Names = Figma variable names; CSS = --m- + name with / → -.",
+      "root": "tokens/root.tokens.json",
+      "responsive": {
+        "desktop": "tokens/responsive.desktop.tokens.json",
+        "mobile": "tokens/responsive.mobile.tokens.json",
+        "desktop-compact": "tokens/responsive.desktop-compact.tokens.json"
+      },
+      "theme": {
+        "light": "tokens/theme.light.tokens.json",
+        "dark": "tokens/theme.dark.tokens.json"
+      },
+      "textStyles": "tokens/text-styles.json",
+      "css": "build/tokens.css"
+    }
   },
   "components": [
     {
@@ -171,9 +188,10 @@
       "name": "TextField",
       "category": "input",
       "status": "stable",
-      "figma": "Text field",
-      "class": "m-field",
-      "purpose": "Single-line text input.",
+      "figma": "text-field",
+      "class": "m-input",
+      "contract": "contracts/text-field.contract.yaml",
+      "purpose": "Single-line input with a label, an optional marker and a hint.",
       "props": [
         {
           "name": "label",
@@ -181,13 +199,24 @@
           "required": true
         },
         {
-          "name": "hint",
-          "type": "string"
+          "name": "optional",
+          "type": "boolean",
+          "description": "Shows « Facultatif ». Required is the default."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
         },
         {
           "name": "error",
           "type": "string",
-          "description": "Replaces the hint; sets data-invalid on .m-field."
+          "description": "Sets feedback=invalid. Say what, then what to do."
         },
         {
           "name": "placeholder",
@@ -195,34 +224,297 @@
           "description": "An example, never an instruction."
         },
         {
-          "name": "maxLength",
-          "type": "number",
-          "description": "Shows a counter to the right of the hint."
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Figma state=inactive."
         },
         {
-          "name": "icon",
-          "type": "slot",
-          "description": "20 px decorative icon before the text, e.g. search. Wraps the input in .m-field__wrap."
+          "name": "readOnly",
+          "type": "boolean",
+          "description": "Figma state=read-only."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Lightbulb help under the field. Replaced by the error."
         }
       ],
       "tokens": [
-        "color.bg.surface",
-        "color.border.default",
-        "color.border.focus",
-        "color.feedback.danger.*",
-        "radius.md"
+        "color/background/surface",
+        "color/border/default",
+        "color/border/default/hover",
+        "color/border/default/focus",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "size/control/*",
+        "radius/md",
+        "spacing/*"
       ],
       "a11y": [
-        "<label for> always visible, never replaced by the placeholder.",
-        "Error linked with aria-describedby + aria-invalid."
+        "Native <input> tied to its <label for>. The placeholder is never the only label.",
+        "Hint and error linked with aria-describedby; aria-invalid on error; the error is announced (aria-live=\"polite\").",
+        "Never colour alone: the error is written and has an icon.",
+        "Resting border (1.21:1) and light focus border are below 3:1 by decision — the label stays visible."
       ],
       "content": [
-        "Error message = what happened + what to do: « Ton titre fait 240 caractères. Raccourcis-le sous 180. »"
+        "label: what to enter — « Nom complet »",
+        "placeholder: an example, never the instruction — « Ex. : Awa Ndiaye »",
+        "hint: how or why, one sentence — « Indique ton nom tel qu'il figure sur ta carte d'étudiant. »",
+        "error: say what, then what to do, short — « Nom incomplet : ajoute ton nom de famille. »",
+        "optional: « Facultatif » only on optional fields; required is the default.",
+        "check: when the field is left, not on every key."
       ],
-      "example": "<div class=\"m-field\"><label class=\"m-field__label\" for=\"t\">Titre du mémoire</label><input id=\"t\" class=\"m-field__control\"><span class=\"m-field__hint\">Une phrase, 180 caractères max.</span></div>",
+      "example": "<div class=\"m-input\" data-component=\"text-field\"><div class=\"m-input__label-row\"><label class=\"m-input__label\" for=\"n\">Nom complet</label></div><div class=\"m-input__control\"><span class=\"m-input__value\"><span class=\"m-input__value-chip\" data-value=\"Ex. : Awa Ndiaye\" data-empty><input id=\"n\" class=\"m-input__value-text\" placeholder=\"Ex. : Awa Ndiaye\"></span></span></div></div>",
       "react": {
         "import": "import { TextField } from \"@martha/design-system\";",
         "story": "react/stories/TextField.stories.tsx"
+      }
+    },
+    {
+      "name": "PasswordField",
+      "category": "input",
+      "status": "stable",
+      "figma": "password-field",
+      "class": "m-input",
+      "contract": "contracts/password-field.contract.yaml",
+      "purpose": "Create or confirm a password. Shows how hard it is to guess and whether the confirmation matches.",
+      "props": [
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "new",
+            "confirm"
+          ],
+          "default": "new"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
+        },
+        {
+          "name": "strength",
+          "type": "enum",
+          "values": [
+            "none",
+            "weak",
+            "fair",
+            "strong"
+          ],
+          "default": "none",
+          "description": "kind=new, computed by the app."
+        },
+        {
+          "name": "guessTime",
+          "type": "string",
+          "description": "kind=new: « Temps pour le deviner : {guessTime} »."
+        },
+        {
+          "name": "feedback",
+          "type": "enum",
+          "values": [
+            "default",
+            "valid",
+            "invalid"
+          ],
+          "default": "default",
+          "description": "kind=confirm."
+        },
+        {
+          "name": "optional",
+          "type": "boolean"
+        }
+      ],
+      "tokens": [
+        "color/background/surface",
+        "color/border/default",
+        "color/border/default/hover",
+        "color/border/default/focus",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "size/control/*",
+        "radius/md",
+        "spacing/*"
+      ],
+      "a11y": [
+        "Native <input type=\"password\">, switched to type=\"text\" when revealed. autocomplete=\"new-password\".",
+        "The eye is a real <button>, 44 × 44 px hit area, aria-pressed, name « Afficher / Masquer le mot de passe ».",
+        "Strength and match are never colour only: the hint and the message say it, announced with aria-live=\"polite\"."
+      ],
+      "content": [
+        "hint: « Temps pour le deviner : 1 jour » · « 31 ans » · « des siècles »"
+      ],
+      "example": "<PasswordField kind=\"new\" strength=\"fair\" guessTime=\"31 ans\" />",
+      "react": {
+        "import": "import { PasswordField } from \"@martha/design-system\";",
+        "story": "react/stories/PasswordField.stories.tsx"
+      }
+    },
+    {
+      "name": "PhoneField",
+      "category": "input",
+      "status": "stable",
+      "figma": "phone-field",
+      "class": "m-input",
+      "contract": "contracts/phone-field.contract.yaml",
+      "purpose": "Phone number input with the country flag (Cameroon by default).",
+      "props": [
+        {
+          "name": "optional",
+          "type": "boolean",
+          "description": "Shows « Facultatif ». Required is the default."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Sets feedback=invalid. Say what, then what to do."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "An example, never an instruction."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Figma state=inactive."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "description": "Figma state=read-only."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Default « Numéro de téléphone »."
+        },
+        {
+          "name": "countryLabel",
+          "type": "string",
+          "description": "Text alternative of the flag. Default « Cameroun, +237 »."
+        }
+      ],
+      "tokens": [
+        "color/background/surface",
+        "color/border/default",
+        "color/border/default/hover",
+        "color/border/default/focus",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "size/control/*",
+        "radius/md",
+        "spacing/*"
+      ],
+      "a11y": [
+        "<input type=\"tel\" inputmode=\"tel\" autocomplete=\"tel\">.",
+        "The flag has a text alternative (« Cameroun, +237 »), the image itself is aria-hidden.",
+        "Error linked with aria-describedby, aria-invalid, announced (aria-live=\"polite\"); never colour alone."
+      ],
+      "content": [
+        "label: « Numéro de téléphone »",
+        "placeholder: « Ex. : 6 96 89 58 36 »",
+        "format: pairs after the first digit (6 96 89 58 36)",
+        "error: « Numéro invalide : vérifie les 9 chiffres. »"
+      ],
+      "example": "<PhoneField error=\"Numéro invalide : vérifie les 9 chiffres.\" />",
+      "react": {
+        "import": "import { PhoneField } from \"@martha/design-system\";",
+        "story": "react/stories/PhoneField.stories.tsx"
+      }
+    },
+    {
+      "name": "EmailField",
+      "category": "input",
+      "status": "stable",
+      "figma": "email-field",
+      "class": "m-input",
+      "contract": "contracts/email-field.contract.yaml",
+      "purpose": "E-mail address input.",
+      "props": [
+        {
+          "name": "optional",
+          "type": "boolean",
+          "description": "Shows « Facultatif ». Required is the default."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Sets feedback=invalid. Say what, then what to do."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "An example, never an instruction."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Figma state=inactive."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "description": "Figma state=read-only."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Default « Adresse e-mail »."
+        }
+      ],
+      "tokens": [
+        "color/background/surface",
+        "color/border/default",
+        "color/border/default/hover",
+        "color/border/default/focus",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "size/control/*",
+        "radius/md",
+        "spacing/*"
+      ],
+      "a11y": [
+        "<input type=\"email\" inputmode=\"email\" autocomplete=\"email\" autocapitalize=\"off\" spellcheck=\"false\">.",
+        "The @ icon is decorative (aria-hidden).",
+        "Error linked with aria-describedby, aria-invalid, announced (aria-live=\"polite\"); never colour alone."
+      ],
+      "content": [
+        "label: « Adresse e-mail »",
+        "placeholder: « Ex. : awa.ndiaye@gmail.com »",
+        "error: « Adresse invalide : vérifie le @ et le domaine. »",
+        "check: when the field is left, not on every key."
+      ],
+      "example": "<EmailField error=\"Adresse invalide : vérifie le @ et le domaine.\" />",
+      "react": {
+        "import": "import { EmailField } from \"@martha/design-system\";",
+        "story": "react/stories/EmailField.stories.tsx"
       }
     },
     {
@@ -1892,5 +2184,9 @@
     "source": "react/index.ts",
     "stories": "react/stories/",
     "storybook": "npm run storybook"
+  },
+  "contracts": {
+    "path": "contracts/",
+    "rule": "A component with a contract follows it: Figma, React, CSS and docs are aligned on it. Read the contract before using or changing the component."
   }
 }
