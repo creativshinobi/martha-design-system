@@ -121,3 +121,22 @@ example:
         <span class="m-input__value-chip" data-value="Ex. : Awa Ndiaye" data-empty>
           <input id="name" class="m-input__value-text" placeholder="Ex. : Awa Ndiaye"></span></span></div>
     </div>
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+# major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
+changelog:
+  - version: "1.1.0"
+    date: 2026-12-17
+    changes:
+      - changed: "On error, the message under the field has no icon: the info-circle stays in the control only."
+  - version: "1.0.0"
+    date: 2026-12-17
+    changes:
+      - added: "feedback default · invalid; state read-only; size lg · md · sm; contract; React TextField on v2 tokens; Notion page."
+      - changed: "Renamed « Text field » → text-field; lowercase properties; Filled → completed; every value bound to variables; label on label/sm/medium."
+      - removed: "Hidden leftover layers; code props icon and character counter (not in Figma)."
+  - version: "0.1.0"
+    date: 2026-12-04
+    changes:
+      - added: "First version in code (m-field) and in Figma (« Text field »), before the token grammar."

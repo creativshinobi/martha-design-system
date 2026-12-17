@@ -41,3 +41,13 @@ backgrounds:
 code_note: >
   In code the chip wraps the native <input>. Its width comes from an invisible copy of the value
   (data-value + ::after), so it hugs the text like the Figma HUG, and never overflows the control.
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+# major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
+changelog:
+  - version: "1.0.0"
+    date: 2026-12-17
+    changes:
+      - added: "Internal part shared by the fields: content × feedback × state, 11 variants; contract."
+      - changed: "Fills on theme roles; placeholder chip hugs its text, aligned left."

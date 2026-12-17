@@ -43,3 +43,17 @@ accessibility:
 
 example:
   react: "<EmailField error=\"Adresse invalide : vérifie le @ et le domaine.\" defaultValue=\"awa.ndiaye@\" />"
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+# major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
+changelog:
+  - version: "1.1.0"
+    date: 2026-12-17
+    changes:
+      - changed: "Code aligned on Figma: the error under the field has no icon."
+  - version: "1.0.0"
+    date: 2026-12-17
+    changes:
+      - added: "Rebuilt on the phone-field model with the « at » icon; hint only on error; size lg · md · sm (24 variants); contract; React EmailField; Notion page."
+      - removed: "First draft and hidden leftover layers."

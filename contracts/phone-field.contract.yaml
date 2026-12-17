@@ -50,3 +50,18 @@ accessibility:
 
 example:
   react: "<PhoneField error=\"Numéro invalide : vérifie les 9 chiffres.\" defaultValue=\"6 97 32\" />"
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+# major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
+changelog:
+  - version: "1.1.0"
+    date: 2026-12-17
+    changes:
+      - changed: "Code aligned on Figma: the error under the field has no icon."
+  - version: "1.0.0"
+    date: 2026-12-17
+    changes:
+      - added: "Built by Kage on theme and responsive variables (CM flag, read-only, feedback invalid); size lg · md · sm (24 variants); contract; React PhoneField; Notion page."
+      - changed: "Label on label/sm/medium."
+      - removed: "Hidden leftover layers."
