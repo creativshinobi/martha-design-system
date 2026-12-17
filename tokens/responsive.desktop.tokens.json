@@ -176,5 +176,151 @@
         "$value": "{font.line-height.20}"
       }
     }
+  },
+  "spacing": {
+    "gap": {
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{size.2}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.4}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.8}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.12}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.16}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.24}"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{size.32}"
+      }
+    },
+    "padding": {
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{size.2}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.4}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.8}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.12}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.16}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.24}"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{size.32}"
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{radius.0}"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{radius.8}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{radius.16}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{radius.24}"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.32}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.40}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.48}"
+      }
+    },
+    "icon": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.16}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.20}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.24}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.32}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.48}"
+      }
+    }
+  },
+  "border": {
+    "width": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{border-width.2}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{border-width.4}"
+      }
+    }
   }
 }

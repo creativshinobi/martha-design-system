@@ -101,7 +101,7 @@ Always these names, in this order (brand book and marketing site): **1 Cadrer ·
 - Use only the Martha set (`Icon*` exports, Figma Brand page). If an icon is missing, report it.
 - Filled shapes, at most 3 shapes, rounded corners. Never outlined.
 - At most 2 colours: one palette colour plus ink or white.
-- 24 px grid, 20 px live area. Sizes: 20, 24, 32, 48 px only.
+- 24 px grid, 20 px live area. Sizes: 16 (next to small text only), 20, 24, 32, 48 px — `size/icon/xs…xl`.
 - One colour per family: Soleil = the assistant, Lagon = exchange, Mandarine = standards, Iris = progression.
 
 ## Patterns (brand moments, not UI components)

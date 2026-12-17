@@ -56,6 +56,20 @@ ROLES = {
                    "desktop": (14, 20), "mobile": (14, 20), "desktop-compact": (12, 16)},
 }
 
+# Dimension roles (decided 17 Dec 2026): t-shirt names, aliases to __root size/radius/border-width.
+# Same value in every mode for now; the modes are there to diverge later (e.g. compact padding).
+# Control heights are fixed on purpose: a field is 48 px tall on every screen.
+DIMENSIONS = {
+    "spacing/gap":     {"2xs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32},
+    "spacing/padding": {"2xs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32},
+    "radius":          {"none": "0", "xs": "4", "sm": "8", "md": "12", "lg": "16", "xl": "24", "full": "full"},
+    "size/control":    {"sm": 32, "md": 40, "lg": 48},
+    "size/icon":       {"xs": 16, "sm": 20, "md": 24, "lg": 32, "xl": 48},   # 16 added for icons next to small text
+    "border/width":    {"sm": 1, "md": 2, "lg": 4},
+}
+DIM_SOURCE = {"spacing/gap": "size", "spacing/padding": "size", "radius": "radius", "size/control": "size",
+              "size/icon": "size", "border/width": "border-width"}
+
 def ref(path): return "{" + path + "}"
 
 def check(root):
@@ -68,6 +82,9 @@ def check(root):
             if str(lh) not in lhs: errs.append(f"{name}/{m}: font/line-height/{lh} missing in __root")
             if m == "mobile" and name.startswith("body/") and name != "body/sm" and s < 16:
                 errs.append(f"{name}: body text under 16 px on mobile")
+    for group, scale in DIMENSIONS.items():
+        for k, v in scale.items():
+            if str(v) not in root[DIM_SOURCE[group]]: errs.append(f"{group}/{k}: {DIM_SOURCE[group]}/{v} missing in __root")
     for f in FAMILIES.values():
         for w in f["weights"]:
             if str(w) not in weights: errs.append(f"font/weight/{w} missing in __root")
@@ -79,6 +96,12 @@ def build(mode):
             "family": {"$type": "fontFamily", **{k: {"$value": ref(f"font.family.{f['root']}")} for k, f in FAMILIES.items()}},
             "weight": {"$type": "fontWeight", **{str(w): {"$value": ref(f"font.weight.{w}")} for w in WEIGHT_NAMES}},
          }}
+    for group, scale in DIMENSIONS.items():
+        node = t
+        for part in group.split("/"):
+            node = node.setdefault(part, {})
+        for k, v in scale.items():
+            node[k] = {"$type": "dimension", "$value": ref(f"{DIM_SOURCE[group]}.{v}")}
     for name, r in ROLES.items():
         s, lh = r[mode]
         node = t["typography"]
@@ -110,4 +133,4 @@ if __name__ == "__main__":
         f.write(json.dumps({"$description": "Text styles: one per role × available weight. Bound to responsive typography/* variables.",
                             "roles": {k: {kk: vv for kk, vv in v.items() if kk not in MODES} | {m: {"size": v[m][0], "lineHeight": v[m][1]} for m in MODES} for k, v in ROLES.items()},
                             "styles": st}, ensure_ascii=False, indent=2) + "\n")
-    print(f"✓ responsive typography — {len(ROLES)} roles × modes {MODES}; {len(st)} text styles")
+    print(f"✓ responsive — {sum(len(v) for v in DIMENSIONS.values())} dimension roles, {len(ROLES)} type roles × modes {MODES}; {len(st)} text styles")
