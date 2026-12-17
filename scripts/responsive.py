@@ -63,7 +63,7 @@ DIMENSIONS = {
     "spacing/gap":     {"2xs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32},
     "spacing/padding": {"2xs": 2, "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32},
     "radius":          {"none": "0", "xs": "4", "sm": "8", "md": "12", "lg": "16", "xl": "24", "full": "full"},
-    "size/control":    {"sm": 32, "md": 40, "lg": 48},
+    "size/control":    {"xs": 24, "sm": 32, "md": 40, "lg": 48},   # xs: inner chip of a sm field only
     "size/icon":       {"xs": 16, "sm": 20, "md": 24, "lg": 32, "xl": 48},   # 16 added for icons next to small text
     "border/width":    {"sm": 1, "md": 2, "lg": 4},
 }
