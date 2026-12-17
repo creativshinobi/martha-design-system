@@ -2,6 +2,568 @@
   "$description": "Martha — __root. Primitives, no modes. Never used directly by components: theme and responsive alias them.",
   "color": {
     "$type": "color",
+    "opacity": {
+      "ink": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.05,
+            "hex": "#1212120D"
+          },
+          "$description": "ink at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.1,
+            "hex": "#1212121A"
+          },
+          "$description": "ink at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.2,
+            "hex": "#12121233"
+          },
+          "$description": "ink at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.4,
+            "hex": "#12121266"
+          },
+          "$description": "ink at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.6,
+            "hex": "#12121299"
+          },
+          "$description": "ink at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.8,
+            "hex": "#121212CC"
+          },
+          "$description": "ink at 80%"
+        }
+      },
+      "white": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.05,
+            "hex": "#FFFFFF0D"
+          },
+          "$description": "white at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.1,
+            "hex": "#FFFFFF1A"
+          },
+          "$description": "white at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.2,
+            "hex": "#FFFFFF33"
+          },
+          "$description": "white at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.4,
+            "hex": "#FFFFFF66"
+          },
+          "$description": "white at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.6,
+            "hex": "#FFFFFF99"
+          },
+          "$description": "white at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.8,
+            "hex": "#FFFFFFCC"
+          },
+          "$description": "white at 80%"
+        }
+      },
+      "tangerine": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.05,
+            "hex": "#F35B040D"
+          },
+          "$description": "tangerine at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.1,
+            "hex": "#F35B041A"
+          },
+          "$description": "tangerine at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.2,
+            "hex": "#F35B0433"
+          },
+          "$description": "tangerine at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.4,
+            "hex": "#F35B0466"
+          },
+          "$description": "tangerine at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.6,
+            "hex": "#F35B0499"
+          },
+          "$description": "tangerine at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.3569,
+              0.0157
+            ],
+            "alpha": 0.8,
+            "hex": "#F35B04CC"
+          },
+          "$description": "tangerine at 80%"
+        }
+      },
+      "iris": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.05,
+            "hex": "#7678ED0D"
+          },
+          "$description": "iris at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.1,
+            "hex": "#7678ED1A"
+          },
+          "$description": "iris at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.2,
+            "hex": "#7678ED33"
+          },
+          "$description": "iris at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.4,
+            "hex": "#7678ED66"
+          },
+          "$description": "iris at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.6,
+            "hex": "#7678ED99"
+          },
+          "$description": "iris at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627,
+              0.4706,
+              0.9294
+            ],
+            "alpha": 0.8,
+            "hex": "#7678EDCC"
+          },
+          "$description": "iris at 80%"
+        }
+      },
+      "sun": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.05,
+            "hex": "#F7B8010D"
+          },
+          "$description": "sun at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.1,
+            "hex": "#F7B8011A"
+          },
+          "$description": "sun at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.2,
+            "hex": "#F7B80133"
+          },
+          "$description": "sun at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.4,
+            "hex": "#F7B80166"
+          },
+          "$description": "sun at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.6,
+            "hex": "#F7B80199"
+          },
+          "$description": "sun at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.7216,
+              0.0039
+            ],
+            "alpha": 0.8,
+            "hex": "#F7B801CC"
+          },
+          "$description": "sun at 80%"
+        }
+      },
+      "lagoon": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.05,
+            "hex": "#0FA3B10D"
+          },
+          "$description": "lagoon at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.1,
+            "hex": "#0FA3B11A"
+          },
+          "$description": "lagoon at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.2,
+            "hex": "#0FA3B133"
+          },
+          "$description": "lagoon at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.4,
+            "hex": "#0FA3B166"
+          },
+          "$description": "lagoon at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.6,
+            "hex": "#0FA3B199"
+          },
+          "$description": "lagoon at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0588,
+              0.6392,
+              0.6941
+            ],
+            "alpha": 0.8,
+            "hex": "#0FA3B1CC"
+          },
+          "$description": "lagoon at 80%"
+        }
+      },
+      "red": {
+        "5": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.05,
+            "hex": "#F6544B0D"
+          },
+          "$description": "red at 5%"
+        },
+        "10": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.1,
+            "hex": "#F6544B1A"
+          },
+          "$description": "red at 10%"
+        },
+        "20": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.2,
+            "hex": "#F6544B33"
+          },
+          "$description": "red at 20%"
+        },
+        "40": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.4,
+            "hex": "#F6544B66"
+          },
+          "$description": "red at 40%"
+        },
+        "60": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.6,
+            "hex": "#F6544B99"
+          },
+          "$description": "red at 60%"
+        },
+        "80": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647,
+              0.3294,
+              0.2941
+            ],
+            "alpha": 0.8,
+            "hex": "#F6544BCC"
+          },
+          "$description": "red at 80%"
+        }
+      }
+    },
     "cotton": {
       "$value": {
         "colorSpace": "srgb",

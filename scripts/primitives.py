@@ -99,6 +99,11 @@ COLORS["ink"] = {  # Kage's grey scale (gris-1 … gris-10), Encre exact at 900
     "500": "#939393", "600": "#7B7B7B", "700": "#646464", "800": "#4D4D4D", "850": "#383838",
     "900": "#212121", "950": "#121212"}
 SINGLES = {"cotton": "#FAF8F5", "white": "#FFFFFF"}   # single colours, no scale
+# Semi-transparent colours (validated 17 Dec 2026): Figma cannot alias a colour with an opacity,
+# so these are primitives. color/opacity/{base}/{percent}.
+OPACITY_BASES = {"ink": ("ink", "950"), "white": None, "tangerine": ("tangerine", "500"), "iris": ("iris", "500"),
+                 "sun": ("sun", "500"), "lagoon": ("lagoon", "500"), "red": ("red", "500")}
+OPACITY_STEPS = [5, 10, 20, 40, 60, 80]
 BRAND = {("sun", "500"), ("lagoon", "500"), ("tangerine", "500"), ("iris", "500"), ("ink", "900"), ("cotton", None)}
 
 # --- Other primitives (named by value) --------------------------------------
@@ -129,6 +134,13 @@ def build():
         if brand: ext["brand"] = True
         return {"$value": {"colorSpace": "srgb", "components": [round(x, 4) for x in rgb], "hex": hx},
                 "$extensions": {"com.martha": ext}}
+    color["opacity"] = {}
+    for base, src in OPACITY_BASES.items():
+        hx = SINGLES["white"] if src is None else COLORS[src[0]][src[1]]
+        rgb = hex2rgb(hx)
+        color["opacity"][base] = {str(o): {"$value": {"colorSpace": "srgb", "components": [round(x, 4) for x in rgb],
+                                                      "alpha": o / 100, "hex": hx + f"{round(o / 100 * 255):02X}"},
+                                           "$description": f"{base} at {o}%"} for o in OPACITY_STEPS}
     for name, hx in SINGLES.items():
         color[name] = tok(hx, (name, None) in BRAND)
     for fam, steps in COLORS.items():
@@ -174,7 +186,7 @@ if __name__ == "__main__":
     path = os.path.join(ROOT, "tokens", "root.tokens.json")
     with open(path, "w", encoding="utf-8") as f:
         f.write(json.dumps(t, ensure_ascii=False, indent=2) + "\n")
-    n = sum(len(v) for v in COLORS.values()) + len(SINGLES)
+    n = sum(len(v) for v in COLORS.values()) + len(SINGLES) + len(OPACITY_BASES) * len(OPACITY_STEPS)
     print(f"✓ tokens/root.tokens.json — {n} colours, {len(SIZE)} sizes, {len(RADIUS)} radii, "
           f"{len(BORDER_WIDTH)} border widths, {len(OPACITY)} opacities, {len(FONT_FAMILY)} families, "
           f"{len(FONT_WEIGHT)} weights, {len(FONT_SIZE)} font sizes, {len(LINE_HEIGHT)} line heights, "
