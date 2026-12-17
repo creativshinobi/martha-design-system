@@ -255,7 +255,7 @@
   --m-radius-md: var(--m-radius-12);
   --m-radius-lg: var(--m-radius-16);
   --m-radius-xl: var(--m-radius-24);
-  --m-radius-full: var(--m-radius-full);
+  --m-radius-full: 9999px;
   --m-size-control-xs: var(--m-size-24);
   --m-size-control-sm: var(--m-size-32);
   --m-size-control-md: var(--m-size-40);
@@ -326,7 +326,7 @@
     --m-radius-md: var(--m-radius-12);
     --m-radius-lg: var(--m-radius-16);
     --m-radius-xl: var(--m-radius-24);
-    --m-radius-full: var(--m-radius-full);
+    --m-radius-full: 9999px;
     --m-size-control-xs: var(--m-size-24);
     --m-size-control-sm: var(--m-size-32);
     --m-size-control-md: var(--m-size-40);
@@ -396,7 +396,7 @@
     --m-radius-md: var(--m-radius-12);
     --m-radius-lg: var(--m-radius-16);
     --m-radius-xl: var(--m-radius-24);
-    --m-radius-full: var(--m-radius-full);
+    --m-radius-full: 9999px;
     --m-size-control-xs: var(--m-size-24);
     --m-size-control-sm: var(--m-size-32);
     --m-size-control-md: var(--m-size-40);
@@ -467,7 +467,7 @@
   --m-radius-md: var(--m-radius-12);
   --m-radius-lg: var(--m-radius-16);
   --m-radius-xl: var(--m-radius-24);
-  --m-radius-full: var(--m-radius-full);
+  --m-radius-full: 9999px;
   --m-size-control-xs: var(--m-size-24);
   --m-size-control-sm: var(--m-size-32);
   --m-size-control-md: var(--m-size-40);

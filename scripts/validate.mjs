@@ -83,6 +83,10 @@ for (const f of readdirSync(join(ROOT, "react/components"))) {
   });
 }
 
+// 6b. No CSS variable may point to itself (a name shared by __root and a role)
+for (const m of v2CssSelf(read("build/tokens.css"))) fail("tokens.css", `${m} refers to itself`);
+function v2CssSelf(text) { return [...text.matchAll(/(--m-[\w-]+)\s*:\s*var\((--m-[\w-]+)\)/g)].filter((m) => m[1] === m[2]).map((m) => m[1]); }
+
 // 7. Field archetype v2 (build/fields.css) — reads ONLY build/tokens.css -------
 const v2Css = read("build/tokens.css");
 const v2Defined = new Set([...v2Css.matchAll(/(--m-[\w-]+)\s*:/g)].map((m) => m[1]));

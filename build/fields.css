@@ -105,6 +105,15 @@
   grid-area: 1 / 1; width: 100%; min-width: 1ch; margin: 0; padding: 0; border: 0; outline: 0;
   background: transparent; font: inherit; color: inherit;
 }
+/* Browser autofill (Chrome, Safari) paints the input light blue: keep the chip colour and the text token instead */
+.m-input__value-text:-webkit-autofill,
+.m-input__value-text:-webkit-autofill:hover,
+.m-input__value-text:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--m-color-text-default);
+  caret-color: var(--m-color-text-default);
+  transition: background-color 0s 86400s, color 0s 86400s;   /* never let the autofill background appear */
+}
+.m-input__value-text:autofill { background: transparent; }
 .m-input__value-text::placeholder { color: var(--m-color-text-placeholder); opacity: 1; }
 .m-input__value-chip[data-empty] { background: transparent; }        /* content=placeholder */
 

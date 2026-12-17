@@ -101,7 +101,13 @@ def main():
 
     # responsive — one block per mode
     def rdecls(m):
-        return [(var(n), value(n, t)) for n, t in resp[m].items()]
+        out = []
+        for n, t in resp[m].items():
+            val = value(n, t)
+            if val == f"var({var(n)})":            # same CSS name as its __root primitive (radius/full): inline the value
+                val = value(n, root[t["$value"][1:-1].replace(".", "/")])
+            out.append((var(n), val))
+        return out
     L += block(':root, [data-mode="mobile"]', rdecls("mobile"))
     L.append(f"@media (min-width: {DESKTOP_MIN}px) {{")
     L += block(':root:not([data-mode="mobile"])', rdecls("desktop"), "  ")

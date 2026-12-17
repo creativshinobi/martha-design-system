@@ -542,7 +542,7 @@
   --m-radius-md: var(--m-radius-12);
   --m-radius-lg: var(--m-radius-16);
   --m-radius-xl: var(--m-radius-24);
-  --m-radius-full: var(--m-radius-full);
+  --m-radius-full: 9999px;
   --m-size-control-xs: var(--m-size-24);
   --m-size-control-sm: var(--m-size-32);
   --m-size-control-md: var(--m-size-40);
@@ -613,7 +613,7 @@
     --m-radius-md: var(--m-radius-12);
     --m-radius-lg: var(--m-radius-16);
     --m-radius-xl: var(--m-radius-24);
-    --m-radius-full: var(--m-radius-full);
+    --m-radius-full: 9999px;
     --m-size-control-xs: var(--m-size-24);
     --m-size-control-sm: var(--m-size-32);
     --m-size-control-md: var(--m-size-40);
@@ -683,7 +683,7 @@
     --m-radius-md: var(--m-radius-12);
     --m-radius-lg: var(--m-radius-16);
     --m-radius-xl: var(--m-radius-24);
-    --m-radius-full: var(--m-radius-full);
+    --m-radius-full: 9999px;
     --m-size-control-xs: var(--m-size-24);
     --m-size-control-sm: var(--m-size-32);
     --m-size-control-md: var(--m-size-40);
@@ -754,7 +754,7 @@
   --m-radius-md: var(--m-radius-12);
   --m-radius-lg: var(--m-radius-16);
   --m-radius-xl: var(--m-radius-24);
-  --m-radius-full: var(--m-radius-full);
+  --m-radius-full: 9999px;
   --m-size-control-xs: var(--m-size-24);
   --m-size-control-sm: var(--m-size-32);
   --m-size-control-md: var(--m-size-40);
@@ -1458,6 +1458,15 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
   grid-area: 1 / 1; width: 100%; min-width: 1ch; margin: 0; padding: 0; border: 0; outline: 0;
   background: transparent; font: inherit; color: inherit;
 }
+/* Browser autofill (Chrome, Safari) paints the input light blue: keep the chip colour and the text token instead */
+.m-input__value-text:-webkit-autofill,
+.m-input__value-text:-webkit-autofill:hover,
+.m-input__value-text:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--m-color-text-default);
+  caret-color: var(--m-color-text-default);
+  transition: background-color 0s 86400s, color 0s 86400s;   /* never let the autofill background appear */
+}
+.m-input__value-text:autofill { background: transparent; }
 .m-input__value-text::placeholder { color: var(--m-color-text-placeholder); opacity: 1; }
 .m-input__value-chip[data-empty] { background: transparent; }        /* content=placeholder */
 
