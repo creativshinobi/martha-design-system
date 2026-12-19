@@ -16,6 +16,10 @@
         "inactive": {
           "$type": "color",
           "$value": "{color.ink.100}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.ink.100}"
         }
       },
       "feedback": {
@@ -28,7 +32,15 @@
         "invalid": {
           "subtle": {
             "$type": "color",
-            "$value": "{color.red.50}"
+            "$value": "{color.red.50}",
+            "hover": {
+              "$type": "color",
+              "$value": "{color.red.100}"
+            },
+            "pressed": {
+              "$type": "color",
+              "$value": "{color.red.200}"
+            }
           }
         },
         "attention": {
@@ -37,12 +49,42 @@
             "$value": "{color.sun.50}"
           }
         }
+      },
+      "main": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.tangerine.500}",
+          "hover": {
+            "$type": "color",
+            "$value": "{color.tangerine.600}"
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.tangerine.700}"
+          }
+        }
+      },
+      "inverted": {
+        "$type": "color",
+        "$value": "{color.ink.950}",
+        "hover": {
+          "$type": "color",
+          "$value": "{color.ink.800}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.ink.700}"
+        }
       }
     },
     "text": {
       "default": {
         "$type": "color",
-        "$value": "{color.ink.950}"
+        "$value": "{color.ink.950}",
+        "inactive": {
+          "$type": "color",
+          "$value": "{color.ink.500}"
+        }
       },
       "subtle": {
         "$type": "color",
@@ -54,7 +96,11 @@
       },
       "main": {
         "$type": "color",
-        "$value": "{color.tangerine.600}"
+        "$value": "{color.tangerine.600}",
+        "contrast": {
+          "$type": "color",
+          "$value": "{color.white}"
+        }
       },
       "feedback": {
         "valid": {
@@ -63,14 +109,26 @@
         },
         "invalid": {
           "$type": "color",
-          "$value": "{color.red.600}"
+          "$value": "{color.red.600}",
+          "strong": {
+            "$type": "color",
+            "$value": "{color.red.700}"
+          }
         }
+      },
+      "inverted": {
+        "$type": "color",
+        "$value": "{color.white}"
       }
     },
     "icon": {
       "default": {
         "$type": "color",
-        "$value": "{color.ink.950}"
+        "$value": "{color.ink.950}",
+        "inactive": {
+          "$type": "color",
+          "$value": "{color.ink.500}"
+        }
       },
       "subtle": {
         "$type": "color",
@@ -83,12 +141,26 @@
         },
         "invalid": {
           "$type": "color",
-          "$value": "{color.red.600}"
+          "$value": "{color.red.600}",
+          "strong": {
+            "$type": "color",
+            "$value": "{color.red.700}"
+          }
         },
         "attention": {
           "$type": "color",
           "$value": "{color.sun.600}"
         }
+      },
+      "main": {
+        "contrast": {
+          "$type": "color",
+          "$value": "{color.white}"
+        }
+      },
+      "inverted": {
+        "$type": "color",
+        "$value": "{color.white}"
       }
     },
     "border": {
@@ -103,6 +175,10 @@
           "$type": "color",
           "$value": "{color.tangerine.200}"
         }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.ink.300}"
       },
       "feedback": {
         "valid": {
@@ -122,7 +198,11 @@
     "shadow": {
       "focus": {
         "$type": "color",
-        "$value": "{color.opacity.tangerine.10}"
+        "$value": "{color.opacity.tangerine.10}",
+        "solid": {
+          "$type": "color",
+          "$value": "{color.tangerine.500}"
+        }
       }
     }
   }

@@ -96,6 +96,54 @@
     "accepted": false
   },
   {
+    "token": "color/text/main/contrast",
+    "mode": "light",
+    "on": "color/background/main/solid",
+    "ratio": 3.33,
+    "min": 4.5,
+    "accepted": true
+  },
+  {
+    "token": "color/text/main/contrast",
+    "mode": "dark",
+    "on": "color/background/main/solid",
+    "ratio": 3.33,
+    "min": 4.5,
+    "accepted": true
+  },
+  {
+    "token": "color/text/inverted",
+    "mode": "light",
+    "on": "color/background/inverted",
+    "ratio": 18.73,
+    "min": 4.5,
+    "accepted": false
+  },
+  {
+    "token": "color/text/inverted",
+    "mode": "dark",
+    "on": "color/background/inverted",
+    "ratio": 17.18,
+    "min": 4.5,
+    "accepted": false
+  },
+  {
+    "token": "color/text/feedback/invalid/strong",
+    "mode": "light",
+    "on": "color/background/surface",
+    "ratio": 7.29,
+    "min": 4.5,
+    "accepted": false
+  },
+  {
+    "token": "color/text/feedback/invalid/strong",
+    "mode": "dark",
+    "on": "color/background/surface",
+    "ratio": 11.56,
+    "min": 4.5,
+    "accepted": false
+  },
+  {
     "token": "color/icon/default",
     "mode": "light",
     "on": "color/background/surface",
@@ -176,6 +224,54 @@
     "accepted": false
   },
   {
+    "token": "color/icon/main/contrast",
+    "mode": "light",
+    "on": "color/background/main/solid",
+    "ratio": 3.33,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/main/contrast",
+    "mode": "dark",
+    "on": "color/background/main/solid",
+    "ratio": 3.33,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/inverted",
+    "mode": "light",
+    "on": "color/background/inverted",
+    "ratio": 18.73,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/inverted",
+    "mode": "dark",
+    "on": "color/background/inverted",
+    "ratio": 17.18,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/feedback/invalid/strong",
+    "mode": "light",
+    "on": "color/background/surface",
+    "ratio": 7.29,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/feedback/invalid/strong",
+    "mode": "dark",
+    "on": "color/background/surface",
+    "ratio": 11.56,
+    "min": 3,
+    "accepted": false
+  },
+  {
     "token": "color/border/default",
     "mode": "light",
     "on": "color/background/surface",
@@ -252,6 +348,22 @@
     "mode": "dark",
     "on": "color/background/surface",
     "ratio": 9.06,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/shadow/focus/solid",
+    "mode": "light",
+    "on": "color/background/default",
+    "ratio": 3.14,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/shadow/focus/solid",
+    "mode": "dark",
+    "on": "color/background/default",
+    "ratio": 7.98,
     "min": 3,
     "accepted": false
   }
