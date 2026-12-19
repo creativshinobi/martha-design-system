@@ -1,0 +1,98 @@
+# Contract — icon-button
+# The single description of the component. Figma, code and docs follow it; validate.mjs checks it.
+# icon-button is main-button without its label: it reuses main-button's kind tokens (contracts/main-button.contract.yaml › kinds).
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: icon-button
+archetype: action                # same family as main-button
+status: draft
+version: 0.1.0
+purpose: An action shown as an icon alone, when space is short and the icon is understood at a glance.
+use_when: Editor toolbars, closing a dialog or a panel, a card's menu in a corner, sending in a composer.
+dont_use:
+  - the icon needs a word to be understood → main-button with its label
+  - the main step of a screen (« Continuer ») → a labelled main-button
+  - deleting straight away → a destructive icon-button only opens the confirmation dialog
+  - sm on a touch screen
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Buttons, node: "169:1455", set: icon-button, variants: 96, doc: "172:975", changelog: buttons-changelog }
+  react: { name: IconButton, file: react/components/icon-button.tsx, story: react/stories/IconButton.stories.tsx }   # replaces IconButton (v1, .m-icon-btn), removed 19 Dec 2026
+  css: { root: .m-icon-button, file: build/buttons.css }
+  docs: { notion: "05 · Design system › Components › IconButton" }
+
+props:
+  kind:
+    values: [main, inverted, neutral, ghost, destructive]
+    default: ghost
+    code: 'kind?: "main" | "inverted" | "neutral" | "ghost" | "destructive"'
+  size:
+    values: [lg, md, sm]
+    default: by-mode               # mobile → lg · desktop → md · desktop-compact → sm
+    code: 'size?: "lg" | "md" | "sm"'
+  state:
+    values: [initial, hover, pressed, checked, focus, inactive, fetching]
+    code: browser and attributes, never a prop — except checked and fetching
+    map: { hover: ":hover", pressed: ":active", checked: "pressed (prop) → aria-pressed=\"true\" — ghost and neutral only", focus: ":focus-visible", inactive: "disabled", fetching: "loading (prop) + aria-busy=\"true\"" }
+  icon-swap: { type: instance-swap, default: more-horizontal, code: "icon: ReactNode (a UiIcon*, required)" }
+  label: { figma: no text layer, code: "label: string (required) → aria-label + title (tooltip)" }
+
+anatomy:
+  root:
+    shape: round
+    size: { lg: size/control/lg, md: size/control/md, sm: size/control/sm }   # width = height
+    radius: radius/full
+    padding: 0
+  icon: { holds: glyph, size: { lg: size/icon/md, md: size/icon/sm, sm: size/icon/xs } }
+  glyph: { note: "the Martha icon inside the slot" }
+  fetching-indicator: { see: "_fetching-indicator (Figma 123:3)", size: "same as icon", where: "in place of the icon, only in state=fetching" }
+
+kinds: same as main-button (background · hover · pressed · icon colour · neutral border), see contracts/main-button.contract.yaml › kinds
+
+states:
+  initial: {}
+  hover: { background: "/hover of the kind", motion: none }      # no label to lean towards
+  pressed: { background: "/pressed of the kind" }
+  checked: { background: color/background/subtle/pressed, kinds: [ghost, neutral] }
+  focus:
+    ring: "0 0 0 2px color/background/default, 0 0 0 4px color/shadow/focus/solid"
+    ghost: { background: color/background/subtle }
+  inactive: { background: color/background/subtle/inactive, icon: color/icon/default/inactive, ghost: { background: none }, neutral: { border: color/border/default } }
+  fetching: { fetching-indicator: visible, icon: hidden, behaviour: "further clicks are ignored; aria-busy=\"true\"" }
+
+motion:
+  hover: none
+  fetching: "the ring turns"
+  reduced: "prefers-reduced-motion: the ring stops turning"
+
+sizes:
+  lg: { size: 48, icon: 24, where: "mobile and tablet" }
+  md: { size: 40, icon: 20, where: "desktop" }
+  sm: { size: 32, icon: 16, where: "desktop-compact only" }
+  rule: "Never sm on a touch screen (under 44 px)."
+
+usage:
+  kinds: "Most icon-buttons are ghost or neutral. main only when it is the single action of its place (send in a composer). destructive only opens the confirmation dialog."
+  toolbar: "ghost; a tool that stays on uses pressed (checked). No main in a toolbar."
+
+content:
+  label: "the action as a verb, « tu » form — « Envoyer », « Fermer », « Plus d’options »; read by screen readers and shown as a tooltip"
+
+accessibility:
+  - Native <button> with aria-label (label prop); the icon is aria-hidden.
+  - Touch target ≥ 44 × 44 px — lg on touch screens, never sm.
+  - "Toggle: aria-pressed, visible as checked."
+  - Same focus ring as main-button.
+
+example:
+  react: |
+    <IconButton label="Fermer" icon={<UiIconClose />} />
+    <IconButton kind="main" label="Envoyer" icon={<UiIconSend />} />
+    <IconButton label="Gras" icon={<UiIconEdit />} pressed />
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-19
+    changes:
+      - added: "First version, the icon-only member of the main-button family: 5 kinds × 3 sizes × 6 states, plus checked on ghost and neutral (96 variants), round, icon-swap property. React IconButton v2 (kind, size, pressed, loading), CSS .m-icon-button in build/buttons.css, Storybook « Actions/IconButton », Notion page."
+      - removed: "IconButton v1 (.m-icon-btn) and its toolbar overrides."

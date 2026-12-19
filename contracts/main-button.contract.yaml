@@ -7,7 +7,7 @@
 component: main-button
 archetype: action                # buttons; icon-button will join it
 status: draft                    # < 1.0.0: the API can still change
-version: 0.6.0
+version: 0.6.1
 purpose: Triggers an action. Five kinds say how much the action weighs on the screen.
 use_when: The student does something — complete a step, pay, send, save, cancel, delete.
 dont_use:
@@ -179,9 +179,28 @@ example:
     </button>
 
 # ---------------------------------------------------------------------------
+# Decisions — validated by Kage. Same rows as Figma main-button-doc › 11 Decisions.
+decisions:
+  - { date: 2026-12-18, decision: "main keeps a white label (3.3:1), accepted below threshold." }
+  - { date: 2026-12-18, decision: "Flat pill on every kind: no shell, no drop shadow." }
+  - { date: 2026-12-19, decision: "destructive is light: subtle red background, red label and icons." }
+  - { date: 2026-12-19, decision: "No hold-to-confirm. A destructive action is always confirmed in a dialog: ghost « Annuler » + destructive." }
+  - { date: 2026-12-19, decision: "More than 3 neutral buttons side by side → group them in a menu." }
+  - { date: 2026-12-19, decision: "No main in a toolbar." }
+  - { date: 2026-12-19, decision: "At most one inverted per group." }
+  - { date: 2026-12-19, decision: "Reduced motion: the loader stops turning, icons do not move on hover." }
+  - { date: 2026-12-19, decision: "An icon alone is icon-button (contracts/icon-button.contract.yaml), never a main-button without label." }
+
+# ---------------------------------------------------------------------------
 # Changelog — newest first. Same entries as the Figma frame « main-button-changelog » (page Buttons).
 # major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
 changelog:
+  - version: "0.6.1"
+    date: 2026-12-19
+    changes:
+      - added: "decisions block: usage rules validated by Kage (>3 neutrals → menu, no main in a toolbar, one inverted per group, reduced motion), no hold-to-confirm."
+      - added: "Notion page « MainButton » (05 · Design system › Components)."
+      - added: "Sibling component icon-button (0.1.0) for an icon alone."
   - version: "0.6.0"
     date: 2026-12-19
     changes:

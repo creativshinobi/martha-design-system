@@ -998,7 +998,7 @@
 
 .m-root { font: var(--m-type-body-md); color: var(--m-color-text-primary); background: var(--m-color-bg-canvas); -webkit-font-smoothing: antialiased; }
 .m-root *, .m-root *::before, .m-root *::after { box-sizing: border-box; }
-.m-focusable:focus-visible, .m-icon-btn:focus-visible, .m-field__control:focus-visible,
+.m-focusable:focus-visible, .m-field__control:focus-visible,
 .m-check input:focus-visible + .m-check__box, .m-switch input:focus-visible + .m-switch__track, .m-tag:focus-visible, .m-tabs__tab:focus-visible {
   outline: 2px solid var(--m-color-border-focus); outline-offset: 2px;
 }
@@ -1018,12 +1018,6 @@
 .m-link { color: var(--m-color-text-link); text-decoration: underline; text-underline-offset: 3px; }
 
 
-.m-icon-btn {
-  display: inline-grid; place-items: center; width: var(--m-control-height-md); height: var(--m-control-height-md);
-  border-radius: var(--m-radius-md); border: 0; background: transparent; color: var(--m-color-text-primary); cursor: pointer;
-}
-.m-icon-btn:hover { background: var(--m-color-bg-hover); }
-.m-icon-btn svg, .m-icon-btn img { width: 22px; height: 22px; }
 
 /* ---------- Fields ---------- */
 .m-field { display: grid; gap: var(--m-space-1-5); }
@@ -1381,8 +1375,6 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 
 /* ---------- Toolbar ---------- */
 .m-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-space-0-5); padding: var(--m-space-1); border: 1px solid var(--m-color-border-subtle); border-radius: var(--m-radius-md); background: var(--m-color-bg-surface); }
-.m-toolbar .m-icon-btn { width: 36px; height: 36px; border-radius: var(--m-radius-sm); }
-.m-toolbar .m-icon-btn[aria-pressed="true"] { background: var(--m-color-bg-selected); color: var(--m-color-text-selected); }
 .m-toolbar__sep { width: 1px; align-self: stretch; margin: var(--m-space-1) var(--m-space-1); background: var(--m-color-border-subtle); }
 
 /*
@@ -1699,4 +1691,65 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
   .m-main-button, .m-main-button__glyph { transition: none; }
   .m-main-button:hover .m-main-button__glyph { transform: none !important; }
   .m-main-button__fetching-indicator > svg { animation: none; }
+}
+
+/* =========================================================================
+ * icon-button (v2) — main-button without its label. Contract: contracts/icon-button.contract.yaml.
+ * Figma: page « Buttons », set icon-button (169:1455). Same kind tokens as main-button, round.
+ * ========================================================================= */
+.m-icon-button,
+.m-icon-button[data-size="lg"] { --ibtn-size: var(--m-size-control-lg); --ibtn-icon: var(--m-size-icon-md); }
+.m-icon-button[data-size="md"] { --ibtn-size: var(--m-size-control-md); --ibtn-icon: var(--m-size-icon-sm); }
+.m-icon-button[data-size="sm"] { --ibtn-size: var(--m-size-control-sm); --ibtn-icon: var(--m-size-icon-xs); }   /* desktop-compact only */
+@media (min-width: 1024px) {
+  :root:not([data-mode="mobile"]) .m-icon-button:not([data-size]) { --ibtn-size: var(--m-size-control-md); --ibtn-icon: var(--m-size-icon-sm); }
+  [data-mode="desktop-compact"] .m-icon-button:not([data-size]) { --ibtn-size: var(--m-size-control-sm); --ibtn-icon: var(--m-size-icon-xs); }
+}
+[data-mode="desktop"] .m-icon-button:not([data-size]) { --ibtn-size: var(--m-size-control-md); --ibtn-icon: var(--m-size-icon-sm); }
+[data-mode="desktop-compact"] .m-icon-button:not([data-size]) { --ibtn-size: var(--m-size-control-sm); --ibtn-icon: var(--m-size-icon-xs); }
+
+.m-icon-button,
+.m-icon-button[data-kind="ghost"] {
+  --btn-bg: transparent; --btn-bg-hover: var(--m-color-background-subtle); --btn-bg-pressed: var(--m-color-background-subtle-pressed);
+  --btn-icon-color: var(--m-color-icon-default); --btn-border: transparent;
+}
+.m-icon-button[data-kind="main"] {
+  --btn-bg: var(--m-color-background-main-solid); --btn-bg-hover: var(--m-color-background-main-solid-hover); --btn-bg-pressed: var(--m-color-background-main-solid-pressed);
+  --btn-icon-color: var(--m-color-icon-main-contrast);
+}
+.m-icon-button[data-kind="inverted"] {
+  --btn-bg: var(--m-color-background-inverted); --btn-bg-hover: var(--m-color-background-inverted-hover); --btn-bg-pressed: var(--m-color-background-inverted-pressed);
+  --btn-icon-color: var(--m-color-icon-inverted);
+}
+.m-icon-button[data-kind="neutral"] {
+  --btn-bg: var(--m-color-background-surface); --btn-bg-hover: var(--m-color-background-subtle); --btn-bg-pressed: var(--m-color-background-subtle-pressed);
+  --btn-icon-color: var(--m-color-icon-default); --btn-border: var(--m-color-border-strong);
+}
+.m-icon-button[data-kind="destructive"] {
+  --btn-bg: var(--m-color-background-feedback-invalid-subtle); --btn-bg-hover: var(--m-color-background-feedback-invalid-subtle-hover); --btn-bg-pressed: var(--m-color-background-feedback-invalid-subtle-pressed);
+  --btn-icon-color: var(--m-color-icon-feedback-invalid-strong);
+}
+.m-icon-button {
+  display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
+  width: var(--ibtn-size); height: var(--ibtn-size); padding: 0; margin: 0;
+  border: var(--m-border-width-sm) solid var(--btn-border); border-radius: var(--m-radius-full);
+  background: var(--btn-bg); color: var(--btn-icon-color); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.m-icon-button__icon, .m-icon-button__fetching-indicator { display: grid; place-items: center; width: var(--ibtn-icon); height: var(--ibtn-icon); }
+.m-icon-button__glyph, .m-icon-button__glyph > svg, .m-icon-button__fetching-indicator > svg { width: 100%; height: 100%; display: block; }
+.m-icon-button:hover:not(:disabled):not([aria-busy="true"]) { background: var(--btn-bg-hover); }
+.m-icon-button:active:not(:disabled):not([aria-busy="true"]),
+.m-icon-button[aria-pressed="true"] { background: var(--btn-bg-pressed); }
+.m-icon-button:focus { outline: none; }
+.m-icon-button:focus-visible { box-shadow: 0 0 0 var(--m-border-width-md) var(--m-color-background-default), 0 0 0 var(--m-border-width-lg) var(--m-color-shadow-focus-solid); }
+.m-icon-button[data-kind="ghost"]:focus-visible { background: var(--m-color-background-subtle); }
+.m-icon-button:disabled { cursor: not-allowed; --btn-bg: var(--m-color-background-subtle-inactive); --btn-bg-hover: var(--btn-bg); --btn-bg-pressed: var(--btn-bg); --btn-icon-color: var(--m-color-icon-default-inactive); }
+.m-icon-button[data-kind="ghost"]:disabled { --btn-bg: transparent; }
+.m-icon-button[data-kind="neutral"]:disabled { --btn-border: var(--m-color-border-default); }
+.m-icon-button[aria-busy="true"] { cursor: progress; }
+.m-icon-button__fetching-indicator > svg { animation: m-main-button-spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .m-icon-button { transition: none; }
+  .m-icon-button__fetching-indicator > svg { animation: none; }
 }

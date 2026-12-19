@@ -161,45 +161,99 @@
     {
       "name": "IconButton",
       "category": "action",
-      "status": "stable",
-      "figma": "Icon button",
-      "class": "m-icon-btn",
-      "purpose": "Compact secondary action shown as an icon.",
+      "status": "draft",
+      "figma": "icon-button",
+      "class": "m-icon-button",
+      "purpose": "An action shown as an icon alone: main-button without its label, round.",
       "whenToUse": [
-        "Editor toolbars",
-        "Closing a dialog"
+        "Editor toolbars (ghost; pressed for a tool that stays on)",
+        "Closing a dialog or a panel (ghost)",
+        "A card's menu in a corner (ghost)",
+        "Sending in a composer (main): the only action there"
       ],
       "whenNotToUse": [
-        "Primary action",
-        "Action whose icon is not universally understood"
+        "An icon that needs a word to be understood (use MainButton)",
+        "The main step of a screen (use a labelled MainButton)",
+        "Deleting straight away: a destructive icon-button opens the confirmation dialog",
+        "sm on a touch screen"
       ],
       "props": [
         {
           "name": "label",
           "type": "string",
           "required": true,
-          "attr": "aria-label"
+          "attr": "aria-label",
+          "description": "The action as a verb; also the tooltip."
         },
         {
           "name": "icon",
-          "type": "icon",
-          "required": true
+          "type": "slot",
+          "required": true,
+          "description": "A UiIcon*. Decorative."
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "main",
+            "inverted",
+            "neutral",
+            "ghost",
+            "destructive"
+          ],
+          "default": "ghost",
+          "attr": "data-kind"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty = follow the responsive mode. Never sm on touch."
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "attr": "aria-pressed",
+          "description": "Figma state=checked, ghost and neutral only."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-busy",
+          "description": "Figma state=fetching."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
         }
       ],
       "tokens": [
-        "color.bg.hover",
-        "color.text.primary",
-        "control.height-md"
+        "same kind tokens as MainButton",
+        "size/control/*",
+        "size/icon/*",
+        "radius/full",
+        "color/shadow/focus/solid"
       ],
       "a11y": [
-        "aria-label required",
-        "44×44 hit area even though the icon is 22 px"
+        "aria-label required (label prop), shown as tooltip",
+        "Touch target ≥ 44 px: lg on touch screens",
+        "Toggle: aria-pressed",
+        "Same focus ring as MainButton"
       ],
-      "example": "<button class=\"m-icon-btn\" aria-label=\"Fermer\">…</button>",
+      "example": "<IconButton label=\"Fermer\" icon={<UiIconClose />} />",
       "react": {
         "import": "import { IconButton } from \"@martha/design-system\";",
         "story": "react/stories/IconButton.stories.tsx"
-      }
+      },
+      "contract": "contracts/icon-button.contract.yaml"
     },
     {
       "name": "TextField",

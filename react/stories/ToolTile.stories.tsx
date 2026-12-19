@@ -6,7 +6,7 @@ const meta = {
   title: "Actions/ToolTile",
   component: ToolTile,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "A tool in the editor's tool panel, with its cost; placed in a .m-tool-grid.\n\n**When to use**\n\n- Editor tool panel, grouped by step\n\n**When not to use**\n\n- Main navigation (use SidebarNav)\n- A single action (use Button)\n\n**UI copy (French)**\n\n- Label = the tool's name from the glossary, the same as its page.\n- Cost under the label for every paid tool.\n- Tools not available yet: badge « Bientôt » + disabled, grouped at the end.\n\n**Accessibility**\n\n- Native button; disabled tiles are not focusable.\n\nCSS: `m-tool-tile` · Figma: Tool tile" } } },
+  parameters: { docs: { description: { component: "A tool in the editor's tool panel, with its cost; placed in a .m-tool-grid.\n\n**When to use**\n\n- Editor tool panel, grouped by step\n\n**When not to use**\n\n- Main navigation (use SidebarNav)\n- A single action (use MainButton)\n\n**UI copy (French)**\n\n- Label = the tool's name from the glossary, the same as its page.\n- Cost under the label for every paid tool.\n- Tools not available yet: badge « Bientôt » + disabled, grouped at the end.\n\n**Accessibility**\n\n- Native button; disabled tiles are not focusable.\n\nCSS: `m-tool-tile` · Figma: Tool tile" } } },
 } satisfies Meta<typeof ToolTile>;
 
 export default meta;

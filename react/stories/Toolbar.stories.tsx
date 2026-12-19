@@ -12,4 +12,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Editor: Story = { args: {} as never, render: () => (<Toolbar label="Mise en forme"><IconButton label="Plan" icon={<IconPlan size={22} />} aria-pressed /><IconButton label="Insérer une citation" icon={<IconCitation size={22} />} /><ToolbarSeparator /><IconButton label="Rechercher dans le document" icon={<IconSearch size={22} />} /><IconButton label="Exporter" icon={<IconExport size={22} />} /></Toolbar>) };
+export const Editor: Story = { args: {} as never, render: () => (<Toolbar label="Mise en forme"><IconButton label="Plan" icon={<IconPlan size={22} />} pressed /><IconButton label="Insérer une citation" icon={<IconCitation size={22} />} /><ToolbarSeparator /><IconButton label="Rechercher dans le document" icon={<IconSearch size={22} />} /><IconButton label="Exporter" icon={<IconExport size={22} />} /></Toolbar>) };

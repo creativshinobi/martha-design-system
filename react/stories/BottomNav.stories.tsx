@@ -6,7 +6,7 @@ const meta = {
   title: "Navigation/BottomNav",
   component: BottomNav,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "Mobile navigation fixed at the bottom of the screen: 3 to 5 destinations with icon and label.\n\n**When to use**\n\n- App shell on screens < 1024 px (51% of Martha users are on mobile)\n\n**When not to use**\n\n- For actions (use a Button)\n- With more than 5 items\n\n**UI copy (French)**\n\n- One word per label: « Accueil », « Documents », « Outils », « Compte ».\n\n**Accessibility**\n\n- Labels always visible, never icon-only.\n- Each item ≥ 56 px high.\n- Respects the safe area at the bottom (env(safe-area-inset-bottom)).\n\nCSS: `m-bottom-nav` · Figma: Bottom nav" } } },
+  parameters: { docs: { description: { component: "Mobile navigation fixed at the bottom of the screen: 3 to 5 destinations with icon and label.\n\n**When to use**\n\n- App shell on screens < 1024 px (51% of Martha users are on mobile)\n\n**When not to use**\n\n- For actions (use a MainButton)\n- With more than 5 items\n\n**UI copy (French)**\n\n- One word per label: « Accueil », « Documents », « Outils », « Compte ».\n\n**Accessibility**\n\n- Labels always visible, never icon-only.\n- Each item ≥ 56 px high.\n- Respects the safe area at the bottom (env(safe-area-inset-bottom)).\n\nCSS: `m-bottom-nav` · Figma: Bottom nav" } } },
 } satisfies Meta<typeof BottomNav>;
 
 export default meta;

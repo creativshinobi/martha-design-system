@@ -2,8 +2,10 @@
 // Styles: import "@martha/design-system/styles.css" once at the root of the app,
 // then set data-theme ("light" | "dark") and data-density ("comfortable" | "compact") on <html>.
 
-export { IconButton, Tag } from "./components/actions";
-export type { IconButtonProps, TagProps } from "./components/actions";
+export { Tag } from "./components/actions";
+export { IconButton } from "./components/icon-button";
+export type { TagProps } from "./components/actions";
+export type { IconButtonProps } from "./components/icon-button";
 
 export { TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
 export { TextField, PasswordField, PhoneField, EmailField } from "./components/inputs";
