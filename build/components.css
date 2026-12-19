@@ -7,7 +7,7 @@
 
 .m-root { font: var(--m-type-body-md); color: var(--m-color-text-primary); background: var(--m-color-bg-canvas); -webkit-font-smoothing: antialiased; }
 .m-root *, .m-root *::before, .m-root *::after { box-sizing: border-box; }
-.m-focusable:focus-visible, .m-btn:focus-visible, .m-icon-btn:focus-visible, .m-field__control:focus-visible,
+.m-focusable:focus-visible, .m-icon-btn:focus-visible, .m-field__control:focus-visible,
 .m-check input:focus-visible + .m-check__box, .m-switch input:focus-visible + .m-switch__track, .m-tag:focus-visible, .m-tabs__tab:focus-visible {
   outline: 2px solid var(--m-color-border-focus); outline-offset: 2px;
 }
@@ -26,28 +26,6 @@
 .m-overline { font: var(--m-type-overline); letter-spacing: var(--m-type-overline-tracking); text-transform: uppercase; color: var(--m-color-text-secondary); }
 .m-link { color: var(--m-color-text-link); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Button ---------- */
-.m-btn {
-  --_bg: var(--m-color-action-primary-bg); --_fg: var(--m-color-action-primary-fg); --_bd: transparent;
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--m-space-2);
-  height: var(--m-control-height-md); padding: 0 var(--m-control-padding-x);
-  border-radius: var(--m-radius-md); border: 1.5px solid var(--_bd);
-  background: var(--_bg); color: var(--_fg); font: var(--m-type-label-md); cursor: pointer; white-space: nowrap;
-  transition: background var(--m-duration-fast) var(--m-easing-standard), transform var(--m-duration-fast) var(--m-easing-standard);
-}
-.m-btn:hover { --_bg: var(--m-color-action-primary-bg-hover); }
-.m-btn:active { --_bg: var(--m-color-action-primary-bg-active); transform: translateY(1px); }
-.m-btn[data-variant="secondary"] { --_bg: transparent; --_fg: var(--m-color-action-secondary-fg); --_bd: var(--m-color-border-strong); }
-.m-btn[data-variant="secondary"]:hover, .m-btn[data-variant="ghost"]:hover { --_bg: var(--m-color-action-secondary-bg-hover); }
-.m-btn[data-variant="ghost"] { --_bg: transparent; --_fg: var(--m-color-action-secondary-fg); }
-.m-btn[data-variant="danger"] { --_bg: var(--m-color-action-danger-bg); --_fg: var(--m-color-action-danger-fg); }
-.m-btn[data-variant="danger"]:hover { filter: brightness(1.08); }
-.m-btn[data-size="sm"] { height: var(--m-control-height-sm); padding: 0 var(--m-space-3); font: var(--m-type-label-sm); border-radius: var(--m-radius-sm); }
-.m-btn[data-size="lg"] { height: var(--m-control-height-lg); padding: 0 var(--m-space-6); }
-.m-btn[data-full] { width: 100%; }
-.m-btn:disabled, .m-btn[aria-disabled="true"] { --_bg: var(--m-color-action-disabled-bg); --_fg: var(--m-color-text-disabled); --_bd: transparent; cursor: not-allowed; transform: none; filter: none; }
-.m-btn[data-loading] { pointer-events: none; }
-.m-btn svg, .m-btn img { width: 20px; height: 20px; flex: none; }
 
 .m-icon-btn {
   display: inline-grid; place-items: center; width: var(--m-control-height-md); height: var(--m-control-height-md);
@@ -212,7 +190,7 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-composer textarea { border: 0; outline: 0; resize: none; background: transparent; color: var(--m-color-text-primary); font: var(--m-type-body-md); min-height: 48px; padding: var(--m-space-1) var(--m-space-2); }
 .m-composer textarea::placeholder { color: var(--m-color-text-secondary); }
 .m-composer__bar { display: flex; align-items: center; gap: var(--m-space-2); }
-.m-composer__bar .m-btn { margin-left: auto; }
+.m-composer__bar .m-main-button { margin-left: auto; }
 
 /* ---------- Verifiable source ---------- */
 .m-source { display: grid; grid-template-columns: auto 1fr; gap: var(--m-space-3); padding: var(--m-space-4); background: var(--m-color-bg-surface); border: 1px solid var(--m-color-border-subtle); border-radius: var(--m-radius-md); }
@@ -248,7 +226,6 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 }
 
 /* ---------- Button: pill shape, TextField: leading icon, Dialog: bottom sheet ---------- */
-.m-btn[data-shape="pill"] { border-radius: var(--m-radius-full); }
 .m-field__wrap { position: relative; display: flex; align-items: center; }
 .m-field__wrap > .m-field__icon { position: absolute; left: var(--m-space-3); width: 20px; height: 20px; display: inline-grid; place-items: center; color: var(--m-color-text-secondary); pointer-events: none; }
 .m-field__wrap > .m-field__icon svg { width: 100%; height: 100%; }

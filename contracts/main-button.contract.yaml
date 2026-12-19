@@ -17,7 +17,7 @@ dont_use:
 
 sources:
   figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Buttons, node: "123:581", set: main-button, variants: 90, doc: "151:591", changelog: main-button-changelog }
-  react: { name: MainButton, file: react/components/main-button.tsx, story: react/stories/MainButton.stories.tsx }   # will replace Button (v1, .m-btn)
+  react: { name: MainButton, file: react/components/main-button.tsx, story: react/stories/MainButton.stories.tsx }   # replaces Button (v1, .m-btn), removed 19 Dec 2026
   css: { root: .m-main-button, file: build/buttons.css }
   docs: { notion: "05 · Design system › Components › main-button (to write)" }
 
@@ -185,6 +185,7 @@ changelog:
   - version: "0.6.0"
     date: 2026-12-19
     changes:
+      - removed: "Button (v1, .m-btn): every use now goes through MainButton (Storybook, manifest, AiPromptForm, product tour)."
       - added: "React MainButton (react/components/main-button.tsx), build/buttons.css, Storybook « Actions/MainButton », UiIcon* glyphs from the Figma Icons page."
       - changed: "Renamed button → main-button."
       - changed: "Hover motion sideways: icon-start 2 px right, icon-end 2 px left, both towards the label."

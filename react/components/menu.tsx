@@ -1,3 +1,4 @@
+import { MainButton } from "./main-button";
 import { forwardRef, useRef, type ButtonHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../cx";
 
@@ -89,8 +90,8 @@ export function CoachMark({ title, children, step, total, onNext, onSkip, nextLa
       <div className="m-coach__foot">
         <span className="m-coach__count">{step} sur {total}</span>
         <div className="m-coach__actions">
-          {!last ? <button type="button" className="m-btn" data-variant="ghost" data-size="sm" onClick={onSkip}>Passer la visite</button> : null}
-          <button type="button" className="m-btn" data-size="sm" onClick={onNext}>{nextLabel ?? (last ? "Terminer" : "Suivant")}</button>
+          {!last ? <MainButton kind="ghost" size="sm" onClick={onSkip}>Passer la visite</MainButton> : null}
+          <MainButton size="sm" onClick={onNext}>{nextLabel ?? (last ? "Terminer" : "Suivant")}</MainButton>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { cx } from "../cx";
 import { Avatar } from "./display";
-import { Button } from "./actions";
+import { MainButton } from "./main-button";
 
 export type ProvenanceSource = "author" | "ai" | "mixed";
 
@@ -35,7 +35,7 @@ export function Passage({ source = "author", className, ...rest }: PassageProps)
   return <p className={cx("m-passage m-body-md", className)} data-source={source === "ai" ? "ai" : undefined} {...rest} />;
 }
 
-/** The twinkling star alone (used inside Button loading). */
+/** The twinkling star alone (used by AI loading states). */
 export function GeneratingStar() {
   return <span className="m-generating__star" aria-hidden="true" />;
 }
@@ -138,7 +138,7 @@ export const PromptComposer = forwardRef<HTMLTextAreaElement, PromptComposerProp
       <div className="m-composer__bar">
         {tools}
         <span className="m-caption">Entrée pour envoyer</span>
-        <Button type="submit" size="sm">{cost ? `${submitLabel} – ${cost}` : submitLabel}</Button>
+        <MainButton type="submit" size="sm">{cost ? `${submitLabel} – ${cost}` : submitLabel}</MainButton>
       </div>
     </form>
   );

@@ -44,104 +44,6 @@
   },
   "components": [
     {
-      "name": "Button",
-      "category": "action",
-      "status": "stable",
-      "figma": "Button",
-      "class": "m-btn",
-      "purpose": "Trigger an action.",
-      "whenToUse": [
-        "Complete a step",
-        "Start a paid generation after CostSummary",
-        "Open a dialog"
-      ],
-      "whenNotToUse": [
-        "Navigate to another page (use a link)",
-        "Show more than one primary action on the same screen"
-      ],
-      "props": [
-        {
-          "name": "variant",
-          "type": "enum",
-          "values": [
-            "primary",
-            "secondary",
-            "ghost",
-            "danger"
-          ],
-          "default": "primary",
-          "description": "primary = tangerine, only one per screen. danger is reserved for irreversible actions."
-        },
-        {
-          "name": "size",
-          "type": "enum",
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "md",
-          "description": "md = 44 px (touch target). lg for the mobile CTA at the bottom of the screen."
-        },
-        {
-          "name": "shape",
-          "type": "enum",
-          "values": [
-            "default",
-            "pill"
-          ],
-          "default": "default",
-          "attr": "data-shape",
-          "description": "pill = fully rounded, for shortcut rows under a document (« Relire », « Anti-plagiat »)."
-        },
-        {
-          "name": "fullWidth",
-          "type": "boolean",
-          "default": false,
-          "attr": "data-full"
-        },
-        {
-          "name": "loading",
-          "type": "boolean",
-          "default": false,
-          "attr": "data-loading",
-          "description": "Replaces the icon with GeneratingIndicator; the label stays visible."
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "icon",
-          "type": "slot",
-          "description": "20 px Martha icon, before the label."
-        }
-      ],
-      "tokens": [
-        "color.action.primary.*",
-        "color.action.secondary.*",
-        "color.action.danger.*",
-        "radius.md",
-        "control.height-*",
-        "typography.label-md"
-      ],
-      "a11y": [
-        "Text on tangerine is always ink (4.84:1). Never white (3.3:1).",
-        "Icon-only button: aria-label required.",
-        "Loading state: aria-busy=\"true\"."
-      ],
-      "content": [
-        "Infinitive or first-person verb: « Continuer mon mémoire », not « Terminer ».",
-        "If the action costs credits, the price is in the label: « Continuer – 3 100 FCFA »."
-      ],
-      "example": "<button class=\"m-btn\" data-variant=\"primary\">Continuer mon mémoire</button>",
-      "react": {
-        "import": "import { Button } from \"@martha/design-system\";",
-        "story": "react/stories/Button.stories.tsx"
-      }
-    },
-    {
       "name": "MainButton",
       "category": "action",
       "status": "draft",
@@ -1401,7 +1303,7 @@
         },
         {
           "name": "action",
-          "type": "Button"
+          "type": "MainButton"
         }
       ],
       "content": [
@@ -1477,7 +1379,7 @@
       ],
       "whenNotToUse": [
         "Inside a dialog or a card",
-        "With more than one primary Button in actions"
+        "With more than one main MainButton in actions"
       ],
       "props": [
         {
@@ -1592,7 +1494,7 @@
         "App shell on screens < 1024 px (51% of Martha users are on mobile)"
       ],
       "whenNotToUse": [
-        "For actions (use a Button)",
+        "For actions (use a MainButton)",
         "With more than 5 items"
       ],
       "props": [
@@ -1892,7 +1794,7 @@
         {
           "name": "action",
           "type": "slot",
-          "description": "Primary Button « Ouvrir le document »."
+          "description": "MainButton, kind main: « Ouvrir le document »."
         },
         {
           "name": "shortcuts",
@@ -2174,7 +2076,7 @@
       ],
       "whenNotToUse": [
         "Main navigation (use SidebarNav)",
-        "A single action (use Button)"
+        "A single action (use MainButton)"
       ],
       "props": [
         {
