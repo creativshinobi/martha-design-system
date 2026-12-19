@@ -142,6 +142,121 @@
       }
     },
     {
+      "name": "MainButton",
+      "category": "action",
+      "status": "draft",
+      "figma": "main-button",
+      "class": "m-main-button",
+      "contract": "contracts/main-button.contract.yaml",
+      "purpose": "Triggers an action. Five kinds say how much the action weighs on the screen.",
+      "whenToUse": [
+        "main: the one action that moves the student forward (next step, pay, submit)",
+        "inverted: a strong action that is not the main one, or the main action on a Mandarine or photo background",
+        "neutral: an alternative next to main, card actions, toolbars",
+        "ghost: leave, skip, go back, cancel",
+        "destructive: delete for good, always confirmed"
+      ],
+      "whenNotToUse": [
+        "Go to another page (use a link)",
+        "Two main buttons on the same screen",
+        "An icon alone (use IconButton)",
+        "destructive for « Annuler » (that is ghost)"
+      ],
+      "props": [
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "main",
+            "inverted",
+            "neutral",
+            "ghost",
+            "destructive"
+          ],
+          "default": "main",
+          "attr": "data-kind",
+          "description": "Figma « kind ». How much the action weighs, never its rank."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
+        },
+        {
+          "name": "children",
+          "type": "string",
+          "required": true,
+          "description": "The label: a verb, « tu » form. A paid action shows its price."
+        },
+        {
+          "name": "iconStart",
+          "type": "slot",
+          "description": "Left slot: the context (flag, file, book, sparkle). Moves 2 px right on hover."
+        },
+        {
+          "name": "iconEnd",
+          "type": "slot",
+          "description": "Right slot: the action (arrow, download, send). Moves 2 px left on hover. Hidden while loading."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-busy",
+          "description": "Figma state=fetching: loader on the right, label stays."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": false,
+          "attr": "data-full-width"
+        }
+      ],
+      "tokens": [
+        "color/background/main/solid*",
+        "color/background/inverted*",
+        "color/background/feedback/invalid/subtle*",
+        "color/text/main/contrast",
+        "color/text/inverted",
+        "color/text/feedback/invalid/strong",
+        "color/border/strong",
+        "color/shadow/focus/solid",
+        "radius/full",
+        "size/control/*",
+        "label/md/medium"
+      ],
+      "a11y": [
+        "Native <button>. A link that looks like a button is still a link.",
+        "Visible keyboard focus on every kind (2 px ring with a 2 px gap).",
+        "Touch target ≥ 44 px: lg on touch screens, never sm.",
+        "loading: aria-busy=\"true\", the label stays readable.",
+        "Icons are decorative (aria-hidden); the label carries the meaning.",
+        "main label 3.3:1 at rest: accepted below threshold (Kage)."
+      ],
+      "content": [
+        "A verb, first person or infinitive: « Continuer mon mémoire », not « Terminer ».",
+        "A paid action shows its price: « Continuer – 3 100 FCFA ».",
+        "Say what will happen: « Envoyer au directeur », not « Valider »."
+      ],
+      "example": "<MainButton kind=\"main\" iconEnd={<UiIconArrowRight />}>Continuer – 3 100 FCFA</MainButton>",
+      "react": {
+        "import": "import { MainButton } from \"@martha/design-system\";",
+        "story": "react/stories/MainButton.stories.tsx"
+      }
+    },
+    {
       "name": "IconButton",
       "category": "action",
       "status": "stable",

@@ -7,6 +7,8 @@ export type { ButtonProps, ButtonVariant, ButtonSize, IconButtonProps, TagProps 
 
 export { TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
 export { TextField, PasswordField, PhoneField, EmailField } from "./components/inputs";
+export { MainButton } from "./components/main-button";
+export type { MainButtonProps, MainButtonKind, MainButtonSize } from "./components/main-button";
 export type { TextFieldProps, PasswordFieldProps, PhoneFieldProps, EmailFieldProps, FieldSize, Strength } from "./components/inputs";
 export type { TextAreaProps, SelectProps, SelectOption, CheckboxProps, RadioProps, SwitchProps } from "./components/fields";
 
@@ -50,4 +52,5 @@ export { Menu, MenuItem, MenuLabel, MenuSeparator, CoachMark, ToolTile, Toolbar,
 export type { MenuProps, MenuItemProps, CoachMarkProps, ToolTileProps, ToolbarProps } from "./components/menu";
 
 export * from "./icons";
+export * from "./ui-icons";
 export { cx } from "./cx";

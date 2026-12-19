@@ -63,7 +63,7 @@ for (const c of manifest.components) {
   for (const k of ["name", "category", "class", "example", "figma"]) if (!c[k]) fail(`manifest › ${c.name ?? "?"}`, `missing field "${k}"`);
   if (names.has(c.name)) fail(`manifest › ${c.name}`, "duplicate name"); names.add(c.name);
   const cls = (c.class.match(/m-[\w-]+/) || [])[0];
-  if (cls && !css.includes(`.${cls}`) && !read("build/fields.css").includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css and fields.css`);
+  if (cls && !css.includes(`.${cls}`) && !read("build/fields.css").includes(`.${cls}`) && !read("build/buttons.css").includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css, fields.css and buttons.css`);
   for (const p of c.props || []) if (p.type === "enum" && p.default && !p.values.includes(p.default)) fail(`manifest › ${c.name}.${p.name}`, "default not among allowed values");
 }
 
@@ -90,16 +90,18 @@ function v2CssSelf(text) { return [...text.matchAll(/(--m-[\w-]+)\s*:\s*var\((--
 // 7. Field archetype v2 (build/fields.css) — reads ONLY build/tokens.css -------
 const v2Css = read("build/tokens.css");
 const v2Defined = new Set([...v2Css.matchAll(/(--m-[\w-]+)\s*:/g)].map((m) => m[1]));
-const fieldsCss = read("build/fields.css");
+for (const file of ["fields.css", "buttons.css"]) {
+const fieldsCss = read(`build/${file}`);
 const localDefined = new Set([...fieldsCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]).filter((n) => !n.startsWith("--m-")));
 fieldsCss.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).split("\n").forEach((code, i) => {
-  const where = `fields.css:${i + 1}`;
+  const where = `${file}:${i + 1}`;
   if (/#[0-9a-fA-F]{3,8}\b/.test(code)) fail(where, "raw hex colour");
   if (/\b(rgb|rgba|hsl|hsla)\(/.test(code)) fail(where, "raw rgb/hsl colour");
   if (/--m-color-(sun|lagoon|tangerine|iris|ink|cotton|white|red|opacity)-/.test(code)) fail(where, "__root primitive used directly");
   if (/--m-(size|radius|border-width|font|opacity|duration|easing)-\d/.test(code) && !/--m-(duration|easing)-/.test(code)) fail(where, "__root primitive used directly (use a responsive role)");
   for (const m of code.matchAll(/var\((--[\w-]+)/g)) if (!v2Defined.has(m[1]) && !localDefined.has(m[1])) fail(where, `undefined variable ${m[1]} (not in build/tokens.css)`);
 });
+}
 
 // 8. Contracts — every token name exists in the Figma collections, every React name is exported
 const figmaNames = new Set();

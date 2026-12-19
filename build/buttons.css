@@ -1,0 +1,139 @@
+/*
+ * Martha Design System — main-button (v2).
+ * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
+ * Contract: contracts/main-button.contract.yaml. Figma: page « Buttons », set main-button (123:581).
+ * Class names = Figma layer names: .m-main-button__icon-start ↔ layer « icon-start », etc.
+ * Checked by scripts/validate.mjs (no raw colour, no primitive, every variable defined).
+ */
+
+/* ---------- Size: lg · md · sm (Figma property « size ») ---------- */
+.m-main-button,
+.m-main-button[data-size="lg"] {
+  --btn-height: var(--m-size-control-lg);
+  --btn-padding: var(--m-spacing-padding-xl);
+  --btn-gap: var(--m-spacing-gap-sm);
+  --btn-icon: var(--m-size-icon-sm);
+  --btn-font: var(--m-text-label-md-medium);
+}
+.m-main-button[data-size="md"] {
+  --btn-height: var(--m-size-control-md);
+  --btn-padding: var(--m-spacing-padding-lg);
+}
+.m-main-button[data-size="sm"] {                       /* desktop-compact only, never on a touch screen */
+  --btn-height: var(--m-size-control-sm);
+  --btn-padding: var(--m-spacing-padding-md);
+  --btn-gap: var(--m-spacing-gap-xs);
+  --btn-icon: var(--m-size-icon-xs);
+  --btn-font: var(--m-text-label-sm-medium);
+}
+/* No size given: the responsive mode decides. mobile → lg · desktop → md · desktop-compact → sm */
+@media (min-width: 1024px) {
+  :root:not([data-mode="mobile"]) .m-main-button:not([data-size]) {
+    --btn-height: var(--m-size-control-md);
+    --btn-padding: var(--m-spacing-padding-lg);
+  }
+  [data-mode="desktop-compact"] .m-main-button:not([data-size]) {
+    --btn-height: var(--m-size-control-sm);
+    --btn-padding: var(--m-spacing-padding-md);
+    --btn-gap: var(--m-spacing-gap-xs);
+    --btn-icon: var(--m-size-icon-xs);
+    --btn-font: var(--m-text-label-sm-medium);
+  }
+}
+[data-mode="desktop"] .m-main-button:not([data-size]) {
+  --btn-height: var(--m-size-control-md);
+  --btn-padding: var(--m-spacing-padding-lg);
+}
+[data-mode="desktop-compact"] .m-main-button:not([data-size]) {
+  --btn-height: var(--m-size-control-sm);
+  --btn-padding: var(--m-spacing-padding-md);
+  --btn-gap: var(--m-spacing-gap-xs);
+  --btn-icon: var(--m-size-icon-xs);
+  --btn-font: var(--m-text-label-sm-medium);
+}
+
+/* ---------- Kind (Figma property « kind ») ---------- */
+.m-main-button,
+.m-main-button[data-kind="main"] {
+  --btn-bg: var(--m-color-background-main-solid);
+  --btn-bg-hover: var(--m-color-background-main-solid-hover);
+  --btn-bg-pressed: var(--m-color-background-main-solid-pressed);
+  --btn-fg: var(--m-color-text-main-contrast);
+  --btn-icon-color: var(--m-color-icon-main-contrast);
+  --btn-border: transparent;
+}
+.m-main-button[data-kind="inverted"] {
+  --btn-bg: var(--m-color-background-inverted);
+  --btn-bg-hover: var(--m-color-background-inverted-hover);
+  --btn-bg-pressed: var(--m-color-background-inverted-pressed);
+  --btn-fg: var(--m-color-text-inverted);
+  --btn-icon-color: var(--m-color-icon-inverted);
+}
+.m-main-button[data-kind="neutral"] {
+  --btn-bg: var(--m-color-background-surface);
+  --btn-bg-hover: var(--m-color-background-subtle);
+  --btn-bg-pressed: var(--m-color-background-subtle-pressed);
+  --btn-fg: var(--m-color-text-default);
+  --btn-icon-color: var(--m-color-icon-default);
+  --btn-border: var(--m-color-border-strong);
+}
+.m-main-button[data-kind="ghost"] {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--m-color-background-subtle);
+  --btn-bg-pressed: var(--m-color-background-subtle-pressed);
+  --btn-fg: var(--m-color-text-default);
+  --btn-icon-color: var(--m-color-icon-default);
+}
+.m-main-button[data-kind="destructive"] {
+  --btn-bg: var(--m-color-background-feedback-invalid-subtle);
+  --btn-bg-hover: var(--m-color-background-feedback-invalid-subtle-hover);
+  --btn-bg-pressed: var(--m-color-background-feedback-invalid-subtle-pressed);
+  --btn-fg: var(--m-color-text-feedback-invalid-strong);
+  --btn-icon-color: var(--m-color-icon-feedback-invalid-strong);
+}
+
+/* ---------- Anatomy: icon-start · label · icon-end · fetching-indicator ---------- */
+.m-main-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--btn-gap);
+  box-sizing: border-box; height: var(--btn-height); padding: 0 var(--btn-padding); margin: 0;
+  border: var(--m-border-width-sm) solid var(--btn-border, transparent); border-radius: var(--m-radius-full);
+  background: var(--btn-bg); color: var(--btn-fg); font: var(--btn-font); white-space: nowrap;
+  cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.m-main-button[data-full-width] { display: flex; width: 100%; }
+.m-main-button__label { display: inline-block; }
+.m-main-button__icon-start,
+.m-main-button__icon-end,
+.m-main-button__fetching-indicator {
+  display: inline-grid; place-items: center; flex: none; width: var(--btn-icon); height: var(--btn-icon); color: var(--btn-icon-color);
+}
+.m-main-button__glyph { width: 100%; height: 100%; display: block; transition: transform 200ms ease-out; }
+.m-main-button__glyph > svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- States: hover · pressed · focus · inactive · fetching ---------- */
+.m-main-button:hover:not(:disabled):not([aria-busy="true"]) { background: var(--btn-bg-hover); }
+.m-main-button:hover:not(:disabled):not([aria-busy="true"]) .m-main-button__icon-start .m-main-button__glyph { transform: translateX(2px); }
+.m-main-button:hover:not(:disabled):not([aria-busy="true"]) .m-main-button__icon-end .m-main-button__glyph { transform: translateX(-2px); }
+.m-main-button:active:not(:disabled):not([aria-busy="true"]) { background: var(--btn-bg-pressed); }
+.m-main-button:focus { outline: none; }
+.m-main-button:focus-visible {
+  box-shadow: 0 0 0 var(--m-border-width-md) var(--m-color-background-default), 0 0 0 var(--m-border-width-lg) var(--m-color-shadow-focus-solid);
+}
+.m-main-button[data-kind="ghost"]:focus-visible { background: var(--m-color-background-subtle); }
+.m-main-button:disabled {
+  cursor: not-allowed;
+  --btn-bg: var(--m-color-background-subtle-inactive); --btn-bg-hover: var(--btn-bg); --btn-bg-pressed: var(--btn-bg);
+  --btn-fg: var(--m-color-text-default-inactive); --btn-icon-color: var(--m-color-icon-default-inactive);
+}
+.m-main-button[data-kind="ghost"]:disabled { --btn-bg: transparent; }
+.m-main-button[data-kind="neutral"]:disabled { --btn-border: var(--m-color-border-default); }
+.m-main-button[aria-busy="true"] { cursor: progress; }
+.m-main-button__fetching-indicator > svg { width: 100%; height: 100%; animation: m-main-button-spin 1s linear infinite; }
+@keyframes m-main-button-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-main-button, .m-main-button__glyph { transition: none; }
+  .m-main-button:hover .m-main-button__glyph { transform: none !important; }
+  .m-main-button__fetching-indicator > svg { animation: none; }
+}

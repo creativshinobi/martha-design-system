@@ -2,7 +2,7 @@
 # The single description of the component. Figma, code and docs follow it; validate.mjs checks it.
 # Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
 #   color/background/main/solid  →  var(--m-color-background-main-solid)
-# Layer names = Figma layer names = CSS parts (.m-btn__<layer>).
+# Layer names = Figma layer names = CSS parts (.m-main-button__<layer>).
 
 component: main-button
 archetype: action                # buttons; icon-button will join it
@@ -17,8 +17,8 @@ dont_use:
 
 sources:
   figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Buttons, node: "123:581", set: main-button, variants: 90, doc: "151:591", changelog: main-button-changelog }
-  react: { planned: MainButton, file: react/components/main-button.tsx }   # not written yet; replaces Button (m-btn) of the v1 manifest
-  css: { root: .m-btn, file: build/buttons.css (planned) }
+  react: { name: MainButton, file: react/components/main-button.tsx, story: react/stories/MainButton.stories.tsx }   # will replace Button (v1, .m-btn)
+  css: { root: .m-main-button, file: build/buttons.css }
   docs: { notion: "05 · Design system › Components › main-button (to write)" }
 
 # ---------------------------------------------------------------------------
@@ -38,9 +38,9 @@ props:
     code: driven by the browser and native attributes, never a prop — except fetching
     map: { hover: ":hover", pressed: ":active", focus: ":focus-visible", inactive: "disabled", fetching: "loading (prop) + aria-busy=\"true\"" }
   label: { type: text, default: "Continuer mon mémoire", code: "children: string (required)" }
-  icon-start: { type: boolean, default: false, code: "iconStart?: MarthaIcon" }
+  icon-start: { type: boolean, default: false, code: "iconStart?: ReactNode (a UiIcon*)" }
   icon-start-swap: { type: instance-swap, default: flag, code: "the icon passed to iconStart" }
-  icon-end: { type: boolean, default: false, code: "iconEnd?: MarthaIcon" }
+  icon-end: { type: boolean, default: false, code: "iconEnd?: ReactNode (a UiIcon*)" }
   icon-end-swap: { type: instance-swap, default: arrow-right, code: "the icon passed to iconEnd" }
   full-width: { figma: not a property (stretch the instance), code: "fullWidth?: boolean" }
 
@@ -170,12 +170,12 @@ accessibility:
 
 example:
   react: |
-    <MainButton kind="main" iconEnd={<IconArrowRight />}>Continuer – 3 100 FCFA</MainButton>
+    <MainButton kind="main" iconEnd={<UiIconArrowRight />}>Continuer – 3 100 FCFA</MainButton>
     <MainButton kind="ghost">Plus tard</MainButton>
   html: |
-    <button class="m-btn" data-kind="main" data-size="lg" type="button">
-      <span class="m-btn__label">Continuer – 3 100 FCFA</span>
-      <span class="m-btn__icon-end" aria-hidden="true"><svg class="m-btn__glyph">…</svg></span>
+    <button class="m-main-button" data-component="main-button" data-kind="main" data-size="lg" type="button">
+      <span class="m-main-button__label">Continuer – 3 100 FCFA</span>
+      <span class="m-main-button__icon-end" aria-hidden="true"><span class="m-main-button__glyph"><svg>…</svg></span></span>
     </button>
 
 # ---------------------------------------------------------------------------
@@ -185,6 +185,7 @@ changelog:
   - version: "0.6.0"
     date: 2026-12-19
     changes:
+      - added: "React MainButton (react/components/main-button.tsx), build/buttons.css, Storybook « Actions/MainButton », UiIcon* glyphs from the Figma Icons page."
       - changed: "Renamed button → main-button."
       - changed: "Hover motion sideways: icon-start 2 px right, icon-end 2 px left, both towards the label."
       - changed: "destructive is light: background/feedback/invalid/subtle (+ /hover, /pressed), label and icons feedback/invalid/strong."
