@@ -67,7 +67,9 @@ npm run build-storybook  # static site in storybook-static/
 
 Every component has a story with all its states, a Theme and a Density switch in the toolbar, and automatic accessibility checks (axe). Stories are generated from the manifest by `scripts/gen_stories.py`, so docs, stories and agents never drift.
 
-Free hosting with a preview per pull request: connect the repository to Netlify (free plan, private repos OK). `netlify.toml` already holds the build settings. Cloudflare Pages works too: build command from `netlify.toml`, output `storybook-static`.
+**Published Storybook:** https://creativshinobi.github.io/martha-design-system/ — rebuilt on every push to `main` or `tokens-v2` by `.github/workflows/storybook-pages.yml` (GitHub Pages, source « GitHub Actions »).
+
+Alternative with a preview per pull request: connect the repository to Netlify (free plan, private repos OK). `netlify.toml` already holds the build settings. Cloudflare Pages works too: build command from `netlify.toml`, output `storybook-static`.
 
 ## Usage without React
 

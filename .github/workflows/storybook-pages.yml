@@ -1,0 +1,46 @@
+name: Publish Storybook
+# Builds Storybook on every push to main or tokens-v2 and publishes it on GitHub Pages:
+# https://creativshinobi.github.io/martha-design-system/
+on:
+  push:
+    branches: [main, tokens-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+      - name: Rebuild tokens, CSS and stories
+        run: |
+          python3 scripts/build.py
+          python3 scripts/gen_stories.py
+      - name: Build Storybook
+        run: npx storybook build -o storybook-static --quiet
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: storybook-static }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
