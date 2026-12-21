@@ -6,10 +6,14 @@ const meta = {
   title: "Fields/Switch",
   component: Switch,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "Turn on a setting that takes effect immediately.\n\n**When not to use**\n\n- A choice that needs a form submission: Checkbox\n\n**Accessibility**\n\n- role=\"switch\" and aria-checked on the input.\n\nCSS: `m-switch` · Figma: Switch" } } },
+  parameters: { docs: { description: { component: "Turn a setting on or off with immediate effect.\n\n**When to use**\n\n- Settings that apply at once: reminders, notifications, dark mode\n\n**When not to use**\n\n- A form sent with a button (use Checkbox)\n- A paid or irreversible action (use a button + dialog)\n- Two named options (use Radio)\n\n**Accessibility**\n\n- input type=checkbox role=switch\n- Without a visible label: aria-label or aria-labelledby\n- Reduced motion: the thumb jumps\n\nCSS: `m-switch` · Figma: switch" } } },
 } satisfies Meta<typeof Switch>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { args: {"label": "Me rappeler chaque soir à 20 h", "defaultChecked": true} };
+export const Playground: Story = { args: {"label": "Me rappeler chaque soir", "defaultChecked": true} };
+export const Values: Story = { args: {} as never, render: () => (<div className="sb-stack"><Switch label="Me rappeler chaque soir" /><Switch label="Me rappeler chaque soir" defaultChecked description="Un message à 20 h pour avancer un peu chaque jour" /></div>) };
+export const States: Story = { args: {} as never, render: () => (<div className="sb-stack"><Switch label="Mode sombre" invalid description="Impossible de l’activer pour l’instant. Réessaie." /><Switch label="Notifications (inactif)" disabled /><Switch label="Notifications (inactif)" disabled defaultChecked /></div>) };
+export const Sizes: Story = { args: {} as never, render: () => (<div className="sb-stack"><Switch size="lg" label="lg · mobile" defaultChecked /><Switch size="md" label="md · desktop" defaultChecked /><Switch size="sm" label="sm · desktop-compact" defaultChecked /></div>) };
+export const SettingsRow: Story = { args: {} as never, render: () => (<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", maxWidth: 420 }}><span id="sw-row">Me rappeler chaque soir</span><Switch label="Me rappeler chaque soir" hideLabel aria-labelledby="sw-row" defaultChecked /></div>) };

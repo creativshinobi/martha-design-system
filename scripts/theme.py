@@ -74,8 +74,15 @@ T = {
     "border/feedback/valid":     ("lagoon/500",    "lagoon/400",    "background/surface", 3, False),
     "border/feedback/invalid":   ("red/600",       "red/400",       "background/surface", 3, False),
     "border/feedback/attention": ("sun/600",       "sun/500",       "background/surface", 3, False),
+    # selection controls and link (21 Dec 2026)
+    "border/control":            ("ink/300",       "ink/700",       "background/surface", 3, True),    # checkbox / radio rim at rest: 1.5:1, accepted below threshold by Kage (same primitives as border/strong, kept separate)
+    "border/control/hover":      ("tangerine/500", "tangerine/400", "background/surface", 3, False),   # hover and focus rim
+    "background/control":        ("ink/600",       "ink/600",       "background/surface", 3, False),   # switch track off
+    "background/control/hover":  ("ink/700",       "ink/500",       None, 0, False),
+    "background/control/thumb":  ("white",         "white",         "background/control", 3, False),   # switch thumb, radio dot
+    "text/main/hover":           ("tangerine/700", "tangerine/300", "background/surface", 4.5, False), # link hover
     # effects
-    "shadow/focus":            ("opacity/tangerine/10", "opacity/tangerine/20", None, 0, False),
+    "shadow/focus":           ("opacity/tangerine/10", "opacity/tangerine/20", None, 0, False),
     "shadow/focus/solid":      ("tangerine/500", "tangerine/400", "background/default", 3, False),   # button focus ring
 }
 SCOPES = {"background": ["FRAME_FILL", "SHAPE_FILL"], "text": ["TEXT_FILL"], "icon": ["SHAPE_FILL"],

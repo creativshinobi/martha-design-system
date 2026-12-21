@@ -1,4 +1,4 @@
-import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { forwardRef, useId, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { cx } from "../cx";
 
 interface FieldShellProps {
@@ -93,49 +93,3 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   );
 });
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  label: ReactNode;
-}
-
-/** Toggle an independent option inside a form. */
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox({ label, className, ...rest }, ref) {
-  return (
-    <label className={cx("m-check", className)}>
-      <input ref={ref} type="checkbox" {...rest} />
-      <span className="m-check__box" aria-hidden="true" />
-      {label}
-    </label>
-  );
-});
-
-export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  /** Group radios with the same name, inside a fieldset with a legend. */
-  name: string;
-  label: ReactNode;
-}
-
-/** Pick one option among 2 to 4. */
-export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio({ label, className, ...rest }, ref) {
-  return (
-    <label className={cx("m-check", className)} data-type="radio">
-      <input ref={ref} type="radio" {...rest} />
-      <span className="m-check__box" aria-hidden="true" />
-      {label}
-    </label>
-  );
-});
-
-export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role"> {
-  label: ReactNode;
-}
-
-/** Turn on a setting that takes effect immediately. */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ label, className, ...rest }, ref) {
-  return (
-    <label className={cx("m-switch", className)}>
-      <input ref={ref} type="checkbox" role="switch" {...rest} />
-      <span className="m-switch__track" aria-hidden="true" />
-      {label}
-    </label>
-  );
-});

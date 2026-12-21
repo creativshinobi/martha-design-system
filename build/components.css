@@ -8,7 +8,7 @@
 .m-root { font: var(--m-type-body-md); color: var(--m-color-text-primary); background: var(--m-color-bg-canvas); -webkit-font-smoothing: antialiased; }
 .m-root *, .m-root *::before, .m-root *::after { box-sizing: border-box; }
 .m-focusable:focus-visible, .m-field__control:focus-visible,
-.m-check input:focus-visible + .m-check__box, .m-switch input:focus-visible + .m-switch__track, .m-tag:focus-visible, .m-tabs__tab:focus-visible {
+.m-tag:focus-visible, .m-tabs__tab:focus-visible {
   outline: 2px solid var(--m-color-border-focus); outline-offset: 2px;
 }
 
@@ -24,7 +24,6 @@
 .m-body-sm { font: var(--m-type-body-sm); margin: 0; }
 .m-caption { font: var(--m-type-caption); letter-spacing: var(--m-type-caption-tracking); color: var(--m-color-text-secondary); }
 .m-overline { font: var(--m-type-overline); letter-spacing: var(--m-type-overline-tracking); text-transform: uppercase; color: var(--m-color-text-secondary); }
-.m-link { color: var(--m-color-text-link); text-decoration: underline; text-underline-offset: 3px; }
 
 
 
@@ -48,23 +47,7 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-field[data-invalid] .m-field__control { border-color: var(--m-color-feedback-danger-icon); }
 .m-field[data-invalid] .m-field__hint { color: var(--m-color-feedback-danger-fg); }
 
-.m-check { display: inline-flex; align-items: flex-start; gap: var(--m-space-3); font: var(--m-type-body-md); cursor: pointer; min-height: 24px; }
-.m-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.m-check__box {
-  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: var(--m-radius-xs); border: 1.5px solid var(--m-color-border-strong);
-  background: var(--m-color-bg-surface); display: grid; place-items: center; transition: background var(--m-duration-fast);
-}
-.m-check[data-type="radio"] .m-check__box { border-radius: var(--m-radius-full); }
-.m-check input:checked + .m-check__box { background: var(--m-color-progress-fill); border-color: var(--m-color-progress-fill); }
-.m-check input:checked + .m-check__box::after { content: ""; width: 10px; height: 6px; border-left: 2.5px solid var(--m-color-bg-surface); border-bottom: 2.5px solid var(--m-color-bg-surface); transform: translateY(-1px) rotate(-45deg); }
-.m-check[data-type="radio"] input:checked + .m-check__box::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--m-color-bg-surface); transform: none; }
 
-.m-switch { display: inline-flex; align-items: center; gap: var(--m-space-3); cursor: pointer; font: var(--m-type-body-md); }
-.m-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.m-switch__track { width: 44px; height: 26px; border-radius: var(--m-radius-full); background: var(--m-color-border-default); position: relative; transition: background var(--m-duration-base) var(--m-easing-standard); flex: none; }
-.m-switch__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--m-color-bg-surface); transition: transform var(--m-duration-base) var(--m-easing-standard); }
-.m-switch input:checked + .m-switch__track { background: var(--m-color-progress-fill); }
-.m-switch input:checked + .m-switch__track::after { transform: translateX(18px); }
 
 /* ---------- Badge, Tag, Provenance ---------- */
 .m-badge { --_bg: var(--m-color-bg-sunken); --_fg: var(--m-color-text-secondary);

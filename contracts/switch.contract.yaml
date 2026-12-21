@@ -1,0 +1,77 @@
+# Contract — switch
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: switch
+archetype: selection
+status: draft
+version: 0.1.0
+purpose: Turn a setting on or off with immediate effect — no « Enregistrer » after it.
+use_when: Reminders, notifications, dark mode, turning a Martha help on or off in the editor.
+dont_use:
+  - a form that is sent with a button → checkbox
+  - a paid or irreversible action → main-button + confirmation dialog
+  - two named options (« Mensuel / Annuel ») → radio
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Controls, node: "180:752", set: switch, variants: 42, doc: "193:263", guide: "192:23", changelog: controls-changelog }
+  react: { name: Switch, file: react/components/controls.tsx, story: react/stories/Switch.stories.tsx }   # replaces Switch (v1, .m-switch__track), removed 21 Dec 2026
+  css: { root: .m-switch, file: build/controls.css }
+  docs: { notion: "05 · Design system › Components › Switch" }
+
+props:
+  value: { values: [off, on], code: "checked / defaultChecked + onChange" }
+  state: { values: [initial, hover, focus, inactive], code: browser and attributes, map: { inactive: disabled } }
+  feedback: { values: [default, invalid], code: "invalid: boolean → aria-invalid" }
+  size: { values: [lg, md, sm], default: by-mode, code: 'size?: "lg" | "md" | "sm"' }
+  label: { type: text, code: "label: ReactNode (required)" }
+  description: { type: text, code: "description?: ReactNode" }
+  show-description: { type: boolean }
+  show-label: { type: boolean, code: "hideLabel?: boolean — the row carries the name (aria-labelledby)" }
+
+anatomy:
+  control-slot: { note: "centres the track on the first line" }
+  track:
+    size: { lg: "52 × size/icon/lg", md: "44 × size/control/xs", sm: "36 × size/icon/sm" }
+    padding-inline: { lg: spacing/padding/xs, md: spacing/padding/2xs, sm: spacing/padding/2xs }
+    radius: radius/full
+  thumb: { size: { lg: size/control/xs, md: size/icon/sm, sm: size/icon/xs }, radius: radius/full, color: color/background/control/thumb }
+  label: { text-style: { lg: body/md/regular, md: body/md/regular, sm: body/sm/regular } }
+  description: { text-style: body/sm/regular, color: color/text/subtle }
+
+states:
+  off: { initial: { track: color/background/control }, hover: { track: color/background/control/hover } }
+  on: { initial: { track: color/background/main/solid }, hover: { track: color/background/main/solid/hover } }
+  focus: { shadow: "0 0 0 4 color/shadow/focus" }
+  invalid: { track: color/background/feedback/invalid/subtle, hover: color/background/feedback/invalid/subtle/hover, border: color/border/feedback/invalid, thumb: color/icon/feedback/invalid/strong }
+  inactive: { track: color/background/subtle/inactive, thumb: color/background/surface, label: color/text/default/inactive }
+
+motion:
+  toggle: "the thumb slides, 150 ms ease-out"
+  reduced: "prefers-reduced-motion: the thumb jumps"
+
+usage:
+  - "The label says what gets turned on (« Me rappeler chaque soir »), never the state (« Activé »). No on/off text in the track."
+  - "If turning it on fails, the switch goes back to where it was and a toast says why."
+  - "In a list of settings: the name on the left, the switch aligned right (show-label off). Elsewhere, the label sits right of the switch."
+  - "Never inside a form that has an « Enregistrer » button."
+
+accessibility:
+  - <input type="checkbox" role="switch">; Space toggles it.
+  - Without a visible label, aria-labelledby points to the row's name.
+  - Touch target ≥ 44 px — lg on touch screens.
+
+decisions:
+  - { date: 2026-12-21, decision: "inactive: on and off differ only by the thumb position — accepted for now (Kage)." }
+
+example:
+  react: |
+    <Switch label="Me rappeler chaque soir" defaultChecked />
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: value off · on × state × size, feedback default · invalid (42 variants), label, description, show-description, show-label."
+      - added: "Roles color/background/control (+ /hover) and color/background/control/thumb."
+      - added: "React Switch v2 (react/components/controls.tsx), build/controls.css, Storybook « Fields/Switch », Notion page, Figma switch-doc."
+      - removed: "Switch v1 (.m-switch__track with v1 roles)."

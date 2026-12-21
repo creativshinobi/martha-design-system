@@ -256,6 +256,94 @@
       "contract": "contracts/icon-button.contract.yaml"
     },
     {
+      "name": "Link",
+      "category": "navigation",
+      "status": "draft",
+      "figma": "link",
+      "class": "m-link",
+      "purpose": "Takes the student to another page, a document or another site. Never an action.",
+      "whenToUse": [
+        "Going to another page or document",
+        "Going to another site (external, ↗)",
+        "Footer and legal links (subtle)"
+      ],
+      "whenNotToUse": [
+        "An action (use MainButton)",
+        "« Clique ici » alone: the text says where it goes",
+        "subtle inside a paragraph"
+      ],
+      "props": [
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "main",
+            "subtle"
+          ],
+          "default": "main",
+          "attr": "data-kind"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty inside a paragraph: inherits the text."
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "default": false,
+          "attr": "data-inline",
+          "description": "Inside a sentence: underlined at rest."
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "default": false,
+          "description": "New tab, ↗ arrow, « (nouvel onglet) » for screen readers."
+        },
+        {
+          "name": "iconEnd",
+          "type": "slot",
+          "description": "Figma icon-end-swap."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-disabled"
+        },
+        {
+          "name": "children",
+          "type": "slot",
+          "required": true
+        }
+      ],
+      "tokens": [
+        "color/text/main",
+        "color/text/main/hover",
+        "color/text/default",
+        "color/text/subtle",
+        "color/shadow/focus/solid"
+      ],
+      "a11y": [
+        "A real <a href>",
+        "Focus: underline + 2 px ring",
+        "External: arrow aria-hidden, « (nouvel onglet) » in the name"
+      ],
+      "example": "<Link href=\"/charte\">Voir la charte de ton école</Link>",
+      "react": {
+        "import": "import { Link } from \"@martha/design-system\";",
+        "story": "react/stories/Link.stories.tsx"
+      },
+      "contract": "contracts/link.contract.yaml"
+    },
+    {
       "name": "TextField",
       "category": "input",
       "status": "stable",
@@ -652,94 +740,255 @@
     {
       "name": "Checkbox",
       "category": "input",
-      "status": "stable",
-      "figma": "Checkbox",
-      "class": "m-check",
-      "purpose": "Toggle an independent option inside a form.",
+      "status": "draft",
+      "figma": "checkbox",
+      "class": "m-checkbox",
+      "purpose": "Choose one or more independent options, or accept a statement.",
+      "whenToUse": [
+        "Several independent options",
+        "Accepting a condition, alone",
+        "A yes/no question inside a form that is sent",
+        "A parent box over a list (indeterminate)"
+      ],
+      "whenNotToUse": [
+        "One choice among several (use Radio)",
+        "A setting that applies at once (use Switch)",
+        "An action (use MainButton)",
+        "A consent ticked in advance: never"
+      ],
       "props": [
         {
           "name": "checked",
           "type": "boolean",
-          "default": false
+          "description": "Figma value=checked (or defaultChecked)."
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma value=indeterminate: parent box only."
         },
         {
           "name": "label",
-          "type": "string",
-          "required": true
+          "type": "slot",
+          "required": true,
+          "description": "The option, in the positive."
+        },
+        {
+          "name": "description",
+          "type": "slot",
+          "description": "Second line (Figma show-description)."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-invalid",
+          "description": "Figma feedback=invalid: red rim on every value."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty = follow the responsive mode. Never sm on touch."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
         }
       ],
       "tokens": [
-        "color.progress.fill",
-        "color.border.strong",
-        "radius.xs"
+        "color/border/control",
+        "color/border/control/hover",
+        "color/background/main/solid",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "radius/xs"
       ],
       "a11y": [
-        "The native input stays in the DOM (visually hidden)."
+        "Native input inside its label, visually hidden",
+        "indeterminate set on the input (read as mixed)",
+        "invalid: aria-invalid + aria-describedby on the message",
+        "Focus: 4 px halo like the fields"
       ],
-      "example": "<label class=\"m-check\"><input type=\"checkbox\"><span class=\"m-check__box\"></span>J'ai vérifié mes sources</label>",
+      "example": "<Checkbox label=\"J’ai vérifié mes sources\" defaultChecked />",
       "react": {
         "import": "import { Checkbox } from \"@martha/design-system\";",
         "story": "react/stories/Checkbox.stories.tsx"
-      }
+      },
+      "contract": "contracts/checkbox.contract.yaml"
     },
     {
       "name": "Radio",
       "category": "input",
-      "status": "stable",
-      "figma": "Radio",
-      "class": "m-check[data-type=radio]",
-      "purpose": "Pick one option among 2 to 4.",
+      "status": "draft",
+      "figma": "radio",
+      "class": "m-radio",
+      "purpose": "Pick exactly one option among 2 to 5, inside a RadioGroup (fieldset + legend).",
+      "whenToUse": [
+        "One choice among 2 to 5 options, all visible",
+        "A short yes/no question in a row (Oui / Non)"
+      ],
+      "whenNotToUse": [
+        "A single radio alone (use Checkbox)",
+        "More than 5 options (use Select)",
+        "Options with icon, description or price (use ChoiceCard)",
+        "Changing page or starting an action"
+      ],
       "props": [
+        {
+          "name": "value",
+          "type": "string"
+        },
         {
           "name": "name",
           "type": "string",
-          "required": true
+          "description": "Given by RadioGroup."
         },
         {
           "name": "label",
-          "type": "string",
-          "required": true
+          "type": "slot",
+          "required": true,
+          "description": "The option, in the positive."
+        },
+        {
+          "name": "description",
+          "type": "slot",
+          "description": "Second line (Figma show-description)."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-invalid",
+          "description": "Figma feedback=invalid: red rim on every value."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty = follow the responsive mode. Never sm on touch."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
         }
       ],
-      "a11y": [
-        "Group inside a <fieldset> with a <legend>."
+      "tokens": [
+        "color/border/control",
+        "color/background/main/solid",
+        "color/background/control/thumb",
+        "color/shadow/focus",
+        "radius/full"
       ],
-      "example": "<label class=\"m-check\" data-type=\"radio\"><input type=\"radio\" name=\"niv\"><span class=\"m-check__box\"></span>Master</label>",
+      "a11y": [
+        "Group in RadioGroup: fieldset + legend",
+        "Arrow keys move inside the group",
+        "Touch target ≥ 44 px: lg on touch"
+      ],
+      "example": "<RadioGroup legend=\"Ton niveau\"><Radio value=\"licence\" label=\"Licence\" /><Radio value=\"master\" label=\"Master\" defaultChecked /></RadioGroup>",
       "react": {
-        "import": "import { Radio } from \"@martha/design-system\";",
+        "import": "import { Radio, RadioGroup } from \"@martha/design-system\";",
         "story": "react/stories/Radio.stories.tsx"
-      }
+      },
+      "contract": "contracts/radio.contract.yaml"
     },
     {
       "name": "Switch",
       "category": "input",
-      "status": "stable",
-      "figma": "Switch",
+      "status": "draft",
+      "figma": "switch",
       "class": "m-switch",
-      "purpose": "Turn on a setting that takes effect immediately.",
+      "purpose": "Turn a setting on or off with immediate effect.",
+      "whenToUse": [
+        "Settings that apply at once: reminders, notifications, dark mode"
+      ],
       "whenNotToUse": [
-        "A choice that needs a form submission: Checkbox"
+        "A form sent with a button (use Checkbox)",
+        "A paid or irreversible action (use a button + dialog)",
+        "Two named options (use Radio)"
       ],
       "props": [
         {
           "name": "checked",
           "type": "boolean",
-          "default": false
+          "description": "Figma value=on."
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma show-label=false: the row carries the name."
         },
         {
           "name": "label",
-          "type": "string",
-          "required": true
+          "type": "slot",
+          "required": true,
+          "description": "The option, in the positive."
+        },
+        {
+          "name": "description",
+          "type": "slot",
+          "description": "Second line (Figma show-description)."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": false,
+          "attr": "aria-invalid",
+          "description": "Figma feedback=invalid: red rim on every value."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty = follow the responsive mode. Never sm on touch."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
         }
       ],
-      "a11y": [
-        "role=\"switch\" and aria-checked on the input."
+      "tokens": [
+        "color/background/control",
+        "color/background/control/hover",
+        "color/background/control/thumb",
+        "color/background/main/solid",
+        "color/shadow/focus",
+        "radius/full"
       ],
-      "example": "<label class=\"m-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"m-switch__track\"></span>Me rappeler chaque soir</label>",
+      "a11y": [
+        "input type=checkbox role=switch",
+        "Without a visible label: aria-label or aria-labelledby",
+        "Reduced motion: the thumb jumps"
+      ],
+      "example": "<Switch label=\"Me rappeler chaque soir\" defaultChecked />",
       "react": {
         "import": "import { Switch } from \"@martha/design-system\";",
         "story": "react/stories/Switch.stories.tsx"
-      }
+      },
+      "contract": "contracts/switch.contract.yaml"
     },
     {
       "name": "Badge",

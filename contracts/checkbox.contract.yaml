@@ -1,0 +1,114 @@
+# Contract — checkbox
+# The single description of the component. Figma, code and docs follow it; validate.mjs checks it.
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+# States follow the fields (contracts/text-field.contract.yaml): hover → Mandarine rim, focus → rim + 4 px halo, invalid → red rim.
+
+component: checkbox
+archetype: selection            # shared with radio (round) — same tokens, sizes and states
+status: draft
+version: 0.1.0
+purpose: Choose one or more independent options, or accept a statement.
+use_when: Several independent options (sources, chapters to export), accepting a condition alone, a yes/no question inside a form that is sent, a parent box over a list.
+dont_use:
+  - one choice among several → radio
+  - a setting that applies at once → switch
+  - an action (« Supprimer la sélection ») → main-button
+  - a consent ticked in advance → never
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Controls, node: "180:351", set: checkbox, variants: 63, doc: "192:102", guide: "192:23", changelog: controls-changelog }
+  react: { name: Checkbox, file: react/components/controls.tsx, story: react/stories/Checkbox.stories.tsx }   # replaces Checkbox (v1, .m-check), removed 21 Dec 2026
+  css: { root: .m-checkbox, file: build/controls.css }
+  docs: { notion: "05 · Design system › Components › Checkbox" }
+
+props:
+  value:
+    values: [unchecked, checked, indeterminate]
+    code: "checked / defaultChecked: boolean · indeterminate: boolean (set on the input by JS)"
+  state:
+    values: [initial, hover, focus, inactive]
+    code: browser and attributes, never a prop
+    map: { hover: ":hover on the label", focus: ":focus-visible on the input", inactive: "disabled" }
+  feedback:
+    values: [default, invalid]
+    code: "invalid: boolean → aria-invalid=\"true\""
+  size:
+    values: [lg, md, sm]
+    default: by-mode               # mobile → lg · desktop → md · desktop-compact → sm
+    code: 'size?: "lg" | "md" | "sm"'
+  label: { type: text, code: "label: ReactNode (required)" }
+  description: { type: text, code: "description?: ReactNode → aria-describedby" }
+  show-description: { type: boolean, code: "description given or not" }
+
+anatomy:
+  root: { layout: row, align: start, gap: { lg: spacing/gap/md, md: spacing/gap/sm, sm: spacing/gap/sm }, padding-block: { lg: spacing/padding/md, md: spacing/padding/sm, sm: spacing/padding/xs } }
+  control-slot: { height: "line height of the label", note: "keeps the box centred on the first line" }
+  control:
+    size: { lg: size/control/xs, md: size/icon/sm, sm: size/icon/xs }     # 24 · 20 · 16
+    radius: radius/xs
+    border: border/width/sm
+  glyph: { icon: check, size: { lg: size/icon/sm, md: size/icon/xs, sm: "12 (icon/xs − padding/xs)" }, indeterminate: "a 2 px bar, 50 % of the box" }
+  text: { gap: spacing/gap/2xs }
+  label: { text-style: { lg: body/md/regular, md: body/md/regular, sm: body/sm/regular }, color: color/text/default }
+  description: { text-style: body/sm/regular, color: color/text/subtle }
+
+states:
+  unchecked:
+    initial: { background: color/background/surface, border: color/border/control }
+    hover: { border: color/border/control/hover }
+    focus: { border: color/border/control/hover, shadow: "0 0 0 4 color/shadow/focus" }
+  checked:                                   # same for indeterminate
+    initial: { background: color/background/main/solid, glyph: color/icon/main/contrast }
+    hover: { background: color/background/main/solid/hover }
+    focus: { background: color/background/main/solid, shadow: "0 0 0 4 color/shadow/focus" }
+  invalid:
+    unchecked: { border: color/border/feedback/invalid }
+    checked: { background: color/background/feedback/invalid/subtle, hover: color/background/feedback/invalid/subtle/hover, border: color/border/feedback/invalid, glyph: color/icon/feedback/invalid/strong }
+    description: color/text/feedback/invalid
+  inactive: { background: color/background/subtle/inactive, border: "color/border/default (unchecked only)", glyph: color/icon/default/inactive, label: color/text/default/inactive }
+
+motion:
+  hover: "colour only, 150 ms ease-out"
+  reduced: "prefers-reduced-motion: no transition"
+
+sizes:
+  lg: { box: 24, glyph: 20, label: 16, where: "mobile and tablet — row ≥ 48 px with padding" }
+  md: { box: 20, glyph: 16, label: 16, where: "desktop" }
+  sm: { box: 16, glyph: 12, label: 14, where: "desktop-compact only" }
+  rule: "Never sm on a touch screen."
+
+usage:
+  - "The label says the option in the positive: « Recevoir un rappel », not « Ne pas recevoir de rappel »."
+  - "A list of boxes is always a column, inside a group with a title (fieldset + legend)."
+  - "indeterminate only on a parent box whose children are partly ticked; never a third answer."
+  - "Never ticked in advance for a consent (conditions, newsletter, sharing data)."
+  - "A yes/no question in a form that is sent is a checkbox, never a switch."
+  - "Show the error only after the student tried to send, with a message that says what to do: « Coche la case pour continuer. »"
+  - "inactive only when the option cannot be chosen now — and say why next to it."
+
+content:
+  label: "French, « tu », in the positive, no full stop"
+
+accessibility:
+  - Native <input type="checkbox"> inside its <label>, visually hidden; the box is drawn.
+  - indeterminate is a property of the input (read as « mixte »).
+  - "invalid: aria-invalid=\"true\" and aria-describedby on the message."
+  - Touch target ≥ 44 px — lg on touch screens; the label is clickable.
+
+decisions:
+  - { date: 2026-12-21, decision: "Rest rim on color/border/control = ink/300 | ink/700 (same primitives as border/strong, kept as its own role). 1.5:1 on white: accepted below the 3:1 threshold." }
+  - { date: 2026-12-21, decision: "invalid keeps a red rim on every value, like the fields; when ticked, light red fill and red tick (a red rim alone disappears on Mandarine)." }
+
+example:
+  react: |
+    <Checkbox label="J’ai vérifié mes sources" defaultChecked />
+    <Checkbox label="J’accepte les conditions d’utilisation" invalid description="Coche la case pour continuer." />
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: value × state × size, feedback invalid on every value (63 variants), label, description, show-description."
+      - added: "Roles color/border/control and color/border/control/hover."
+      - added: "React Checkbox v2 (react/components/controls.tsx), build/controls.css, Storybook « Fields/Checkbox », Notion page, Figma docs (selection-doc, checkbox-doc)."
+      - removed: "Checkbox v1 (.m-check)."

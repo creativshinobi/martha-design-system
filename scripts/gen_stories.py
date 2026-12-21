@@ -29,6 +29,12 @@ S = {
    "States": '<div className="sb-row"><IconButton label="Modifier" icon={<UiIconEdit />} /><IconButton label="Modifier" icon={<UiIconEdit />} pressed /><IconButton label="Modifier" icon={<UiIconEdit />} disabled /><IconButton label="Envoyer" kind="main" icon={<UiIconSend />} loading /></div>',
    "CloseADialog": '<div className="sb-row"><IconButton label="Fermer" icon={<UiIconClose />} /></div>',
  }),
+ "Link": ("Link", {"children": "Voir la charte de ton école", "href": "#"}, {
+   "Kinds": '<div className="sb-row"><Link href="#">Voir la charte de ton école</Link><Link kind="subtle" href="#">Mentions légales</Link></div>',
+   "InASentence": '<p className="m-body-md" style={{ maxWidth: 520 }}>Avant de déposer ton mémoire, <Link href="#" inline>lis la charte de ton école</Link> : elle fixe la mise en page attendue.</p>',
+   "Sizes": '<div className="sb-stack"><Link size="lg" href="#">Voir tous mes documents (lg)</Link><Link size="md" href="#">Voir tous mes documents (md)</Link><Link size="sm" href="#">Voir tous mes documents (sm)</Link></div>',
+   "States": '<div className="sb-row"><Link href="#">Survole-moi</Link><Link href="https://scholar.google.com" external>Ouvrir Google Scholar</Link><Link href="#" disabled>Bientôt disponible</Link></div>',
+ }),
  "Tag": ("Tag", {"children": "Articles", "pressed": True}, {
    "Filters": '<div className="sb-row"><Tag pressed>Articles</Tag><Tag>Thèses</Tag><Tag>Ouvrages</Tag><Tag>Moins de 5 ans</Tag></div>',
  }),
@@ -51,12 +57,22 @@ S = {
  "TextArea": ("TextArea", {"label": "Ta problématique", "hint": "Une question, pas une affirmation.", "defaultValue": "En quoi le mobile money modifie-t-il les pratiques d’épargne des ménages urbains au Cameroun ?", "maxLength": 400}, {}),
  "Select": ("Select", {"label": "Norme de citation de ton école", "options": [{"value": "apa", "label": "APA 7"}, {"value": "iso", "label": "ISO 690"}, {"value": "chicago", "label": "Chicago"}]}, {}),
  "Checkbox": ("Checkbox", {"label": "J’ai vérifié mes sources", "defaultChecked": True}, {
-   "Group": '<div className="sb-stack"><Checkbox label="J’ai vérifié mes sources" defaultChecked /><Checkbox label="Partager mon plan avec mon encadrant" /></div>',
+   "Values": '<div className="sb-stack"><Checkbox label="J’ai vérifié mes sources" /><Checkbox label="J’ai vérifié mes sources" defaultChecked /><Checkbox label="Tous les chapitres" indeterminate /><Checkbox label="Partager mon plan avec mon encadrant" description="Il verra ton plan, pas tes brouillons." defaultChecked /></div>',
+   "States": '<div className="sb-stack"><Checkbox label="Survole-moi, puis Tab pour le focus" /><Checkbox label="J’accepte les conditions d’utilisation" invalid description="Coche la case pour continuer." /><Checkbox label="J’ai vérifié mes sources" invalid defaultChecked /><Checkbox label="Exporter en Word" disabled description="Disponible après ta première relecture." /><Checkbox label="J’ai vérifié mes sources" disabled defaultChecked /></div>',
+   "Sizes": '<div className="sb-stack"><Checkbox size="lg" label="lg · mobile" defaultChecked /><Checkbox size="md" label="md · desktop" defaultChecked /><Checkbox size="sm" label="sm · desktop-compact" defaultChecked /></div>',
  }),
- "Radio": ("Radio", None, {
-   "Group": '<fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 12 }}><legend className="m-field__label" style={{ marginBottom: 8 }}>Ton niveau</legend><Radio name="niveau" label="Licence" /><Radio name="niveau" label="Master" defaultChecked /></fieldset>',
+ "Radio": ("Radio, RadioGroup", None, {
+   "Group": '<RadioGroup legend="Ton niveau"><Radio value="licence" label="Licence" /><Radio value="m1" label="Master 1" /><Radio value="m2" label="Master 2" description="Mémoire de recherche, 80 pages environ" defaultChecked /></RadioGroup>',
+   "Row": '<RadioGroup legend="As-tu déjà un sujet ?" direction="row"><Radio value="oui" label="Oui" /><Radio value="non" label="Non" defaultChecked /></RadioGroup>',
+   "States": '<div className="sb-stack"><RadioGroup legend="Format du rendu" error="Choisis un format pour continuer."><Radio value="pdf" label="PDF" /><Radio value="word" label="Word" /></RadioGroup><RadioGroup legend="Niveau (inactif)" disabled><Radio value="l" label="Licence" defaultChecked /><Radio value="m" label="Master" /></RadioGroup></div>',
+   "Sizes": '<div className="sb-row"><RadioGroup legend="lg" size="lg"><Radio value="a" label="Option A" defaultChecked /><Radio value="b" label="Option B" /></RadioGroup><RadioGroup legend="md" size="md"><Radio value="a" label="Option A" defaultChecked /><Radio value="b" label="Option B" /></RadioGroup><RadioGroup legend="sm" size="sm"><Radio value="a" label="Option A" defaultChecked /><Radio value="b" label="Option B" /></RadioGroup></div>',
  }),
- "Switch": ("Switch", {"label": "Me rappeler chaque soir à 20 h", "defaultChecked": True}, {}),
+ "Switch": ("Switch", {"label": "Me rappeler chaque soir", "defaultChecked": True}, {
+   "Values": '<div className="sb-stack"><Switch label="Me rappeler chaque soir" /><Switch label="Me rappeler chaque soir" defaultChecked description="Un message à 20 h pour avancer un peu chaque jour" /></div>',
+   "States": '<div className="sb-stack"><Switch label="Mode sombre" invalid description="Impossible de l’activer pour l’instant. Réessaie." /><Switch label="Notifications (inactif)" disabled /><Switch label="Notifications (inactif)" disabled defaultChecked /></div>',
+   "Sizes": '<div className="sb-stack"><Switch size="lg" label="lg · mobile" defaultChecked /><Switch size="md" label="md · desktop" defaultChecked /><Switch size="sm" label="sm · desktop-compact" defaultChecked /></div>',
+   "SettingsRow": '<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", maxWidth: 420 }}><span id="sw-row">Me rappeler chaque soir</span><Switch label="Me rappeler chaque soir" hideLabel aria-labelledby="sw-row" defaultChecked /></div>',
+ }),
  "Badge": ("Badge", {"children": "Source vérifiée", "tone": "success"}, {
    "Tones": '<div className="sb-row"><Badge>Brouillon</Badge><Badge tone="ai">Proposé par Martha</Badge><Badge tone="author">Écrit par toi</Badge><Badge tone="success">Source vérifiée</Badge><Badge tone="warning">À vérifier</Badge><Badge tone="danger">Lien cassé</Badge><Badge tone="info">Nouveau</Badge></div>',
  }),

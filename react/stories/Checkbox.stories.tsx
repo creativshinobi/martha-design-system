@@ -6,11 +6,13 @@ const meta = {
   title: "Fields/Checkbox",
   component: Checkbox,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "Toggle an independent option inside a form.\n\n**Accessibility**\n\n- The native input stays in the DOM (visually hidden).\n\nCSS: `m-check` · Figma: Checkbox" } } },
+  parameters: { docs: { description: { component: "Choose one or more independent options, or accept a statement.\n\n**When to use**\n\n- Several independent options\n- Accepting a condition, alone\n- A yes/no question inside a form that is sent\n- A parent box over a list (indeterminate)\n\n**When not to use**\n\n- One choice among several (use Radio)\n- A setting that applies at once (use Switch)\n- An action (use MainButton)\n- A consent ticked in advance: never\n\n**Accessibility**\n\n- Native input inside its label, visually hidden\n- indeterminate set on the input (read as mixed)\n- invalid: aria-invalid + aria-describedby on the message\n- Focus: 4 px halo like the fields\n\nCSS: `m-checkbox` · Figma: checkbox" } } },
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { args: {"label": "J’ai vérifié mes sources", "defaultChecked": true} };
-export const Group: Story = { args: {} as never, render: () => (<div className="sb-stack"><Checkbox label="J’ai vérifié mes sources" defaultChecked /><Checkbox label="Partager mon plan avec mon encadrant" /></div>) };
+export const Values: Story = { args: {} as never, render: () => (<div className="sb-stack"><Checkbox label="J’ai vérifié mes sources" /><Checkbox label="J’ai vérifié mes sources" defaultChecked /><Checkbox label="Tous les chapitres" indeterminate /><Checkbox label="Partager mon plan avec mon encadrant" description="Il verra ton plan, pas tes brouillons." defaultChecked /></div>) };
+export const States: Story = { args: {} as never, render: () => (<div className="sb-stack"><Checkbox label="Survole-moi, puis Tab pour le focus" /><Checkbox label="J’accepte les conditions d’utilisation" invalid description="Coche la case pour continuer." /><Checkbox label="J’ai vérifié mes sources" invalid defaultChecked /><Checkbox label="Exporter en Word" disabled description="Disponible après ta première relecture." /><Checkbox label="J’ai vérifié mes sources" disabled defaultChecked /></div>) };
+export const Sizes: Story = { args: {} as never, render: () => (<div className="sb-stack"><Checkbox size="lg" label="lg · mobile" defaultChecked /><Checkbox size="md" label="md · desktop" defaultChecked /><Checkbox size="sm" label="sm · desktop-compact" defaultChecked /></div>) };

@@ -1,0 +1,73 @@
+# Contract — radio
+# Same archetype as checkbox (contracts/checkbox.contract.yaml): round box, white dot instead of a tick.
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: radio
+archetype: selection
+status: draft
+version: 0.1.0
+purpose: Pick exactly one option among 2 to 5, always in a group with a title.
+use_when: A level, a format, a deadline the student must choose; a short yes/no question in a row.
+dont_use:
+  - a single radio alone (it cannot be unticked) → checkbox
+  - more than 5 options → select
+  - options with icon, description or price → choice-card
+  - changing page or starting an action on click
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Controls, node: "180:583", set: radio, variants: 42, doc: "193:93", guide: "192:23", changelog: controls-changelog }
+  react: { name: Radio, file: react/components/controls.tsx, story: react/stories/Radio.stories.tsx, group: RadioGroup }   # replaces Radio (v1, .m-check[data-type=radio]), removed 21 Dec 2026
+  css: { root: .m-radio, group: .m-radio-group, file: build/controls.css }
+  docs: { notion: "05 · Design system › Components › Radio" }
+
+props:
+  value: { values: [unchecked, checked], code: "checked inside RadioGroup (value / onChange) or defaultChecked" }
+  state: { values: [initial, hover, focus, inactive], code: browser and attributes, map: { inactive: disabled } }
+  feedback: { values: [default, invalid], code: "RadioGroup error → every radio aria-invalid + message under the group" }
+  size: { values: [lg, md, sm], default: by-mode, code: 'size?: "lg" | "md" | "sm" (on the Radio or the RadioGroup)' }
+  label: { type: text, code: "label: ReactNode (required)" }
+  description: { type: text, code: "description?: ReactNode" }
+  show-description: { type: boolean }
+  group: { code: 'RadioGroup: legend (required), name, value, onChange, size, direction "column" | "row", error, disabled' }
+
+anatomy:
+  same_as: checkbox
+  control: { radius: radius/full }
+  glyph: { shape: dot, size: "40 % of the box", color: color/background/control/thumb }
+
+states:
+  same_as: checkbox
+  checked: { background: color/background/main/solid, glyph: color/background/control/thumb }
+  invalid: { checked: { background: color/background/feedback/invalid/subtle, border: color/border/feedback/invalid, glyph: color/icon/feedback/invalid/strong } }
+
+sizes: { lg: { box: 24 }, md: { box: 20 }, sm: { box: 16 }, rule: "Never sm on a touch screen." }
+
+usage:
+  - "Always a group of at least 2 options, with a title (fieldset + legend)."
+  - "2 to 5 options; more → select."
+  - "A column by default; a row only for 2 or 3 short answers (Oui / Non)."
+  - "If a safe choice exists, it is selected in advance. Otherwise nothing is selected and the error shows on sending."
+  - "Choosing a radio never starts an action nor changes page."
+
+accessibility:
+  - Native <input type="radio"> sharing one name; the group is a <fieldset> with a <legend>.
+  - Arrow keys move inside the group; Tab enters and leaves it.
+  - Touch target ≥ 44 px — lg on touch screens.
+
+decisions:
+  - { date: 2026-12-21, decision: "Same rim and invalid treatment as checkbox (color/border/control accepted at 1.5:1)." }
+
+example:
+  react: |
+    <RadioGroup legend="Ton niveau">
+      <Radio value="licence" label="Licence" />
+      <Radio value="master" label="Master" defaultChecked />
+    </RadioGroup>
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: value × state × size, feedback invalid on every value (42 variants)."
+      - added: "React Radio v2 + RadioGroup (fieldset, legend, error), build/controls.css, Storybook « Fields/Radio », Notion page, Figma radio-doc."
+      - removed: "Radio v1 (.m-check[data-type=radio])."

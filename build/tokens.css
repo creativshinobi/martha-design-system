@@ -578,12 +578,16 @@
   --m-color-background-inverted: var(--m-color-ink-950);
   --m-color-background-inverted-hover: var(--m-color-ink-800);
   --m-color-background-inverted-pressed: var(--m-color-ink-700);
+  --m-color-background-control: var(--m-color-ink-600);
+  --m-color-background-control-hover: var(--m-color-ink-700);
+  --m-color-background-control-thumb: var(--m-color-white);
   --m-color-text-default: var(--m-color-ink-950);
   --m-color-text-default-inactive: var(--m-color-ink-500);
   --m-color-text-subtle: var(--m-color-ink-700);
   --m-color-text-placeholder: var(--m-color-ink-600);
   --m-color-text-main: var(--m-color-tangerine-600);
   --m-color-text-main-contrast: var(--m-color-white);
+  --m-color-text-main-hover: var(--m-color-tangerine-700);
   --m-color-text-feedback-valid: var(--m-color-lagoon-600);
   --m-color-text-feedback-invalid: var(--m-color-red-600);
   --m-color-text-feedback-invalid-strong: var(--m-color-red-700);
@@ -604,6 +608,8 @@
   --m-color-border-feedback-valid: var(--m-color-lagoon-500);
   --m-color-border-feedback-invalid: var(--m-color-red-600);
   --m-color-border-feedback-attention: var(--m-color-sun-600);
+  --m-color-border-control: var(--m-color-ink-300);
+  --m-color-border-control-hover: var(--m-color-tangerine-500);
   --m-color-shadow-focus: var(--m-color-opacity-tangerine-10);
   --m-color-shadow-focus-solid: var(--m-color-tangerine-500);
 }
@@ -624,12 +630,16 @@
   --m-color-background-inverted: var(--m-color-ink-50);
   --m-color-background-inverted-hover: var(--m-color-ink-200);
   --m-color-background-inverted-pressed: var(--m-color-ink-300);
+  --m-color-background-control: var(--m-color-ink-600);
+  --m-color-background-control-hover: var(--m-color-ink-500);
+  --m-color-background-control-thumb: var(--m-color-white);
   --m-color-text-default: var(--m-color-ink-50);
   --m-color-text-default-inactive: var(--m-color-ink-600);
   --m-color-text-subtle: var(--m-color-ink-400);
   --m-color-text-placeholder: var(--m-color-ink-500);
   --m-color-text-main: var(--m-color-tangerine-400);
   --m-color-text-main-contrast: var(--m-color-white);
+  --m-color-text-main-hover: var(--m-color-tangerine-300);
   --m-color-text-feedback-valid: var(--m-color-lagoon-300);
   --m-color-text-feedback-invalid: var(--m-color-red-300);
   --m-color-text-feedback-invalid-strong: var(--m-color-red-200);
@@ -650,6 +660,8 @@
   --m-color-border-feedback-valid: var(--m-color-lagoon-400);
   --m-color-border-feedback-invalid: var(--m-color-red-400);
   --m-color-border-feedback-attention: var(--m-color-sun-500);
+  --m-color-border-control: var(--m-color-ink-700);
+  --m-color-border-control-hover: var(--m-color-tangerine-400);
   --m-color-shadow-focus: var(--m-color-opacity-tangerine-20);
   --m-color-shadow-focus-solid: var(--m-color-tangerine-400);
 }
@@ -671,12 +683,16 @@
     --m-color-background-inverted: var(--m-color-ink-50);
     --m-color-background-inverted-hover: var(--m-color-ink-200);
     --m-color-background-inverted-pressed: var(--m-color-ink-300);
+    --m-color-background-control: var(--m-color-ink-600);
+    --m-color-background-control-hover: var(--m-color-ink-500);
+    --m-color-background-control-thumb: var(--m-color-white);
     --m-color-text-default: var(--m-color-ink-50);
     --m-color-text-default-inactive: var(--m-color-ink-600);
     --m-color-text-subtle: var(--m-color-ink-400);
     --m-color-text-placeholder: var(--m-color-ink-500);
     --m-color-text-main: var(--m-color-tangerine-400);
     --m-color-text-main-contrast: var(--m-color-white);
+    --m-color-text-main-hover: var(--m-color-tangerine-300);
     --m-color-text-feedback-valid: var(--m-color-lagoon-300);
     --m-color-text-feedback-invalid: var(--m-color-red-300);
     --m-color-text-feedback-invalid-strong: var(--m-color-red-200);
@@ -697,6 +713,8 @@
     --m-color-border-feedback-valid: var(--m-color-lagoon-400);
     --m-color-border-feedback-invalid: var(--m-color-red-400);
     --m-color-border-feedback-attention: var(--m-color-sun-500);
+    --m-color-border-control: var(--m-color-ink-700);
+    --m-color-border-control-hover: var(--m-color-tangerine-400);
     --m-color-shadow-focus: var(--m-color-opacity-tangerine-20);
     --m-color-shadow-focus-solid: var(--m-color-tangerine-400);
   }

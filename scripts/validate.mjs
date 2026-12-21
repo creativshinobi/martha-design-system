@@ -63,7 +63,7 @@ for (const c of manifest.components) {
   for (const k of ["name", "category", "class", "example", "figma"]) if (!c[k]) fail(`manifest › ${c.name ?? "?"}`, `missing field "${k}"`);
   if (names.has(c.name)) fail(`manifest › ${c.name}`, "duplicate name"); names.add(c.name);
   const cls = (c.class.match(/m-[\w-]+/) || [])[0];
-  if (cls && !css.includes(`.${cls}`) && !read("build/fields.css").includes(`.${cls}`) && !read("build/buttons.css").includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css, fields.css and buttons.css`);
+  if (cls && !css.includes(`.${cls}`) && !read("build/fields.css").includes(`.${cls}`) && !read("build/buttons.css").includes(`.${cls}`) && !read("build/controls.css").includes(`.${cls}`)) fail(`manifest › ${c.name}`, `class .${cls} missing from components.css, fields.css, buttons.css and controls.css`);
   for (const p of c.props || []) if (p.type === "enum" && p.default && !p.values.includes(p.default)) fail(`manifest › ${c.name}.${p.name}`, "default not among allowed values");
 }
 
@@ -90,7 +90,7 @@ function v2CssSelf(text) { return [...text.matchAll(/(--m-[\w-]+)\s*:\s*var\((--
 // 7. Field archetype v2 (build/fields.css) — reads ONLY build/tokens.css -------
 const v2Css = read("build/tokens.css");
 const v2Defined = new Set([...v2Css.matchAll(/(--m-[\w-]+)\s*:/g)].map((m) => m[1]));
-for (const file of ["fields.css", "buttons.css"]) {
+for (const file of ["fields.css", "buttons.css", "controls.css"]) {
 const fieldsCss = read(`build/${file}`);
 const localDefined = new Set([...fieldsCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]).filter((n) => !n.startsWith("--m-")));
 fieldsCss.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).split("\n").forEach((code, i) => {

@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { cx } from "../cx";
+import { Link } from "./link";
 import { Avatar } from "./display";
 import { MainButton } from "./main-button";
 
@@ -170,7 +171,7 @@ export function SourceCard({ title, authors, year, url, publication, status = "u
           {status === "unverified" && <span className="m-badge">À vérifier</span>}
           {status === "unreachable" && <span className="m-badge" data-tone="warning">Lien inaccessible. Vérifie avant de citer.</span>}
           {status !== "unreachable" && (
-            <a className="m-link m-body-sm" href={url} target="_blank" rel="noreferrer">Ouvrir l'article</a>
+            <Link size="sm" href={url} external>Ouvrir l’article</Link>
           )}
         </div>
       </div>

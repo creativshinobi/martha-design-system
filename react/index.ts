@@ -7,12 +7,16 @@ export { IconButton } from "./components/icon-button";
 export type { TagProps } from "./components/actions";
 export type { IconButtonProps } from "./components/icon-button";
 
-export { TextArea, Select, Checkbox, Radio, Switch } from "./components/fields";
+export { TextArea, Select } from "./components/fields";
+export { Checkbox, Radio, RadioGroup, Switch } from "./components/controls";
+export { Link } from "./components/link";
 export { TextField, PasswordField, PhoneField, EmailField } from "./components/inputs";
 export { MainButton } from "./components/main-button";
 export type { MainButtonProps, MainButtonKind, MainButtonSize } from "./components/main-button";
 export type { TextFieldProps, PasswordFieldProps, PhoneFieldProps, EmailFieldProps, FieldSize, Strength } from "./components/inputs";
-export type { TextAreaProps, SelectProps, SelectOption, CheckboxProps, RadioProps, SwitchProps } from "./components/fields";
+export type { TextAreaProps, SelectProps, SelectOption } from "./components/fields";
+export type { CheckboxProps, RadioProps, RadioGroupProps, SwitchProps, ControlSize } from "./components/controls";
+export type { LinkProps, LinkKind, LinkSize } from "./components/link";
 
 export { ProvenanceMark, Passage, GeneratingIndicator, GeneratingStar, ChatMessage, Thread, PromptComposer, SourceCard } from "./components/ai";
 export type { ProvenanceMarkProps, ProvenanceSource, PassageProps, GeneratingIndicatorProps, ChatMessageProps, PromptComposerProps, SourceCardProps, SourceStatus } from "./components/ai";
