@@ -5,7 +5,7 @@ component: email-field
 archetype: field
 extends: phone-field
 status: ready
-version: 1.1.0
+version: 1.1.1
 purpose: E-mail address input.
 use_when: The student gives an e-mail address (sign-up, receipts, password reset).
 dont_use: [sign-in with Google or Facebook → buttons]
@@ -48,6 +48,10 @@ example:
 # Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
 # major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
 changelog:
+  - version: "1.1.1"
+    date: 2026-12-21
+    changes:
+      - fixed: "Figma: on md and sm, label, optional and help-icon were not linked to their properties (« Facultatif » could not be hidden); hint is linked to its property on the invalid variants. Code unchanged."
   - version: "1.1.0"
     date: 2026-12-17
     changes:

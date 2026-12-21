@@ -49,6 +49,7 @@ S = {
  "PasswordField": ("PasswordField", {"kind": "new", "strength": "fair", "guessTime": "31 ans"}, {
    "Strength": '<div className="sb-stack"><PasswordField strength="weak" guessTime="1 jour" defaultValue="Ben" /><PasswordField strength="fair" guessTime="31 ans" defaultValue="Benjamin" /><PasswordField strength="strong" guessTime="des siècles" defaultValue="Benjamin1242024" /></div>',
    "Confirm": '<div className="sb-stack"><PasswordField kind="confirm" /><PasswordField kind="confirm" feedback="valid" defaultValue="Benjamin1242024" /><PasswordField kind="confirm" feedback="invalid" defaultValue="Benj" /></div>',
+   "SignIn": '<div className="sb-stack"><PasswordField kind="current" /><PasswordField kind="current" defaultValue="Kribi2024!" /><PasswordField kind="current" feedback="invalid" defaultValue="kribi" /></div>',
  }),
  "PhoneField": ("PhoneField", {"optional": True}, {
    "States": '<div className="sb-stack"><PhoneField defaultValue="6 97 32 58 69" /><PhoneField defaultValue="6 97 32" error="Numéro invalide : vérifie les 9 chiffres." /><PhoneField disabled /><PhoneField defaultValue="6 96 89 58 36" readOnly /></div>',

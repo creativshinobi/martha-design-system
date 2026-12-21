@@ -194,19 +194,20 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(function
 export type Strength = "none" | "weak" | "fair" | "strong";
 
 export interface PasswordFieldProps extends Omit<FieldBaseProps, "error" | "label"> {
-  /** Default: « Mot de passe » (new) · « Confirme ton mot de passe » (confirm). */
+  /** Default: « Mot de passe » (new, current) · « Confirme ton mot de passe » (confirm). */
   label?: string;
-  /** Figma « kind ». new = create (strength meter) · confirm = type it again (match). */
-  kind?: "new" | "confirm";
+  /** Figma « kind ». new = create (strength meter) · confirm = type it again (match) · current = sign in (no meter). */
+  kind?: "new" | "confirm" | "current";
   /** kind=new. Computed by the app (e.g. zxcvbn). The meter shows while the field has focus. */
   strength?: Strength;
   /** kind=new. Time to guess, shown in the hint: « Temps pour le deviner : {guessTime} ». */
   guessTime?: string;
-  /** kind=confirm. default = not compared yet, or left after a match (the validation disappears on purpose). */
+  /** kind=confirm: default = not compared yet, or left after a match (the validation disappears on purpose).
+   *  kind=current: invalid = wrong password, after sending (« Mot de passe incorrect »). */
   feedback?: "default" | "valid" | "invalid";
 }
 
-/** password-field — create or confirm a password; shows how hard it is to guess and whether the confirmation matches. */
+/** password-field — create, confirm or enter a password (sign in); shows how hard it is to guess and whether the confirmation matches. */
 export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(function PasswordField(
   { kind = "new", label, optional, size, strength = "none", guessTime, feedback = "default", id, className, value, defaultValue, onChange, placeholder, disabled, readOnly, ...rest }, ref,
 ) {
@@ -214,28 +215,32 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
   const v = useValue(value, defaultValue);
   const [revealed, setRevealed] = useState(false);
   const isNew = kind === "new";
-  const text = label ?? (isNew ? "Mot de passe" : "Confirme ton mot de passe");
-  const ph = placeholder ?? (isNew ? "Saisis ton mot de passe" : "Saisis-le une deuxième fois");
+  const isCurrent = kind === "current";
+  const hasEye = isNew || isCurrent;
+  const text = label ?? (kind === "confirm" ? "Confirme ton mot de passe" : "Mot de passe");
+  const ph = placeholder ?? (kind === "confirm" ? "Saisis-le une deuxième fois" : "Saisis ton mot de passe");
   const masked = revealed ? v.current : "•".repeat(v.current.length);
-  const fb = isNew ? "default" : feedback;
+  const fb = isNew ? "default" : isCurrent ? (feedback === "invalid" ? "invalid" : "default") : feedback;
   const hint = isNew && strength !== "none" && guessTime ? <>Temps pour le deviner : <strong>{guessTime}</strong></> : null;
   const match = !isNew && fb !== "default"
-    ? <span className="m-input__match-message" aria-live="polite">{fb === "valid" ? "Identiques" : "Pas identiques"}</span>
+    ? <span className="m-input__match-message" aria-live="polite">{isCurrent ? "Mot de passe incorrect" : fb === "valid" ? "Identiques" : "Pas identiques"}</span>
     : undefined;
+  const eye = (
+    <button type="button" className="m-input__icon-button" aria-pressed={revealed} aria-controls={fid}
+      aria-label={revealed ? "Masquer le mot de passe" : "Afficher le mot de passe"} onClick={() => setRevealed((r) => !r)}>
+      {svg(ICON[revealed ? "eye" : "eye-closed"])}
+    </button>
+  );
+  const status = fb === "valid" ? <Icon name="check-circle" className="m-input__status-icon" />
+    : fb === "invalid" ? <Icon name="info-circle" className="m-input__status-icon" /> : null;
   return (
     <Shell component="password-field" id={fid} label={text} optional={optional} size={size} className={className}
       feedback={fb} inactive={disabled} readOnly={readOnly} strength={isNew ? strength : "none"} meter={isNew}
       labelEnd={match}
-      trailing={isNew ? (
-        <button type="button" className="m-input__icon-button" aria-pressed={revealed} aria-controls={fid}
-          aria-label={revealed ? "Masquer le mot de passe" : "Afficher le mot de passe"} onClick={() => setRevealed((r) => !r)}>
-          {svg(ICON[revealed ? "eye" : "eye-closed"])}
-        </button>
-      ) : fb === "valid" ? <Icon name="check-circle" className="m-input__status-icon" />
-        : fb === "invalid" ? <Icon name="info-circle" className="m-input__status-icon" /> : null}
+      trailing={hasEye ? <>{status}{eye}</> : status}
       hint={hint} hintIcon="lightbulb" live>
       <span className="m-input__value-chip" data-value={masked || ph} data-empty={!v.current || undefined}>
-        <input ref={ref} id={fid} className="m-input__value-text" size={1} type={revealed ? "text" : "password"} autoComplete="new-password"
+        <input ref={ref} id={fid} className="m-input__value-text" size={1} type={revealed ? "text" : "password"} autoComplete={isCurrent ? "current-password" : "new-password"}
           value={value} defaultValue={defaultValue} placeholder={ph} disabled={disabled} readOnly={readOnly}
           aria-invalid={fb === "invalid" ? true : undefined} aria-describedby={describedBy(fid, !!hint)}
           onChange={(e) => { v.track(e.target.value); onChange?.(e); }} {...rest} />

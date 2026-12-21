@@ -436,16 +436,18 @@
       "figma": "password-field",
       "class": "m-input",
       "contract": "contracts/password-field.contract.yaml",
-      "purpose": "Create or confirm a password. Shows how hard it is to guess and whether the confirmation matches.",
+      "purpose": "Create, confirm or enter a password. Shows how hard it is to guess and whether the confirmation matches.",
       "props": [
         {
           "name": "kind",
           "type": "enum",
           "values": [
             "new",
-            "confirm"
+            "confirm",
+            "current"
           ],
-          "default": "new"
+          "default": "new",
+          "description": "new = create (meter) · confirm = type it again · current = sign in (no meter)"
         },
         {
           "name": "size",
@@ -483,7 +485,7 @@
             "invalid"
           ],
           "default": "default",
-          "description": "kind=confirm."
+          "description": "confirm: default · valid · invalid · current: invalid = wrong password"
         },
         {
           "name": "optional",
