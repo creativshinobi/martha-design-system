@@ -78,6 +78,12 @@ S = {
    "Sizes": '<div className="sb-stack"><Switch size="lg" label="lg · mobile" defaultChecked /><Switch size="md" label="md · desktop" defaultChecked /><Switch size="sm" label="sm · desktop-compact" defaultChecked /></div>',
    "SettingsRow": '<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", maxWidth: 420 }}><span id="sw-row">Me rappeler chaque soir</span><Switch label="Me rappeler chaque soir" hideLabel aria-labelledby="sw-row" defaultChecked /></div>',
  }),
+ "Divider": ("Divider, MainButton, IconButton, UiIconEdit, UiIconMore", None, {
+   "Default": '<div className="sb-stack" style={{ width: 360 }}><p className="m-body-md" style={{ margin: 0 }}>Chapitre 1 · Introduction</p><Divider /><p className="m-body-md" style={{ margin: 0 }}>Chapitre 2 · Revue de littérature</p></div>',
+   "WithLabel": '<div className="sb-stack" style={{ width: 320 }}><MainButton>Se connecter</MainButton><Divider label="ou continuer avec" /><div className="sb-row"><MainButton kind="neutral">Google</MainButton><MainButton kind="neutral">Facebook</MainButton></div></div>',
+   "Emphasis": '<div className="sb-stack" style={{ width: 360 }}><Divider /><Divider emphasis="strong" /><Divider label="ou" emphasis="strong" /></div>',
+   "Vertical": '<div style={{ display: "flex", alignItems: "center", gap: 8 }}><IconButton label="Modifier" icon={<UiIconEdit />} /><Divider orientation="vertical" /><IconButton label="Plus d’options" icon={<UiIconMore />} /></div>',
+ }),
  "Badge": ("Badge, UiIconCheck, UiIconSparkle", {"children": "Source vérifiée", "kind": "valid"}, {
    "Kinds": '<div className="sb-row"><Badge>Brouillon</Badge><Badge kind="main">Conseillé</Badge><Badge kind="valid">Source vérifiée</Badge><Badge kind="attention">À vérifier</Badge><Badge kind="invalid">Lien inaccessible</Badge></div>',
    "Solid": '<div className="sb-row"><Badge emphasis="solid">Brouillon</Badge><Badge kind="main" emphasis="solid">Conseillé</Badge><Badge kind="valid" emphasis="solid">Envoyé</Badge><Badge kind="attention" emphasis="solid">À vérifier</Badge><Badge kind="invalid" emphasis="solid">Échec</Badge></div>',

@@ -39,6 +39,9 @@ export { Badge, Tag, TagGroup } from "./components/badges";
 export type { AvatarProps } from "./components/display";
 export type { BadgeProps, BadgeKind, TagProps, TagSize, TagGroupProps } from "./components/badges";
 
+export { Divider } from "./components/divider";
+export type { DividerProps } from "./components/divider";
+
 export { Card } from "./components/layout";
 export type { CardProps } from "./components/layout";
 

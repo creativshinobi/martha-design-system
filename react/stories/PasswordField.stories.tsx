@@ -6,7 +6,7 @@ const meta = {
   title: "Fields/PasswordField",
   component: PasswordField,
   tags: ["autodocs"],
-  parameters: { docs: { description: { component: "Create or confirm a password. Shows how hard it is to guess and whether the confirmation matches.\n\n**UI copy (French)**\n\n- hint: « Temps pour le deviner : 1 jour » · « 31 ans » · « des siècles »\n\n**Accessibility**\n\n- Native <input type=\"password\">, switched to type=\"text\" when revealed. autocomplete=\"new-password\".\n- The eye is a real <button>, 44 × 44 px hit area, aria-pressed, name « Afficher / Masquer le mot de passe ».\n- Strength and match are never colour only: the hint and the message say it, announced with aria-live=\"polite\".\n\nCSS: `m-input` · Figma: password-field" } } },
+  parameters: { docs: { description: { component: "Create, confirm or enter a password. Shows how hard it is to guess and whether the confirmation matches.\n\n**UI copy (French)**\n\n- hint: « Temps pour le deviner : 1 jour » · « 31 ans » · « des siècles »\n\n**Accessibility**\n\n- Native <input type=\"password\">, switched to type=\"text\" when revealed. autocomplete=\"new-password\" (\"current-password\" for kind=current).\n- The eye is a real <button>, 44 × 44 px hit area, aria-pressed, name « Afficher / Masquer le mot de passe ».\n- Strength and match are never colour only: the hint and the message say it, announced with aria-live=\"polite\".\n\nCSS: `m-input` · Figma: password-field" } } },
 } satisfies Meta<typeof PasswordField>;
 
 export default meta;

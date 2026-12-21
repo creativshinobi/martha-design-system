@@ -1,0 +1,84 @@
+# Contract — divider
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: divider
+archetype: layout
+status: draft
+version: 0.1.0
+purpose: A 1 px line that separates groups of content when space alone is not enough.
+use_when: Between two ways of doing the same thing (with a label), between two big zones of a page, between items on one line (vertical).
+dont_use:
+  - when space is enough → separate with space first
+  - between every item of a short list
+  - right above a button
+  - as a section title → a heading
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: "Dividers", node: "228:15", set: divider, variants: 4, doc: divider-doc, changelog: dividers-changelog }
+  react: { name: Divider, file: react/components/divider.tsx, story: react/stories/Divider.stories.tsx }
+  css: { root: .m-divider, file: build/dividers.css }
+  docs: { notion: "05 · Design system › Components › Divider" }
+
+props:
+  orientation:
+    values: [horizontal, vertical]
+    default: horizontal
+    code: 'orientation?: "horizontal" | "vertical"'
+  emphasis:
+    values: [default, strong]
+    default: default
+    code: 'emphasis?: "default" | "strong"'
+  label: { type: boolean, default: true, code: "label?: ReactNode — absent = no label. Horizontal only." }
+  label-text: { type: text, default: "ou continuer avec", code: "label (the text itself)" }
+
+anatomy:
+  horizontal:
+    width: fill the parent
+    gap: spacing/gap/md                      # 12 between line and label
+    line-start: { height: border/width/sm, width: fill }
+    label: { text-style: caption/regular, color: color/text/subtle, optional: true }
+    line-end: { height: border/width/sm, width: fill, hidden_when: "label off" }
+  vertical:
+    line: { width: border/width/sm, height: size/control/xs }   # 24 by default; can stretch to its row
+
+emphasis:
+  default: { line: color/border/default }
+  strong: { line: color/border/strong }
+
+usage:
+  - "Separate with space first; a divider only when space is not enough."
+  - "A label separates two ways of doing the same thing (« ou continuer avec » between the form and Google/Facebook). Never a section title."
+  - "default everywhere; strong only between big zones of a page."
+  - "No divider between every item of a short list, nor right above a button."
+  - "vertical between items on one line (toolbar, actions), never next to a label of text."
+  - "Label: short, lowercase, no full stop."
+
+placement:
+  auth-card: "between the main button and the social sign-in buttons, label « ou continuer avec »"
+  page: "between two big zones, full width of the content column (strong)"
+  toolbar: "between groups of icon buttons (vertical)"
+
+accessibility:
+  - "No label: an <hr>, a plain separator."
+  - "With a label: role=\"separator\", named by the label; the label text itself is aria-hidden to avoid reading it twice."
+  - "Vertical: role=\"separator\" aria-orientation=\"vertical\"."
+
+decisions:
+  - { date: 2026-12-21, decision: "Two emphases only (default, strong); no dashed variant for now." }
+  - { date: 2026-12-21, decision: "Label centred only; no start-aligned label for now." }
+  - { date: 2026-12-21, decision: "Line thickness bound to border/width/sm (responsive role), not to a primitive." }
+  - { date: 2026-12-21, decision: "Replaces the 22 hand-made dividers of Screens · Auth." }
+
+example:
+  react: |
+    <Divider label="ou continuer avec" />
+    <Divider emphasis="strong" />
+    <Divider orientation="vertical" />
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: orientation × emphasis (4 variants), label, label-text. Line thickness border/width/sm."
+      - added: "React Divider (react/components/divider.tsx), build/dividers.css, Storybook « Layout/Divider », Notion page, Figma divider-doc."
+      - changed: "Screens · Auth: the 22 local dividers are now instances of divider."

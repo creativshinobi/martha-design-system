@@ -504,7 +504,7 @@
         "spacing/*"
       ],
       "a11y": [
-        "Native <input type=\"password\">, switched to type=\"text\" when revealed. autocomplete=\"new-password\".",
+        "Native <input type=\"password\">, switched to type=\"text\" when revealed. autocomplete=\"new-password\" (\"current-password\" for kind=current).",
         "The eye is a real <button>, 44 × 44 px hit area, aria-pressed, name « Afficher / Masquer le mot de passe ».",
         "Strength and match are never colour only: the hint and the message say it, announced with aria-live=\"polite\"."
       ],
@@ -991,6 +991,71 @@
         "story": "react/stories/Switch.stories.tsx"
       },
       "contract": "contracts/switch.contract.yaml"
+    },
+    {
+      "name": "Divider",
+      "category": "layout",
+      "status": "draft",
+      "figma": "divider",
+      "class": "m-divider",
+      "purpose": "A 1 px line that separates groups of content when space alone is not enough.",
+      "whenToUse": [
+        "Between two ways of doing the same thing, with a label (« ou continuer avec » between the form and Google/Facebook)",
+        "Between two big zones of a page (strong)",
+        "Between items on one line, e.g. in a toolbar (vertical)"
+      ],
+      "whenNotToUse": [
+        "When space is enough (separate with space first)",
+        "Between every item of a short list",
+        "Right above a button",
+        "As a section title (use a heading)"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "enum",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal",
+          "attr": "data-orientation"
+        },
+        {
+          "name": "emphasis",
+          "type": "enum",
+          "values": [
+            "default",
+            "strong"
+          ],
+          "default": "default",
+          "attr": "data-emphasis"
+        },
+        {
+          "name": "label",
+          "type": "slot",
+          "description": "Figma label + label-text. Horizontal only; a short caption, no full stop."
+        }
+      ],
+      "tokens": [
+        "color/border/default",
+        "color/border/strong",
+        "color/text/subtle",
+        "border/width/sm",
+        "spacing/gap/md",
+        "size/control/xs"
+      ],
+      "a11y": [
+        "No label: an <hr>, a plain separator",
+        "With a label: role=\"separator\" with the label as its name",
+        "Vertical: role=\"separator\" aria-orientation=\"vertical\""
+      ],
+      "example": "<Divider label=\"ou continuer avec\" />",
+      "react": {
+        "import": "import { Divider } from \"@martha/design-system\";",
+        "story": "react/stories/Divider.stories.tsx"
+      },
+      "contract": "contracts/divider.contract.yaml"
     },
     {
       "name": "Badge",

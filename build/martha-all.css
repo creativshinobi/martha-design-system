@@ -2176,3 +2176,41 @@ button.m-tag:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--m-color-
 .m-tag-group[data-scroll]::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .m-tag { transition: none; } }
+
+/*
+ * Martha Design System — divider (v2).
+ * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
+ * Contract: contracts/divider.contract.yaml.
+ * Figma: page « Dividers » (divider 228:15). Class names = Figma layer names.
+ */
+
+/* ======================================================================
+   divider — a 1 px line between groups of content.
+   ====================================================================== */
+.m-divider {
+  --divider-line: var(--m-color-border-default);
+  box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--m-spacing-gap-md);   /* 12 between line and label */
+  width: 100%; margin: 0; border: 0;
+}
+.m-divider[data-emphasis="strong"] { --divider-line: var(--m-color-border-strong); }
+
+/* no label: a single full-width line (an <hr>) */
+hr.m-divider, .m-divider:not(:has(.m-divider__label)) {
+  height: var(--m-border-width-sm);
+  background: var(--divider-line);
+}
+/* with label: line-start · label · line-end */
+.m-divider__line-start, .m-divider__line-end {
+  flex: 1 1 0; height: var(--m-border-width-sm); background: var(--divider-line);
+}
+.m-divider__label {
+  flex: none; font: var(--m-text-caption-regular); color: var(--m-color-text-subtle); white-space: nowrap;
+}
+
+/* orientation=vertical — between items on one line (toolbar). 24 px by default, follows its row with align-self: stretch */
+.m-divider[data-orientation="vertical"] {
+  display: inline-block; flex: none; align-self: center;
+  width: var(--m-border-width-sm); height: var(--m-size-control-xs);
+  background: var(--divider-line);
+}
