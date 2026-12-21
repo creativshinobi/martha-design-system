@@ -993,60 +993,162 @@
     {
       "name": "Badge",
       "category": "display",
-      "status": "stable",
-      "figma": "Badge",
+      "status": "draft",
+      "figma": "badge",
       "class": "m-badge",
-      "purpose": "Non-interactive status or category.",
+      "purpose": "A status or a category the student cannot change. Never clickable.",
+      "whenToUse": [
+        "A status on a card, a list row or a table (Source vérifiée, Brouillon)",
+        "A highlight on an offer (Conseillé) — solid, one per card"
+      ],
+      "whenNotToUse": [
+        "Anything clickable (use Tag or a button)",
+        "A sentence (the explanation goes next to it)",
+        "AI provenance (special badges come later)"
+      ],
       "props": [
         {
-          "name": "tone",
+          "name": "kind",
           "type": "enum",
           "values": [
             "neutral",
-            "ai",
-            "author",
-            "success",
-            "warning",
-            "danger",
-            "info"
+            "main",
+            "valid",
+            "attention",
+            "invalid"
           ],
-          "default": "neutral"
+          "default": "neutral",
+          "attr": "data-kind"
+        },
+        {
+          "name": "emphasis",
+          "type": "enum",
+          "values": [
+            "subtle",
+            "solid"
+          ],
+          "default": "subtle",
+          "attr": "data-emphasis"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "md",
+            "sm"
+          ],
+          "default": "md",
+          "attr": "data-size"
+        },
+        {
+          "name": "icon",
+          "type": "slot",
+          "description": "Figma icon-end: always on the right, optional."
+        },
+        {
+          "name": "children",
+          "type": "slot",
+          "required": true,
+          "description": "One to three words, no full stop."
         }
       ],
       "tokens": [
-        "color.ai.*",
-        "color.author.*",
-        "color.feedback.*"
+        "color/background/*/subtle",
+        "color/background/*/solid",
+        "color/text/feedback/*/strong",
+        "color/text/*/contrast",
+        "radius/full"
       ],
-      "content": [
-        "1 to 3 words. No full stop."
+      "a11y": [
+        "Plain text, nothing interactive",
+        "Changes live: role=\"status\"",
+        "Icon aria-hidden: the word carries the meaning"
       ],
-      "example": "<span class=\"m-badge\" data-tone=\"success\">Source vérifiée</span>",
+      "example": "<Badge kind=\"valid\">Source vérifiée</Badge>",
       "react": {
         "import": "import { Badge } from \"@martha/design-system\";",
         "story": "react/stories/Badge.stories.tsx"
-      }
+      },
+      "contract": "contracts/badge.contract.yaml"
     },
     {
       "name": "Tag",
       "category": "action",
-      "status": "stable",
-      "figma": "Tag",
+      "status": "draft",
+      "figma": "tag",
       "class": "m-tag",
-      "purpose": "Selectable filter.",
+      "purpose": "A filter or a short choice turned on and off, or a keyword the student added and can remove.",
+      "whenToUse": [
+        "Filters above a list",
+        "Short choices (research themes)",
+        "Removable keywords (onRemove)"
+      ],
+      "whenNotToUse": [
+        "A status (use Badge)",
+        "An action (use MainButton)",
+        "Switching views (use Tabs)",
+        "Editor tools (use IconButton)"
+      ],
       "props": [
         {
           "name": "pressed",
           "type": "boolean",
           "default": false,
-          "attr": "aria-pressed"
+          "attr": "aria-pressed",
+          "description": "Figma value=selected."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "attr": "data-size",
+          "description": "Empty = responsive mode. Never sm on touch."
+        },
+        {
+          "name": "icon",
+          "type": "slot",
+          "description": "Figma icon-start, rare."
+        },
+        {
+          "name": "onRemove",
+          "type": "function",
+          "description": "Figma remove: shows a separate × button."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "Figma state=inactive."
+        },
+        {
+          "name": "children",
+          "type": "slot",
+          "required": true
         }
       ],
-      "example": "<button class=\"m-tag\" aria-pressed=\"true\">Articles</button>",
+      "tokens": [
+        "color/border/strong",
+        "color/background/main/subtle",
+        "color/border/main",
+        "color/text/main",
+        "color/shadow/focus/solid",
+        "radius/sm"
+      ],
+      "a11y": [
+        "Filter: <button aria-pressed>, group with a title (TagGroup label)",
+        "Remove: the × is its own button with a name",
+        "Touch target ≥ 44 px: lg on touch, 8 px between tags"
+      ],
+      "example": "<TagGroup label=\"Filtrer par type\"><Tag pressed>Articles</Tag><Tag>Thèses</Tag></TagGroup>",
       "react": {
-        "import": "import { Tag } from \"@martha/design-system\";",
+        "import": "import { Tag, TagGroup } from \"@martha/design-system\";",
         "story": "react/stories/Tag.stories.tsx"
-      }
+      },
+      "contract": "contracts/tag.contract.yaml"
     },
     {
       "name": "ProvenanceMark",

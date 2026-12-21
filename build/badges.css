@@ -1,0 +1,123 @@
+/*
+ * Martha Design System — badge, tag (v2).
+ * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
+ * Contracts: contracts/badge.contract.yaml, contracts/tag.contract.yaml.
+ * Figma: page « Badges & tags » (badge 202:53, tag 202:318). Class names = Figma layer names.
+ */
+
+/* ======================================================================
+   badge — a status, never clickable. Pill, no border.
+   ====================================================================== */
+.m-badge {
+  --badge-bg: var(--m-color-background-subtle);
+  --badge-fg: var(--m-color-text-default);
+  --badge-icon: var(--m-color-icon-subtle);
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: var(--m-spacing-gap-xs);
+  height: var(--m-size-control-xs);                       /* md 24 */
+  padding-inline: var(--m-spacing-padding-md);            /* md 12 — never under 8 */
+  border-radius: var(--m-radius-full);
+  background: var(--badge-bg); color: var(--badge-fg);
+  font: var(--m-text-label-sm-medium);
+  white-space: nowrap; vertical-align: middle;
+}
+.m-badge[data-size="sm"] {
+  height: var(--m-size-icon-sm);                          /* 20 */
+  padding-inline: var(--m-spacing-padding-sm);            /* 8 */
+  font: var(--m-text-caption-medium);
+}
+.m-badge__icon-end { flex: none; display: inline-flex; width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); color: var(--badge-icon); }
+.m-badge[data-size="sm"] .m-badge__icon-end { width: calc(var(--m-size-icon-xs) - var(--m-spacing-padding-xs)); height: calc(var(--m-size-icon-xs) - var(--m-spacing-padding-xs)); }
+.m-badge__icon-end svg { width: 100%; height: 100%; display: block; }
+
+/* kind × emphasis=subtle (default) */
+.m-badge[data-kind="main"]      { --badge-bg: var(--m-color-background-main-subtle);              --badge-fg: var(--m-color-text-main);                       --badge-icon: var(--m-color-icon-main); }
+.m-badge[data-kind="valid"]     { --badge-bg: var(--m-color-background-feedback-valid-subtle);    --badge-fg: var(--m-color-text-feedback-valid-strong);      --badge-icon: var(--m-color-icon-feedback-valid); }
+.m-badge[data-kind="attention"] { --badge-bg: var(--m-color-background-feedback-attention-subtle);--badge-fg: var(--m-color-text-feedback-attention-strong);  --badge-icon: var(--m-color-icon-feedback-attention); }
+.m-badge[data-kind="invalid"]   { --badge-bg: var(--m-color-background-feedback-invalid-subtle);  --badge-fg: var(--m-color-text-feedback-invalid-strong);    --badge-icon: var(--m-color-icon-feedback-invalid-strong); }
+/* emphasis=solid — mid-tone background */
+.m-badge[data-emphasis="solid"]                        { --badge-bg: var(--m-color-background-neutral-solid);            --badge-fg: var(--m-color-text-neutral-contrast); }
+.m-badge[data-emphasis="solid"][data-kind="main"]      { --badge-bg: var(--m-color-background-main-solid);               --badge-fg: var(--m-color-text-main-contrast); }
+.m-badge[data-emphasis="solid"][data-kind="valid"]     { --badge-bg: var(--m-color-background-feedback-valid-solid);     --badge-fg: var(--m-color-text-feedback-valid-contrast); }
+.m-badge[data-emphasis="solid"][data-kind="attention"] { --badge-bg: var(--m-color-background-feedback-attention-solid); --badge-fg: var(--m-color-text-feedback-attention-contrast); }
+.m-badge[data-emphasis="solid"][data-kind="invalid"]   { --badge-bg: var(--m-color-background-feedback-invalid-solid);   --badge-fg: var(--m-color-text-feedback-invalid-contrast); }
+.m-badge[data-emphasis="solid"] { --badge-icon: var(--badge-fg); }
+
+/* a group of badges: 4 px between them */
+.m-badge-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--m-spacing-gap-xs); }
+
+/* ======================================================================
+   tag — filter, short choice or removable keyword. Small corners + border.
+   ====================================================================== */
+.m-tag,
+.m-tag[data-size="lg"] {
+  --tag-h: var(--m-size-control-md);          /* 40 */
+  --tag-pad: var(--m-spacing-padding-lg);
+  --tag-icon: var(--m-size-icon-sm);
+  --tag-font: var(--m-text-label-md-medium);
+  --tag-radius: var(--m-radius-sm);
+}
+.m-tag[data-size="md"] {
+  --tag-h: var(--m-size-control-sm);          /* 32 */
+  --tag-pad: var(--m-spacing-padding-md);
+  --tag-icon: var(--m-size-icon-xs);
+  --tag-font: var(--m-text-label-sm-medium);
+}
+.m-tag[data-size="sm"] {                      /* desktop-compact only */
+  --tag-h: var(--m-size-control-xs);          /* 24 */
+  --tag-pad: var(--m-spacing-padding-sm);
+  --tag-icon: var(--m-size-icon-xs);
+  --tag-font: var(--m-text-label-sm-medium);
+  --tag-radius: var(--m-radius-xs);
+}
+@media (min-width: 1024px) {
+  :root:not([data-mode="mobile"]) .m-tag:not([data-size]) { --tag-h: var(--m-size-control-sm); --tag-pad: var(--m-spacing-padding-md); --tag-icon: var(--m-size-icon-xs); --tag-font: var(--m-text-label-sm-medium); }
+}
+[data-mode="desktop"] .m-tag:not([data-size]) { --tag-h: var(--m-size-control-sm); --tag-pad: var(--m-spacing-padding-md); --tag-icon: var(--m-size-icon-xs); --tag-font: var(--m-text-label-sm-medium); }
+[data-mode="desktop-compact"] .m-tag:not([data-size]) { --tag-h: var(--m-size-control-xs); --tag-pad: var(--m-spacing-padding-sm); --tag-icon: var(--m-size-icon-xs); --tag-font: var(--m-text-label-sm-medium); --tag-radius: var(--m-radius-xs); }
+
+.m-tag {
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: var(--m-spacing-gap-xs);
+  height: var(--tag-h); padding-inline: var(--tag-pad);
+  border: var(--m-border-width-sm) solid var(--m-color-border-strong);
+  border-radius: var(--tag-radius);
+  background: var(--m-color-background-surface);
+  color: var(--m-color-text-default);
+  font: var(--tag-font); white-space: nowrap;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+button.m-tag, .m-tag__toggle { cursor: pointer; }
+.m-tag__toggle { all: unset; display: inline-flex; align-items: center; gap: var(--m-spacing-gap-xs); }
+.m-tag__check, .m-tag__icon-start, .m-tag__remove { flex: none; display: inline-flex; width: var(--tag-icon); height: var(--tag-icon); color: var(--m-color-icon-default); }
+.m-tag__check svg, .m-tag__icon-start svg, .m-tag__remove svg { width: 100%; height: 100%; display: block; }
+.m-tag__check { display: none; }
+.m-tag__remove {                                         /* its own button */
+  all: unset; box-sizing: border-box; display: inline-flex; width: var(--tag-icon); height: var(--tag-icon);
+  margin-inline-end: calc(-1 * var(--m-spacing-padding-2xs)); border-radius: var(--m-radius-full); color: var(--m-color-icon-default); cursor: pointer;
+}
+.m-tag__remove:hover { color: var(--m-color-icon-subtle); }
+.m-tag__remove:focus-visible { box-shadow: 0 0 0 2px var(--m-color-shadow-focus-solid); }
+
+/* hover */
+button.m-tag:not(:disabled):hover { background: var(--m-color-background-subtle); }
+/* selected (aria-pressed) */
+.m-tag[aria-pressed="true"] { background: var(--m-color-background-main-subtle); border-color: var(--m-color-border-main); color: var(--m-color-text-main); }
+.m-tag[aria-pressed="true"] .m-tag__check { display: inline-flex; color: var(--m-color-icon-main); }
+.m-tag[aria-pressed="true"] .m-tag__icon-start { color: var(--m-color-icon-main); }
+button.m-tag[aria-pressed="true"]:not(:disabled):hover { background: var(--m-color-background-main-subtle-hover); }
+/* focus — same 2 px ring as main-button */
+button.m-tag:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--m-color-background-default), 0 0 0 4px var(--m-color-shadow-focus-solid); }
+/* inactive */
+.m-tag:disabled, .m-tag[aria-disabled="true"] {
+  background: var(--m-color-background-subtle-inactive); border-color: var(--m-color-border-default); color: var(--m-color-text-default-inactive); cursor: not-allowed;
+}
+.m-tag:disabled :is(.m-tag__check, .m-tag__icon-start, .m-tag__remove), .m-tag[aria-disabled="true"] :is(.m-tag__check, .m-tag__icon-start, .m-tag__remove) { color: var(--m-color-icon-default-inactive); }
+
+/* a group of tags: 8 px between them, wraps; on mobile it scrolls */
+.m-tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-spacing-gap-sm); }
+.m-tag-group[data-scroll] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.m-tag-group[data-scroll]::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .m-tag { transition: none; } }

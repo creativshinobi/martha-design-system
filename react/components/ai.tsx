@@ -1,6 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { cx } from "../cx";
 import { Link } from "./link";
+import { Badge } from "./badges";
 import { Avatar } from "./display";
 import { MainButton } from "./main-button";
 
@@ -167,9 +168,9 @@ export function SourceCard({ title, authors, year, url, publication, status = "u
         <h4 className="m-source__title">{title}</h4>
         <p className="m-source__meta">{[authors, year, publication].filter(Boolean).join(" · ")}</p>
         <div className="m-source__foot">
-          {status === "verified" && <span className="m-badge" data-tone="success">Source vérifiée</span>}
-          {status === "unverified" && <span className="m-badge">À vérifier</span>}
-          {status === "unreachable" && <span className="m-badge" data-tone="warning">Lien inaccessible. Vérifie avant de citer.</span>}
+          {status === "verified" && <Badge kind="valid">Source vérifiée</Badge>}
+          {status === "unverified" && <Badge kind="attention">À vérifier</Badge>}
+          {status === "unreachable" && <Badge kind="invalid">Lien inaccessible</Badge>}
           {status !== "unreachable" && (
             <Link size="sm" href={url} external>Ouvrir l’article</Link>
           )}

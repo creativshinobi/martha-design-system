@@ -2,9 +2,7 @@
 // Styles: import "@martha/design-system/styles.css" once at the root of the app,
 // then set data-theme ("light" | "dark") and data-density ("comfortable" | "compact") on <html>.
 
-export { Tag } from "./components/actions";
 export { IconButton } from "./components/icon-button";
-export type { TagProps } from "./components/actions";
 export type { IconButtonProps } from "./components/icon-button";
 
 export { TextArea, Select } from "./components/fields";
@@ -36,8 +34,10 @@ export type { TabsProps, TabItem } from "./components/navigation";
 export { ProgressBar, StepProgress, DEFAULT_STEPS } from "./components/progress";
 export type { ProgressBarProps, StepProgressProps } from "./components/progress";
 
-export { Badge, Avatar } from "./components/display";
-export type { BadgeProps, BadgeTone, AvatarProps } from "./components/display";
+export { Avatar } from "./components/display";
+export { Badge, Tag, TagGroup } from "./components/badges";
+export type { AvatarProps } from "./components/display";
+export type { BadgeProps, BadgeKind, TagProps, TagSize, TagGroupProps } from "./components/badges";
 
 export { Card } from "./components/layout";
 export type { CardProps } from "./components/layout";

@@ -1,0 +1,108 @@
+# Contract — badge
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: badge
+archetype: display
+status: draft
+version: 0.1.0
+purpose: A status or a category the student cannot change. Never clickable.
+use_when: A status on a card, a list row or a table; a highlight on an offer.
+dont_use:
+  - anything clickable → tag or a button
+  - a sentence → the explanation goes next to it (text or tooltip)
+  - AI provenance → special badges come later (provenance-mark meanwhile)
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: "Badges & tags", node: "202:53", set: badge, variants: 20, doc: "205:14", changelog: badges-changelog }
+  react: { name: Badge, file: react/components/badges.tsx, story: react/stories/Badge.stories.tsx }   # replaces Badge (v1, tones), removed 21 Dec 2026
+  css: { root: .m-badge, file: build/badges.css }
+  docs: { notion: "05 · Design system › Components › Badge" }
+
+props:
+  kind:
+    values: [neutral, main, valid, attention, invalid]
+    default: neutral
+    code: 'kind?: "neutral" | "main" | "valid" | "attention" | "invalid"'
+  emphasis:
+    values: [subtle, solid]
+    default: subtle
+    code: 'emphasis?: "subtle" | "solid"'
+  size:
+    values: [md, sm]
+    default: md
+    code: 'size?: "md" | "sm"'
+  label: { type: text, code: "children (required) — one to three words, no full stop" }
+  icon-end: { type: boolean, default: false, code: "icon?: ReactNode — always on the right" }
+  icon-end-swap: { type: instance-swap, default: info-circle }
+
+anatomy:
+  root:
+    shape: pill
+    radius: radius/full
+    height: { md: size/control/xs, sm: size/icon/sm }        # 24 · 20
+    padding-inline: { md: spacing/padding/md, sm: spacing/padding/sm }   # 12 · 8 — never under 8
+    gap: spacing/gap/xs
+  label: { text-style: { md: label/sm/medium, sm: caption/medium } }
+  icon-end: { size: { md: size/icon/xs, sm: "12" }, color: "icon of the kind (subtle) · same as the label (solid)" }
+
+kinds:
+  neutral:   { subtle: { background: color/background/subtle, text: color/text/default, icon: color/icon/subtle }, solid: { background: color/background/neutral/solid, text: color/text/neutral/contrast } }
+  main:      { subtle: { background: color/background/main/subtle, text: color/text/main, icon: color/icon/main }, solid: { background: color/background/main/solid, text: color/text/main/contrast } }
+  valid:     { subtle: { background: color/background/feedback/valid/subtle, text: color/text/feedback/valid/strong, icon: color/icon/feedback/valid }, solid: { background: color/background/feedback/valid/solid, text: color/text/feedback/valid/contrast } }
+  attention: { subtle: { background: color/background/feedback/attention/subtle, text: color/text/feedback/attention/strong, icon: color/icon/feedback/attention }, solid: { background: color/background/feedback/attention/solid, text: color/text/feedback/attention/contrast } }
+  invalid:   { subtle: { background: color/background/feedback/invalid/subtle, text: color/text/feedback/invalid/strong, icon: color/icon/feedback/invalid/strong }, solid: { background: color/background/feedback/invalid/solid, text: color/text/feedback/invalid/contrast } }
+  meaning:
+    neutral: "a state without judgement — Brouillon, 12 pages, Chapitre 2"
+    main: "a highlight, one per card or group — Conseillé, Nouveau"
+    valid: "done, or fine — Source vérifiée, Envoyé au directeur"
+    attention: "needs a look, does not block — À vérifier, Plus que 2 crédits"
+    invalid: "something is wrong — Lien inaccessible, Échec du paiement"
+
+usage:
+  - "subtle by default (lists, tables, cards); solid when a status must stand out — at most one per card."
+  - "Never clickable: no hover, no focus."
+  - "One to three words, no full stop; the explanation goes next to it."
+  - "Colour is never the only signal: the word carries the meaning."
+  - "icon-end optional and always on the right; no icon-only badge."
+  - "At most two badges side by side."
+  - "md by default; sm in dense tables and desktop-compact."
+
+placement:
+  card: "top right, aligned with the title; or under the title, before the description"
+  offer-card: "top right, solid (« Conseillé »)"
+  list-row: "own « Statut » column in a table; in a list, on the right before the actions"
+  title: "right after the page or section title, same line, centred"
+  navigation-item: "right of the label, pushed right"
+  tab: "after the tab label"
+  never: "inside a button or a form field"
+  alignment:
+    - "centred vertically on the line of text it goes with"
+    - "8 px (spacing/gap/sm) from the text, 4 px (spacing/gap/xs) between badges"
+    - "never over an image or an icon"
+    - "md next to 16 px text or more, sm next to 14 px text or in a table"
+
+accessibility:
+  - Plain text, nothing interactive.
+  - "A badge that changes while the student looks is announced with role=\"status\"."
+  - The icon is aria-hidden.
+
+decisions:
+  - { date: 2026-12-21, decision: "Pill without border; the tag takes small corners and a border." }
+  - { date: 2026-12-21, decision: "solid stays mid-tone; white text on neutral (4.2:1), valid (4.4:1) and main (3.3:1) accepted below threshold." }
+  - { date: 2026-12-21, decision: "Icon only on the right (icon-end)." }
+  - { date: 2026-12-21, decision: "Padding never under 8 px: 12 in md, 8 in sm." }
+  - { date: 2026-12-21, decision: "No ai / author tone: special badges come later." }
+
+example:
+  react: |
+    <Badge kind="valid">Source vérifiée</Badge>
+    <Badge kind="main" emphasis="solid">Conseillé</Badge>
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: kind × emphasis × size (20 variants), label, icon-end, icon-end-swap."
+      - added: "Roles background/main/subtle, icon/main, text/feedback/{valid,attention}/strong, and the solid set with text/…/contrast."
+      - added: "React Badge v2 (react/components/badges.tsx), build/badges.css, Storybook « Display/Badge », Notion page, Figma badge-doc."
+      - removed: "Badge v1 tones ai, author, success, warning, danger, info (success → valid, warning → attention, danger → invalid, info → neutral)."

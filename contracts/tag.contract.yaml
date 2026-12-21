@@ -1,0 +1,103 @@
+# Contract — tag
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: tag
+archetype: action
+status: draft
+version: 0.1.0
+purpose: A filter or a short choice the student turns on and off, or a keyword they added and can remove.
+use_when: Filters above a list, short choices (research themes), removable keywords.
+dont_use:
+  - a status → badge
+  - an action (« Ajouter une source ») → main-button
+  - switching views → tabs
+  - editor tools → icon-button
+  - options longer than a few words → radio or checkbox
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: "Badges & tags", node: "202:318", set: tag, variants: 24, doc: "206:40", changelog: badges-changelog }
+  react: { name: Tag, file: react/components/badges.tsx, story: react/stories/Tag.stories.tsx, group: TagGroup }   # replaces Tag (v1, .m-tag pill), removed 21 Dec 2026
+  css: { root: .m-tag, group: .m-tag-group, file: build/badges.css }
+  docs: { notion: "05 · Design system › Components › Tag" }
+
+props:
+  value: { values: [unselected, selected], code: "pressed?: boolean → aria-pressed" }
+  state:
+    values: [initial, hover, focus, inactive]
+    code: browser and attributes, never a prop
+    map: { hover: ":hover", focus: ":focus-visible", inactive: "disabled" }
+  size: { values: [lg, md, sm], default: by-mode, code: 'size?: "lg" | "md" | "sm"' }
+  label: { type: text, code: "children (required)" }
+  icon-start: { type: boolean, default: false, code: "icon?: ReactNode" }
+  icon-start-swap: { type: instance-swap, default: book }
+  remove: { type: boolean, default: false, code: "onRemove?: () => void — a separate × button; removeLabel?: string" }
+
+anatomy:
+  root:
+    height: { lg: size/control/md, md: size/control/sm, sm: size/control/xs }       # 40 · 32 · 24
+    padding-inline: { lg: spacing/padding/lg, md: spacing/padding/md, sm: spacing/padding/sm }
+    radius: { lg: radius/sm, md: radius/sm, sm: radius/xs }
+    border: border/width/sm
+    gap: spacing/gap/xs
+  check: { icon: check, visible: "selected only" }
+  icon-start: { size: { lg: size/icon/sm, md: size/icon/xs, sm: size/icon/xs } }
+  label: { text-style: { lg: label/md/medium, md: label/sm/medium, sm: label/sm/medium } }
+  remove: { icon: times, note: "its own button" }
+
+states:
+  unselected:
+    initial: { background: color/background/surface, border: color/border/strong, text: color/text/default, icon: color/icon/default }
+    hover: { background: color/background/subtle }
+  selected:
+    initial: { background: color/background/main/subtle, border: color/border/main, text: color/text/main, check: color/icon/main }
+    hover: { background: color/background/main/subtle/hover }
+  focus: { ring: "0 0 0 2 color/background/default, 0 0 0 4 color/shadow/focus/solid" }
+  inactive: { background: color/background/subtle/inactive, border: color/border/default, text: color/text/default/inactive, icon: color/icon/default/inactive }
+
+usage:
+  - "One or two words: what is filtered (« Articles »), not the action (« Voir les articles »)."
+  - "Several filters can be on at once; the list updates at once."
+  - "To reset, a link « Tout effacer » at the end of the group, never one more tag."
+  - "A count goes in the label (« Articles 12 »); never a badge inside a tag."
+  - "With remove, only the × removes; it has its own name (« Retirer intelligence artificielle »)."
+  - "icon-start is rare: only when the icon really helps to recognise the option."
+  - "inactive only when the filter would give no result, and say why."
+  - "Size = size of the controls around: lg mobile, md desktop, sm desktop-compact. Never sm on touch."
+
+placement:
+  results-list: "a filter bar between the page title and the list, aligned left"
+  filter-panel: "grouped by criterion, each group under a small title"
+  form: "under the field label, instead of a select when there are few short options"
+  keyword-field: "added tags (with ×) line up under the field, in the order added"
+  search-dialog: "under the search field, before the results"
+  never: "in the editor toolbar (icon-button) or to switch views (tabs)"
+  alignment:
+    - "a row group aligned left, 8 px (spacing/gap/sm) between tags, wrapping with 8 px between lines"
+    - "on mobile a filter bar scrolls horizontally to the screen edge; the first tag stays on the margin"
+    - "« Tout effacer » at the end of the group"
+
+accessibility:
+  - "A filter tag is a <button aria-pressed>; the group has a title (TagGroup label → role=group + aria-label)."
+  - With remove, the × is its own button with a name; the tag text stays plain.
+  - Touch target ≥ 44 px on touch screens — lg, with 8 px between tags.
+
+decisions:
+  - { date: 2026-12-21, decision: "Small corners (radius/sm, xs in sm) with a border; the badge is the pill." }
+  - { date: 2026-12-21, decision: "selected = light Mandarine + Mandarine border + check." }
+
+example:
+  react: |
+    <TagGroup label="Filtrer par type">
+      <Tag pressed>Articles</Tag>
+      <Tag>Thèses</Tag>
+    </TagGroup>
+    <Tag onRemove={() => remove("éthique")}>éthique</Tag>
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: value × state × size (24 variants), label, icon-start, icon-start-swap, remove."
+      - added: "Roles background/main/subtle (+ /hover) and border/main."
+      - added: "React Tag v2 + TagGroup (react/components/badges.tsx), build/badges.css, Storybook « Actions/Tag », Notion page, Figma tag-doc."
+      - removed: "Tag v1 (pill, v1 roles)."

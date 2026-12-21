@@ -1,17 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../cx";
 
-export type BadgeTone = "neutral" | "ai" | "author" | "success" | "warning" | "danger" | "info";
-
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  tone?: BadgeTone;
-}
-
-/** Non-interactive status or category. 1 to 3 words, no full stop. */
-export function Badge({ tone = "neutral", className, ...rest }: BadgeProps) {
-  return <span className={cx("m-badge", className)} data-tone={tone === "neutral" ? undefined : tone} {...rest} />;
-}
-
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   size?: "sm" | "md" | "lg";
   /** martha = ink star on sun. Never a human face for Martha. */

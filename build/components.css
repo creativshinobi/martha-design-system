@@ -8,7 +8,7 @@
 .m-root { font: var(--m-type-body-md); color: var(--m-color-text-primary); background: var(--m-color-bg-canvas); -webkit-font-smoothing: antialiased; }
 .m-root *, .m-root *::before, .m-root *::after { box-sizing: border-box; }
 .m-focusable:focus-visible, .m-field__control:focus-visible,
-.m-tag:focus-visible, .m-tabs__tab:focus-visible {
+.m-tabs__tab:focus-visible {
   outline: 2px solid var(--m-color-border-focus); outline-offset: 2px;
 }
 
@@ -49,23 +49,8 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 
 
 
-/* ---------- Badge, Tag, Provenance ---------- */
-.m-badge { --_bg: var(--m-color-bg-sunken); --_fg: var(--m-color-text-secondary);
-  display: inline-flex; align-items: center; gap: var(--m-space-1); height: 24px; padding: 0 var(--m-space-2);
-  border-radius: var(--m-radius-xs); background: var(--_bg); color: var(--_fg); font: var(--m-type-label-sm); white-space: nowrap; }
-.m-badge[data-tone="ai"] { --_bg: var(--m-color-ai-bg); --_fg: var(--m-color-ai-fg); }
-.m-badge[data-tone="author"] { --_bg: var(--m-color-author-bg); --_fg: var(--m-color-author-fg); }
-.m-badge[data-tone="success"] { --_bg: var(--m-color-feedback-success-bg); --_fg: var(--m-color-feedback-success-fg); }
-.m-badge[data-tone="warning"] { --_bg: var(--m-color-feedback-warning-bg); --_fg: var(--m-color-feedback-warning-fg); }
-.m-badge[data-tone="danger"] { --_bg: var(--m-color-feedback-danger-bg); --_fg: var(--m-color-feedback-danger-fg); }
-.m-badge[data-tone="info"] { --_bg: var(--m-color-feedback-info-bg); --_fg: var(--m-color-feedback-info-fg); }
-.m-badge svg { width: 14px; height: 14px; }
+/* ---------- Provenance (badge and tag are v2: build/badges.css) ---------- */
 
-.m-tag { display: inline-flex; align-items: center; gap: var(--m-space-2); height: var(--m-control-height-sm); padding: 0 var(--m-space-3);
-  border-radius: var(--m-radius-full); border: 1.5px solid var(--m-color-border-default); background: var(--m-color-bg-surface);
-  color: var(--m-color-text-primary); font: var(--m-type-label-sm); cursor: pointer; }
-.m-tag:hover { background: var(--m-color-bg-hover); }
-.m-tag[aria-pressed="true"] { background: var(--m-color-bg-selected); border-color: var(--m-color-progress-fill); color: var(--m-color-text-selected); }
 
 .m-provenance { display: inline-flex; align-items: center; gap: var(--m-space-1-5); font: var(--m-type-caption); letter-spacing: var(--m-type-caption-tracking); color: var(--m-color-text-secondary); }
 .m-provenance::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--m-color-author-accent); }

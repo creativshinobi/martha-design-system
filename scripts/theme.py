@@ -81,8 +81,23 @@ T = {
     "background/control/hover":  ("ink/700",       "ink/500",       None, 0, False),
     "background/control/thumb":  ("white",         "white",         "background/control", 3, False),   # switch thumb, radio dot
     "text/main/hover":           ("tangerine/700", "tangerine/300", "background/surface", 4.5, False), # link hover
+    # badge and tag (21 Dec 2026)
+    "background/main/subtle":                ("tangerine/50",  "opacity/tangerine/20", None, 0, False),   # badge main subtle, tag selected
+    "background/main/subtle/hover":          ("tangerine/100", "opacity/tangerine/40", None, 0, False),
+    "border/main":                           ("tangerine/500", "tangerine/400", "background/surface", 3, False),   # tag selected rim
+    "icon/main":                             ("tangerine/600", "tangerine/400", "background/surface", 3, False),
+    "text/feedback/valid/strong":            ("lagoon/700",    "lagoon/200",    "background/surface", 4.5, False),  # badge valid subtle
+    "text/feedback/attention/strong":        ("sun/700",       "sun/200",       "background/surface", 4.5, False),  # badge attention subtle
+    "background/neutral/solid":              ("ink/600",       "ink/400",       None, 0, False),
+    "text/neutral/contrast":                 ("white",         "ink/950",       "background/neutral/solid", 4.5, True),           # 4.2:1 light, accepted by Kage
+    "background/feedback/valid/solid":       ("lagoon/600",    "lagoon/400",    None, 0, False),
+    "text/feedback/valid/contrast":          ("white",         "ink/950",       "background/feedback/valid/solid", 4.5, True),    # 4.4:1 light, accepted by Kage
+    "background/feedback/attention/solid":   ("sun/500",       "sun/500",       None, 0, False),
+    "text/feedback/attention/contrast":      ("ink/950",       "ink/950",       "background/feedback/attention/solid", 4.5, False),
+    "background/feedback/invalid/solid":     ("red/600",       "red/400",       None, 0, False),
+    "text/feedback/invalid/contrast":        ("white",         "ink/950",       "background/feedback/invalid/solid", 4.5, False),
     # effects
-    "shadow/focus":           ("opacity/tangerine/10", "opacity/tangerine/20", None, 0, False),
+    "shadow/focus":          ("opacity/tangerine/10", "opacity/tangerine/20", None, 0, False),
     "shadow/focus/solid":      ("tangerine/500", "tangerine/400", "background/default", 3, False),   # button focus ring
 }
 SCOPES = {"background": ["FRAME_FILL", "SHAPE_FILL"], "text": ["TEXT_FILL"], "icon": ["SHAPE_FILL"],
