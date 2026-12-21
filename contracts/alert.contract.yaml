@@ -1,0 +1,116 @@
+# Contract — alert
+# Token names = Figma variable names. CSS name = « --m- » + name with « / » → « - ».
+
+component: alert
+archetype: feedback
+status: draft
+version: 0.1.0
+purpose: What happens, and what to do. Stays on screen until the situation changes.
+use_when: A message about the page or a form the student must read; something Martha does in the background; a result to keep on screen.
+dont_use:
+  - a short confirmation that goes away by itself → toast
+  - the error of one field → the field's own message
+  - a status on a card → badge
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: "Alerts", node: "231:3625", set: alert, variants: 12, doc: alert-doc, changelog: alerts-changelog }
+  react: { name: Alert, file: react/components/alert.tsx, story: react/stories/Alert.stories.tsx }   # replaces Alert v1 (tones), removed 21 Dec 2026
+  css: { root: .m-alert, file: build/alerts.css }
+  docs: { notion: "05 · Design system › Components › Alert" }
+
+props:
+  kind:
+    values: [neutral, info, main, valid, attention, invalid]
+    default: neutral
+    code: 'kind?: "neutral" | "info" | "main" | "valid" | "attention" | "invalid"'
+  size:
+    values: [md, sm]
+    default: md
+    code: 'size?: "md" | "sm"'
+  title: { type: boolean, default: true, code: "title?: ReactNode — absent = no title" }
+  title-text: { type: text, default: "Ta session a expiré", code: "title" }
+  description: { type: text, code: "children (required)" }
+  actions: { type: boolean, default: false, code: "action?: { label, onClick } — inverted button" }
+  ghost-button: { type: boolean, default: true, code: "ghostAction?: { label, onClick } — only with action" }
+  link: { type: boolean, default: false, code: "link?: { label, href } — always external" }
+  close: { type: boolean, default: false, code: "onClose?: () => void, closeLabel (« Fermer »)" }
+
+anatomy:
+  root:
+    padding: { md: spacing/padding/lg, sm: spacing/padding/md }      # 16 · 12
+    gap: { md: spacing/gap/md, sm: spacing/gap/sm }                  # 12 · 8
+    radius: { md: radius/xl, sm: radius/lg }                         # 24 · 16
+    border: "border/width/sm, the kind's subtle border"
+  icon-tile:
+    size: { md: size/control/md, sm: size/control/sm }               # 40 · 32
+    padding: spacing/gap/2xs                                          # 2
+    radius: { md: radius/md, sm: radius/sm }
+    background: color/background/surface
+    border: "border/width/sm, the kind's border"
+    content: { radius: { md: radius/sm, sm: radius/xs }, background: "the kind's muted background" }
+    icon: { size: { md: size/icon/md, sm: size/icon/xs }, color: "the kind's icon" }
+  content: { gap: spacing/gap/xs }
+  title: { text-style: { md: body/md/semibold, sm: body/sm/semibold }, color: color/text/default }
+  description: { text-style: body/sm/regular, color: color/text/subtle }
+  actions: { padding-top: spacing/padding/sm, gap: spacing/gap/sm, buttons: "main-button inverted sm + main-button ghost sm" }
+  link: "link main sm, external"
+  close: "icon-button ghost sm, icon times"
+
+kinds:
+  neutral:   { background: color/background/subtle,                  border: color/border/default,                  tile-border: color/border/strong,             tile: color/background/neutral/muted,            icon: color/icon/subtle,             icon-name: info-circle }
+  info:      { background: color/background/feedback/info/subtle,    border: color/border/feedback/info/subtle,    tile-border: color/border/feedback/info,      tile: color/background/feedback/info/muted,      icon: color/icon/feedback/info,      icon-name: info-circle }
+  main:      { background: color/background/main/subtle,             border: color/border/main/subtle,             tile-border: color/border/main,               tile: color/background/main/muted,               icon: color/icon/main,               icon-name: sparkle }
+  valid:     { background: color/background/feedback/valid/subtle,   border: color/border/feedback/valid/subtle,   tile-border: color/border/feedback/valid,     tile: color/background/feedback/valid/muted,     icon: color/icon/feedback/valid,     icon-name: check-circle }
+  attention: { background: color/background/feedback/attention/subtle, border: color/border/feedback/attention/subtle, tile-border: color/border/feedback/attention, tile: color/background/feedback/attention/muted, icon: color/icon/feedback/attention, icon-name: triangle-exclamation }
+  invalid:   { background: color/background/feedback/invalid/subtle, border: color/border/feedback/invalid/subtle, tile-border: color/border/feedback/invalid,   tile: color/background/feedback/invalid/muted,   icon: color/icon/feedback/invalid,   icon-name: exclamation-circle }
+  meaning:
+    neutral: "information without judgement — Ta session a expiré, Tu n'as pas encore de compte"
+    info: "something Martha is doing or wants you to know — Martha analyse ton titre"
+    main: "a highlight, a new feature — Nouveau : la revue de littérature"
+    valid: "done — Mémoire envoyé"
+    attention: "needs a look, does not block — Plus que 2 crédits, Trop de tentatives"
+    invalid: "something failed — La connexion a échoué"
+
+usage:
+  - "Say what happened, then what to do. Never « Une erreur est survenue »."
+  - "An action inside Martha is a button: inverted, plus an optional ghost (« Plus tard »). Never two inverted buttons."
+  - "A link only to leave Martha (school website, Google Scholar); it opens in a new tab."
+  - "md on pages; sm in forms and the auth card."
+  - "title optional: a form message is often one sentence."
+  - "close only when the alert can be dismissed without losing anything."
+  - "No badge in an alert."
+  - "One alert at a time per zone."
+
+placement:
+  auth-card: "under the subtitle, above the first field, full width (sm)"
+  page: "top of the content column, under the page header (md)"
+  panel: "top of the panel it is about"
+
+accessibility:
+  - "invalid and attention: role=\"alert\". Others: role=\"status\"."
+  - "The icon is aria-hidden: the words carry the meaning."
+  - "Close: a real button named « Fermer », 44 × 44 px hit area."
+
+decisions:
+  - { date: 2026-12-21, decision: "Same kinds as the badge, plus info in Iris (no blue in the palette)." }
+  - { date: 2026-12-21, decision: "Icon in a framed tile (surface frame + 2 px + tinted inner frame), drawn by Kage." }
+  - { date: 2026-12-21, decision: "sm keeps the tile, reduced (32 px, 16 px icon)." }
+  - { date: 2026-12-21, decision: "No badge in the alert." }
+  - { date: 2026-12-21, decision: "Actions: inverted + ghost. Links only to leave the app." }
+  - { date: 2026-12-21, decision: "Replaces the 12 hand-made form messages of Screens · Auth (sm, no title)." }
+
+example:
+  react: |
+    <Alert kind="attention" size="sm" action={{ label: "Changer mon mot de passe" }}>
+      Trop de tentatives. Réessaie dans 5 minutes, ou change ton mot de passe.
+    </Alert>
+
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-21
+    changes:
+      - added: "First version: kind (6) × size (2) = 12 variants; title, title-text, description, actions, ghost-button, link, close."
+      - added: "14 theme roles: border/*/subtle, background/*/muted, background/feedback/info/subtle, border/feedback/info, icon/feedback/info."
+      - added: "React Alert v2 (react/components/alert.tsx), build/alerts.css, UiIcon InfoCircle · CheckCircle · TriangleExclamation · ExclamationCircle, Storybook « Feedback/Alert », Notion page, Figma alert-doc."
+      - changed: "Screens · Auth: the 12 form messages are alert sm instances; in-app links became inverted buttons."
+      - removed: "Alert v1 tones (info → info, success → valid, warning → attention, danger → invalid) and its CSS in components.css."

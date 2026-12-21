@@ -1,30 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "../cx";
 
-export type AlertTone = "info" | "success" | "warning" | "danger";
-
-export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
-  tone?: AlertTone;
-  /** What happened. */
-  title?: ReactNode;
-  /** What comes next. */
-  children?: ReactNode;
-}
-
-/** A message that stays until the situation changes. Never « Une erreur est survenue ». */
-export function Alert({ tone = "info", title, className, children, ...rest }: AlertProps) {
-  const urgent = tone === "danger" || tone === "warning";
-  return (
-    <div className={cx("m-alert", className)} data-tone={tone === "info" ? undefined : tone} role={urgent ? "alert" : "status"} {...rest}>
-      <span className="m-alert__icon" aria-hidden="true" />
-      <div>
-        {title ? <strong className="m-alert__title">{title}</strong> : null}
-        {children}
-      </div>
-    </div>
-  );
-}
-
 export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   message: ReactNode;
   /** E.g. « Annuler ». */

@@ -1506,39 +1506,103 @@
     {
       "name": "Alert",
       "category": "feedback",
-      "status": "stable",
-      "figma": "Alert",
+      "status": "draft",
+      "figma": "alert",
       "class": "m-alert",
-      "purpose": "A message that stays on screen until the situation changes.",
+      "purpose": "What happens, and what to do. Stays on screen until the situation changes.",
+      "whenToUse": [
+        "A message about the page or a form that the student must read (session expired, too many attempts, credits running low)",
+        "Something Martha is doing in the background (info)",
+        "A result to keep on screen (valid)"
+      ],
+      "whenNotToUse": [
+        "A short confirmation that goes away by itself (use Toast)",
+        "The error of one field (the field's own message)",
+        "A status on a card (use Badge)"
+      ],
       "props": [
         {
-          "name": "tone",
+          "name": "kind",
           "type": "enum",
           "values": [
+            "neutral",
             "info",
-            "success",
-            "warning",
-            "danger"
+            "main",
+            "valid",
+            "attention",
+            "invalid"
           ],
-          "default": "info"
+          "default": "neutral",
+          "attr": "data-kind"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "md",
+            "sm"
+          ],
+          "default": "md",
+          "attr": "data-size",
+          "description": "sm in forms (auth card)."
         },
         {
           "name": "title",
-          "type": "string"
+          "type": "slot",
+          "description": "Optional. What happened, a short sentence."
+        },
+        {
+          "name": "children",
+          "type": "slot",
+          "required": true,
+          "description": "Figma description: what happens and what to do."
+        },
+        {
+          "name": "action",
+          "type": "object",
+          "description": "{ label, onClick } — an inverted button, for an action inside Martha."
+        },
+        {
+          "name": "ghostAction",
+          "type": "object",
+          "description": "{ label, onClick } — a lighter second action. Only with action."
+        },
+        {
+          "name": "link",
+          "type": "object",
+          "description": "{ label, href } — only to leave Martha (external)."
+        },
+        {
+          "name": "onClose",
+          "type": "function",
+          "description": "Shows the × button (« Fermer »)."
         }
       ],
+      "tokens": [
+        "color/background/*/subtle",
+        "color/background/*/muted",
+        "color/border/*/subtle",
+        "color/border/feedback/*",
+        "color/icon/feedback/*",
+        "radius/xl",
+        "radius/lg"
+      ],
       "content": [
-        "Say what happened, then what comes next: « La recherche n'a pas abouti. Tes crédits n'ont pas été débités. Réessaie dans un instant. »",
-        "Never « Une erreur est survenue. »"
+        "Say what happened, then what to do: « Trop de tentatives. Réessaie dans 5 minutes, ou change ton mot de passe. »",
+        "Never « Une erreur est survenue. »",
+        "Button labels say the action: « Changer mon mot de passe », « Renvoyer le lien »."
       ],
       "a11y": [
-        "danger and warning: role=\"alert\". info and success: role=\"status\"."
+        "invalid and attention: role=\"alert\". Others: role=\"status\".",
+        "The icon is aria-hidden: the words carry the meaning.",
+        "Close: a real button named « Fermer »."
       ],
-      "example": "<div class=\"m-alert\" data-tone=\"danger\" role=\"alert\"><span class=\"m-alert__icon\"></span><div><strong class=\"m-alert__title\">La recherche n'a pas abouti.</strong>Tes crédits n'ont pas été débités.</div></div>",
+      "example": "<Alert kind=\"attention\" size=\"sm\" action={{ label: \"Changer mon mot de passe\" }}>Trop de tentatives. Réessaie dans 5 minutes, ou change ton mot de passe.</Alert>",
       "react": {
         "import": "import { Alert } from \"@martha/design-system\";",
         "story": "react/stories/Alert.stories.tsx"
-      }
+      },
+      "contract": "contracts/alert.contract.yaml"
     },
     {
       "name": "Toast",

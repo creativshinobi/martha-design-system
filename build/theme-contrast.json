@@ -560,6 +560,38 @@
     "accepted": false
   },
   {
+    "token": "color/border/feedback/info",
+    "mode": "light",
+    "on": "color/background/surface",
+    "ratio": 4.99,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/border/feedback/info",
+    "mode": "dark",
+    "on": "color/background/surface",
+    "ratio": 7.04,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/feedback/info",
+    "mode": "light",
+    "on": "color/background/surface",
+    "ratio": 4.99,
+    "min": 3,
+    "accepted": false
+  },
+  {
+    "token": "color/icon/feedback/info",
+    "mode": "dark",
+    "on": "color/background/surface",
+    "ratio": 7.04,
+    "min": 3,
+    "accepted": false
+  },
+  {
     "token": "color/shadow/focus/solid",
     "mode": "light",
     "on": "color/background/default",

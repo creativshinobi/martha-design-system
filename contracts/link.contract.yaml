@@ -4,7 +4,7 @@
 component: link
 archetype: navigation
 status: draft
-version: 0.1.0
+version: 0.1.1
 purpose: Takes the student to another page, a document or another site. Never an action.
 use_when: Another page of Martha, a document or a source, another site (with the ↗ arrow), footer and legal links.
 dont_use:
@@ -76,6 +76,10 @@ example:
     <Link href="https://scholar.google.com" external>Ouvrir Google Scholar</Link>
 
 changelog:
+  - version: "0.1.1"
+    date: 2026-12-21
+    changes:
+      - fixed: "Figma: the icon-end arrow takes the label colour in every variant (some were still on the old text/link role or a raw colour). Code unchanged."
   - version: "0.1.0"
     date: 2026-12-21
     changes:

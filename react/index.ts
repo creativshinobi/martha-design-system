@@ -22,8 +22,10 @@ export type { ProvenanceMarkProps, ProvenanceSource, PassageProps, GeneratingInd
 export { CostSummary, CreditBalance, formatFCFA } from "./components/commerce";
 export type { CostSummaryProps, CreditBalanceProps } from "./components/commerce";
 
-export { Alert, Toast, EmptyState, Skeleton } from "./components/feedback";
-export type { AlertProps, AlertTone, ToastProps, EmptyStateProps, SkeletonProps } from "./components/feedback";
+export { Toast, EmptyState, Skeleton } from "./components/feedback";
+export { Alert } from "./components/alert";
+export type { AlertProps, AlertKind, AlertAction } from "./components/alert";
+export type { ToastProps, EmptyStateProps, SkeletonProps } from "./components/feedback";
 
 export { Dialog, Tooltip } from "./components/overlay";
 export type { DialogProps } from "./components/overlay";

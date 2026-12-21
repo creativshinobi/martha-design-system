@@ -337,10 +337,10 @@ def main():
     import tokens_css; tokens_css.main()
     # One-file bundle for apps and the React package, in cascade order:
     #   martha.css (v1 roles, still used by the v1 components) → tokens.css (v2, wins on shared names)
-    #   → components.css (v1 components) → fields.css (v2 field archetype, reads v2 tokens only) → buttons.css (v2 main-button) → controls.css (v2 checkbox, radio, switch, link) → badges.css (v2 badge, tag) → dividers.css (v2 divider)
+    #   → components.css (v1 components) → fields.css (v2 field archetype, reads v2 tokens only) → buttons.css (v2 main-button) → controls.css (v2 checkbox, radio, switch, link) → badges.css (v2 badge, tag) → dividers.css (v2 divider) → alerts.css (v2 alert)
     part = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
     open(os.path.join(ROOT, "build/martha-all.css"), "w", encoding="utf-8").write(
-        build_css() + "\n" + part("build/tokens.css") + "\n" + part("build/components.css") + "\n" + part("build/fields.css") + "\n" + part("build/buttons.css") + "\n" + part("build/controls.css") + "\n" + part("build/badges.css") + "\n" + part("build/dividers.css"))
+        build_css() + "\n" + part("build/tokens.css") + "\n" + part("build/components.css") + "\n" + part("build/fields.css") + "\n" + part("build/buttons.css") + "\n" + part("build/controls.css") + "\n" + part("build/badges.css") + "\n" + part("build/dividers.css") + "\n" + part("build/alerts.css"))
     rep = contrast_report(); w("build/contrast-report.json", rep)
     fails = [r for r in rep if not r["pass"]]
     print(f"{len(rep)} pairs checked, {len(fails)} failure(s)")

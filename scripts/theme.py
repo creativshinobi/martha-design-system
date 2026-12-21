@@ -96,6 +96,21 @@ T = {
     "text/feedback/attention/contrast":      ("ink/950",       "ink/950",       "background/feedback/attention/solid", 4.5, False),
     "background/feedback/invalid/solid":     ("red/600",       "red/400",       None, 0, False),
     "text/feedback/invalid/contrast":        ("white",         "ink/950",       "background/feedback/invalid/solid", 4.5, False),
+    # alert (21 Dec 2026) — light border of the alert, tinted inner tile, info kind in Iris
+    "border/main/subtle":                    ("tangerine/200", "opacity/tangerine/40", None, 0, False),
+    "border/feedback/valid/subtle":          ("lagoon/200",    "opacity/lagoon/40",    None, 0, False),
+    "border/feedback/attention/subtle":      ("sun/200",       "opacity/sun/40",       None, 0, False),
+    "border/feedback/invalid/subtle":        ("red/200",       "opacity/red/40",       None, 0, False),
+    "border/feedback/info/subtle":           ("iris/200",      "opacity/iris/40",      None, 0, False),
+    "border/feedback/info":                  ("iris/600",      "iris/400",      "background/surface", 3, False),
+    "background/neutral/muted":              ("ink/100",       "ink/800",              None, 0, False),
+    "background/main/muted":                 ("tangerine/100", "opacity/tangerine/40", None, 0, False),
+    "background/feedback/valid/muted":       ("lagoon/100",    "opacity/lagoon/40",    None, 0, False),
+    "background/feedback/attention/muted":   ("sun/100",       "opacity/sun/40",       None, 0, False),
+    "background/feedback/invalid/muted":     ("red/100",       "opacity/red/40",       None, 0, False),
+    "background/feedback/info/muted":        ("iris/100",      "opacity/iris/40",      None, 0, False),
+    "background/feedback/info/subtle":       ("iris/50",       "opacity/iris/20",      None, 0, False),
+    "icon/feedback/info":                    ("iris/600",      "iris/400",      "background/surface", 3, False),
     # effects
     "shadow/focus":          ("opacity/tangerine/10", "opacity/tangerine/20", None, 0, False),
     "shadow/focus/solid":      ("tangerine/500", "tangerine/400", "background/default", 3, False),   # button focus ring

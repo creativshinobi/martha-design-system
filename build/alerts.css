@@ -1,0 +1,58 @@
+/*
+ * Martha Design System — alert (v2).
+ * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
+ * Contract: contracts/alert.contract.yaml.
+ * Figma: page « Alerts » (alert 231:3625). Class names = Figma layer names.
+ */
+
+/* ======================================================================
+   alert — what happens, and what to do. Stays until the situation changes.
+   ====================================================================== */
+.m-alert {
+  --alert-bg: var(--m-color-background-subtle);
+  --alert-border: var(--m-color-border-default);
+  --alert-tile-border: var(--m-color-border-strong);
+  --alert-tile-bg: var(--m-color-background-neutral-muted);
+  --alert-icon: var(--m-color-icon-subtle);
+  box-sizing: border-box;
+  display: flex; align-items: flex-start; gap: var(--m-spacing-gap-md);
+  width: 100%;
+  padding: var(--m-spacing-padding-lg);
+  border: var(--m-border-width-sm) solid var(--alert-border);
+  border-radius: var(--m-radius-xl);
+  background: var(--alert-bg);
+  color: var(--m-color-text-default);
+}
+.m-alert[data-kind="info"]      { --alert-bg: var(--m-color-background-feedback-info-subtle);      --alert-border: var(--m-color-border-feedback-info-subtle);      --alert-tile-border: var(--m-color-border-feedback-info);      --alert-tile-bg: var(--m-color-background-feedback-info-muted);      --alert-icon: var(--m-color-icon-feedback-info); }
+.m-alert[data-kind="main"]      { --alert-bg: var(--m-color-background-main-subtle);               --alert-border: var(--m-color-border-main-subtle);               --alert-tile-border: var(--m-color-border-main);               --alert-tile-bg: var(--m-color-background-main-muted);               --alert-icon: var(--m-color-icon-main); }
+.m-alert[data-kind="valid"]     { --alert-bg: var(--m-color-background-feedback-valid-subtle);     --alert-border: var(--m-color-border-feedback-valid-subtle);     --alert-tile-border: var(--m-color-border-feedback-valid);     --alert-tile-bg: var(--m-color-background-feedback-valid-muted);     --alert-icon: var(--m-color-icon-feedback-valid); }
+.m-alert[data-kind="attention"] { --alert-bg: var(--m-color-background-feedback-attention-subtle); --alert-border: var(--m-color-border-feedback-attention-subtle); --alert-tile-border: var(--m-color-border-feedback-attention); --alert-tile-bg: var(--m-color-background-feedback-attention-muted); --alert-icon: var(--m-color-icon-feedback-attention); }
+.m-alert[data-kind="invalid"]   { --alert-bg: var(--m-color-background-feedback-invalid-subtle);   --alert-border: var(--m-color-border-feedback-invalid-subtle);   --alert-tile-border: var(--m-color-border-feedback-invalid);   --alert-tile-bg: var(--m-color-background-feedback-invalid-muted);   --alert-icon: var(--m-color-icon-feedback-invalid); }
+
+/* icon-tile: a surface frame with the kind's border, 2 px around a tinted inner frame */
+.m-alert__icon-tile {
+  box-sizing: border-box; flex: none; display: flex;
+  width: var(--m-size-control-md); height: var(--m-size-control-md);       /* md 40 */
+  padding: var(--m-spacing-gap-2xs);
+  border: var(--m-border-width-sm) solid var(--alert-tile-border);
+  border-radius: var(--m-radius-md);
+  background: var(--m-color-background-surface);
+}
+.m-alert__icon-tile-content {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: var(--m-radius-sm); background: var(--alert-tile-bg); color: var(--alert-icon);
+}
+.m-alert__icon-tile-content svg { width: var(--m-size-icon-md); height: var(--m-size-icon-md); display: block; }
+
+.m-alert__content { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--m-spacing-gap-xs); }
+.m-alert__title { margin: 0; font: var(--m-text-body-md-semibold); color: var(--m-color-text-default); }
+.m-alert__description { margin: 0; font: var(--m-text-body-sm-regular); color: var(--m-color-text-subtle); }
+.m-alert__actions { display: flex; flex-wrap: wrap; gap: var(--m-spacing-gap-sm); padding-top: var(--m-spacing-padding-sm); }
+.m-alert__close { flex: none; margin-block: calc(-1 * var(--m-spacing-gap-xs)); }
+
+/* size=sm — forms (auth card): 12 padding, 32 tile, 16 icon */
+.m-alert[data-size="sm"] { padding: var(--m-spacing-padding-md); gap: var(--m-spacing-gap-sm); border-radius: var(--m-radius-lg); }
+.m-alert[data-size="sm"] .m-alert__icon-tile { width: var(--m-size-control-sm); height: var(--m-size-control-sm); border-radius: var(--m-radius-sm); }
+.m-alert[data-size="sm"] .m-alert__icon-tile-content { border-radius: var(--m-radius-xs); }
+.m-alert[data-size="sm"] .m-alert__icon-tile-content svg { width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); }
+.m-alert[data-size="sm"] .m-alert__title { font: var(--m-text-body-sm-semibold); }
