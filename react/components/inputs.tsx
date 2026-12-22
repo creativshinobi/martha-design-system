@@ -250,7 +250,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
 });
 
 // ---------------------------------------------------------------------------
-// code-field — six _code-cell over one native input (paste and the mail app's suggestion fill every digit)
+// code-field — six _code-cell and one native input (paste and the mail app's suggestion fill every digit)
 // ---------------------------------------------------------------------------
 const CODE_LENGTH = 6;
 
@@ -277,20 +277,44 @@ export interface CodeFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 
 /** code-field — the 6-digit code sent by e-mail to verify an address. */
 export const CodeField = forwardRef<HTMLInputElement, CodeFieldProps>(function CodeField(
-  { label = "Code de vérification", labelHidden, size, hint, error, valid, id, className, value, defaultValue, onChange, onComplete, disabled, onFocus, onBlur, ...rest }, ref,
+  { label = "Code de vérification", labelHidden, size, hint, error, valid, id, className, value, defaultValue, onChange, onComplete, disabled, onFocus, onBlur, onKeyDown, ...rest }, ref,
 ) {
   const auto = useId(); const fid = id ?? auto;
-  const [inner, setInner] = useState((defaultValue ?? "").replace(/\D/g, "").slice(0, CODE_LENGTH));
-  const code = value !== undefined ? value.replace(/\D/g, "").slice(0, CODE_LENGTH) : inner;
+  const clean = (v: string) => v.replace(/\D/g, "").slice(0, CODE_LENGTH);
+  const [inner, setInner] = useState(clean(defaultValue ?? ""));
+  const code = value !== undefined ? clean(value) : inner;
   const [focused, setFocused] = useState(false);
+  const [editing, setEditing] = useState<number | null>(null);   // a completed digit being corrected
+  const input = useRef<HTMLInputElement | null>(null);
   const last = useRef(code);
+  const setRef = (el: HTMLInputElement | null) => {
+    input.current = el;
+    if (typeof ref === "function") ref(el); else if (ref) ref.current = el;
+  };
+  const commit = (next: string) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+    if (next.length === CODE_LENGTH && next !== last.current) onComplete?.(next);
+    last.current = next;
+  };
   const feedback = error ? "invalid" : valid ? "valid" : "default";
   const message = error ?? (valid ? "Code vérifié." : hint === false ? null : hint ?? "Colle le code ou saisis-le chiffre par chiffre.");
   const cells = Array.from({ length: CODE_LENGTH }, (_, i) => {
-    const state = i < code.length ? "filled" : focused && i === code.length ? "focus" : "empty";
+    const done = i < code.length;
+    const state = focused && editing === i && done ? "focus-completed"
+      : done ? "completed"
+      : focused && editing === null && i === code.length ? "focus" : "empty";
     return (
-      <span key={i} className="m-input__code-cell" data-state={state} aria-hidden="true">
-        {state === "filled" ? code[i] : state === "focus" ? <span className="m-input__caret" /> : null}
+      <span key={i} className="m-input__code-cell" data-state={state} aria-hidden="true"
+        onMouseDown={(e) => {
+          if (disabled) return;
+          e.preventDefault();
+          input.current?.focus();
+          setEditing(i < code.length ? i : null);    // a completed cell: correct this digit · an empty one: go on typing
+        }}>
+        <span className="m-input__code-content">
+          {state === "focus" ? <span className="m-input__caret" /> : done ? code[i] : null}
+        </span>
       </span>
     );
   });
@@ -301,18 +325,23 @@ export const CodeField = forwardRef<HTMLInputElement, CodeFieldProps>(function C
         <label className="m-input__label" htmlFor={fid}>{label}</label>
       </div>
       <div className="m-input__cells">
-        <input ref={ref} id={fid} className="m-input__code-input" type="text" inputMode="numeric" pattern="[0-9]*"
+        <input ref={setRef} id={fid} className="m-input__code-input" type="text" inputMode="numeric" pattern="[0-9]*"
           autoComplete="one-time-code" value={code} disabled={disabled}
           aria-invalid={error ? true : undefined} aria-describedby={message ? `${fid}-hint` : undefined}
           onFocus={(e) => { setFocused(true); onFocus?.(e); }}
-          onBlur={(e) => { setFocused(false); onBlur?.(e); }}
-          onChange={(e) => {
-            const next = e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH);
-            if (value === undefined) setInner(next);
-            onChange?.(next);
-            if (next.length === CODE_LENGTH && last.current.length < CODE_LENGTH) onComplete?.(next);
-            last.current = next;
-          }} {...rest} />
+          onBlur={(e) => { setFocused(false); setEditing(null); onBlur?.(e); }}
+          onKeyDown={(e) => {
+            onKeyDown?.(e);
+            if (editing === null || e.defaultPrevented) return;
+            if (/^\d$/.test(e.key)) {                       // replace the digit being corrected, then move on
+              e.preventDefault();
+              commit(code.slice(0, editing) + e.key + code.slice(editing + 1));
+              setEditing(editing + 1 < code.length ? editing + 1 : null);
+            } else if (e.key === "ArrowLeft") { e.preventDefault(); setEditing(Math.max(0, editing - 1)); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); setEditing(editing + 1 < code.length ? editing + 1 : null); }
+            else if (e.key === "Escape") setEditing(null);
+          }}
+          onChange={(e) => { setEditing(null); commit(clean(e.target.value)); }} {...rest} />
         {cells}
       </div>
       {message ? (

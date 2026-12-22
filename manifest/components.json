@@ -756,7 +756,8 @@
         "label: « Code de vérification »",
         "hint: « Colle le code ou saisis-le chiffre par chiffre. »",
         "error: « Ce code ne correspond pas. » — expired code and too many tries go in an alert above, with « Renvoyer le code »",
-        "valid: « Code vérifié. »"
+        "valid: « Code vérifié. »",
+        "correct: click a completed cell to replace its digit (← → to move, Esc to leave)."
       ],
       "example": "<CodeField labelHidden onComplete={(code) => verify(code)} />",
       "react": {

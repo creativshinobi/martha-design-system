@@ -5,7 +5,7 @@
 component: code-field
 archetype: field
 status: ready
-version: 0.1.0
+version: 0.2.0
 purpose: Enter the 6-digit code sent by e-mail to verify an address.
 use_when: After sign-up with e-mail, on the screen « Vérifie ton e-mail ».
 dont_use:
@@ -35,19 +35,20 @@ anatomy:
   label-row: { see: text-field }
   label: { text-style: label/sm/medium, color: color/text/default }
   cells: { layout: horizontal, gap: spacing/gap/sm, holds: "6 × _code-cell (exposed instances in Figma)" }
-  _code-cell: { see: _code-cell.contract.yaml }
+  _code-cell: { see: _code-cell.contract.yaml, default: "six empty cells" }
   hint: { layout: horizontal, gap: spacing/gap/xs }
   info-circle: { size: size/icon/xs, color: color/icon/subtle, when: "feedback default · invalid" }
   check-circle: { size: size/icon/xs, color: color/icon/feedback/valid, when: feedback=valid }
   hint-text: { text-style: caption/regular, color: color/text/subtle }
 
 feedback:
-  invalid: { cells: "every _code-cell feedback=invalid", info-circle.color: color/icon/feedback/invalid, hint-text: { text-style: caption/medium, color: color/text/feedback/invalid } }
-  valid: { cells: "every _code-cell feedback=valid", icon: check-circle, hint-text: { text-style: caption/medium, color: color/text/feedback/valid } }
+  invalid: { cells: "every _code-cell completed, feedback=invalid", info-circle.color: color/icon/feedback/invalid, hint-text: { text-style: caption/medium, color: color/text/feedback/invalid } }
+  valid: { cells: "every _code-cell completed, feedback=valid", icon: check-circle, hint-text: { text-style: caption/medium, color: color/text/feedback/valid } }
 
 behaviour:
   - One native input behind the six cells, so paste and the mail app's code suggestion fill every digit at once.
-  - Digits only; anything else is ignored. The focus cell follows the length of the value.
+  - Digits only; anything else is ignored. The focus cell (caret) follows the length of the value.
+  - "Clicking a completed cell selects it (focus-completed): the next digit typed replaces it, then the selection moves right; ← → move it, Esc leaves it."
   - At the 6th digit the code is sent (onComplete); the « Vérifier » button stays for keyboard users.
   - "After an error the digits stay, in red; typing again clears the error."
 
@@ -79,6 +80,11 @@ example:
 # Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
 # major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
 changelog:
+  - version: "0.2.0"
+    date: 2026-12-22
+    changes:
+      - changed: "Follows _code-cell 0.2.0 (completed, hover, focus-completed, digit on a chip). The default variants show six empty cells."
+      - added: "Code: click a completed cell to correct its digit (focus-completed); hover per cell. The input sits under the cells (pointer-events: none) so the cells take the clicks."
   - version: "0.1.0"
     date: 2026-12-22
     changes:
