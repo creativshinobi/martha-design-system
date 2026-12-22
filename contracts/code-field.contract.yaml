@@ -1,0 +1,85 @@
+# Contract — code-field
+# The 6-digit code sent by e-mail to verify an address. Field archetype: same label-row and hint as text-field,
+# the control is replaced by six _code-cell. Token names = Figma variable names; CSS parts = Figma layer names.
+
+component: code-field
+archetype: field
+status: ready
+version: 0.1.0
+purpose: Enter the 6-digit code sent by e-mail to verify an address.
+use_when: After sign-up with e-mail, on the screen « Vérifie ton e-mail ».
+dont_use:
+  - a password, or a PIN that stays secret → password-field
+  - a number of another length (phone, student ID) → phone-field, text-field
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Inputs, node: "261:2154", set: code-field, variants: 9 }
+  react: { name: CodeField, file: react/components/inputs.tsx }
+  css: { root: '.m-input[data-component="code-field"]', file: build/fields.css }
+  docs: { notion: "Components — code-field" }
+
+props:
+  feedback:
+    values: [default, invalid, valid]
+    code: "error?: ReactNode → invalid · valid?: boolean → valid"
+  size:
+    values: [lg, md, sm]
+    default: by-mode               # mobile → lg · desktop → md · desktop-compact → sm
+    code: 'size?: "lg" | "md" | "sm"'
+  label: { type: boolean, default: true, code: "label?: string (default « Code de vérification ») · labelHidden?: boolean — hidden visually, still read by screen readers" }
+  hint: { type: boolean, default: true, code: "hint?: ReactNode (false hides it); the error replaces it" }
+  length: { fixed: 6, note: "not a property: the code is always six digits" }
+
+anatomy:
+  root: { layout: vertical, gap: spacing/gap/sm, width: hug }
+  label-row: { see: text-field }
+  label: { text-style: label/sm/medium, color: color/text/default }
+  cells: { layout: horizontal, gap: spacing/gap/sm, holds: "6 × _code-cell (exposed instances in Figma)" }
+  _code-cell: { see: _code-cell.contract.yaml }
+  hint: { layout: horizontal, gap: spacing/gap/xs }
+  info-circle: { size: size/icon/xs, color: color/icon/subtle, when: "feedback default · invalid" }
+  check-circle: { size: size/icon/xs, color: color/icon/feedback/valid, when: feedback=valid }
+  hint-text: { text-style: caption/regular, color: color/text/subtle }
+
+feedback:
+  invalid: { cells: "every _code-cell feedback=invalid", info-circle.color: color/icon/feedback/invalid, hint-text: { text-style: caption/medium, color: color/text/feedback/invalid } }
+  valid: { cells: "every _code-cell feedback=valid", icon: check-circle, hint-text: { text-style: caption/medium, color: color/text/feedback/valid } }
+
+behaviour:
+  - One native input behind the six cells, so paste and the mail app's code suggestion fill every digit at once.
+  - Digits only; anything else is ignored. The focus cell follows the length of the value.
+  - At the 6th digit the code is sent (onComplete); the « Vérifier » button stays for keyboard users.
+  - "After an error the digits stay, in red; typing again clears the error."
+
+content:
+  label: "« Code de vérification »"
+  hint: "« Colle le code ou saisis-le chiffre par chiffre. »"
+  error: "« Ce code ne correspond pas. » — expired code and too many tries go in an alert above, with « Renvoyer le code »"
+  valid: "« Code vérifié. »"
+
+accessibility:
+  - '<input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*">, tied to its label (visually hidden when labelHidden). No maxlength: a pasted « 482 917 » would be cut before the spaces are removed; the code keeps the first six digits.'
+  - The cells are decorative (aria-hidden); the input carries the value.
+  - Hint and error linked with aria-describedby; aria-invalid on error; error announced (aria-live="polite").
+  - "Never colour alone: the error and the success are written."
+
+example:
+  react: |
+    <CodeField labelHidden onComplete={(code) => verify(code)} />
+    <CodeField labelHidden defaultValue="482917" error="Ce code ne correspond pas." />
+  html: |
+    <div class="m-input" data-component="code-field" data-feedback="invalid">
+      <div class="m-input__label-row"><label class="m-input__label" for="code">Code de vérification</label></div>
+      <div class="m-input__cells"><input id="code" class="m-input__code-input" inputmode="numeric" autocomplete="one-time-code">
+        <span class="m-input__code-cell" data-state="filled" aria-hidden="true">4</span> … ×6</div>
+      <div class="m-input__hint"><span class="m-input__hint-text">Ce code ne correspond pas.</span></div>
+    </div>
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+# major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-22
+    changes:
+      - added: "code-field: feedback default · invalid · valid × size lg · md · sm (9 variants), label and hint properties, six exposed _code-cell; contract; React CodeField; code-field CSS in fields.css; story; Notion page."

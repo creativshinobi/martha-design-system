@@ -1,0 +1,47 @@
+# Contract — _code-cell (internal part, starts with « _ »: not published, used inside code-field only)
+# Token names = Figma variable names. CSS: .m-input__code-cell in build/fields.css.
+
+component: _code-cell
+archetype: field
+status: ready
+version: 0.1.0
+purpose: One digit of the verification code. Six of them make code-field.
+internal: true                       # never used on its own
+
+sources:
+  figma: { file: 8pWaTi0h1pOKz8ZMYpcwKq, page: Inputs, node: "261:1970", set: _code-cell, variants: 15 }
+  css: { part: .m-input__code-cell, file: build/fields.css }
+  react: { file: react/components/inputs.tsx, note: "rendered by CodeField, not exported" }
+
+props:
+  state: { values: [empty, focus, filled], code: "derived from the value: filled up to its length, focus on the next cell while the field has focus, empty after" }
+  feedback: { values: [default, invalid, valid], only: state=filled, code: "inherits data-feedback from the field root, on every cell at once" }
+  size: { values: [lg, md, sm], code: "inherits data-size from the field root" }
+  digit: { type: text, default: "4" }
+
+anatomy:
+  root:
+    layout: horizontal, centered
+    width: { lg: size/control/lg, md: size/control/md, sm: size/control/sm }
+    height: { lg: size/control/lg, md: size/control/md, sm: size/control/sm }
+    radius: { lg: radius/md, md: radius/md, sm: radius/sm }
+    background: color/background/surface
+    border: { width: border/width/sm, color: color/border/default }
+  digit: { text-style: { lg: heading/sm/semibold, md: body/lg/semibold, sm: body/md/semibold }, color: color/text/default, hidden: "state=empty, state=focus" }
+  caret: { only: state=focus, width: 2, height: { lg: 24, md: 20, sm: 16 }, radius: radius/full, color: color/text/main }
+
+states:
+  empty: { digit: hidden }
+  focus: { border: color/border/default/focus, shadow: "0 0 0 4 color/shadow/focus", caret: visible, digit: hidden }
+  filled: { digit: visible }
+feedback:
+  invalid: { background: color/background/feedback/invalid/subtle, border: color/border/feedback/invalid, digit.color: color/text/feedback/invalid/strong }
+  valid: { background: color/background/feedback/valid/subtle, border: color/border/feedback/valid, digit.color: color/text/feedback/valid/strong }
+
+# ---------------------------------------------------------------------------
+# Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
+changelog:
+  - version: "0.1.0"
+    date: 2026-12-22
+    changes:
+      - added: "15 variants: state empty · focus · filled × feedback default · invalid · valid (filled only) × size lg · md · sm; digit text property. sm uses radius/sm; caret with rounded ends."

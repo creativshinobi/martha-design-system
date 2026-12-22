@@ -59,6 +59,11 @@ S = {
    "States": '<div className="sb-stack"><EmailField defaultValue="awa.ndiaye@gmail.com" /><EmailField defaultValue="awa.ndiaye@" error="Adresse invalide : vérifie le @ et le domaine." /><EmailField disabled /><EmailField defaultValue="awa.ndiaye@gmail.com" readOnly /></div>',
    "Sizes": '<div className="sb-stack"><EmailField size="lg" /><EmailField size="md" /><EmailField size="sm" /></div>',
  }),
+ "CodeField": ("CodeField", {"labelHidden": False}, {
+   "Feedback": '<div className="sb-stack"><CodeField /><CodeField defaultValue="482" /><CodeField defaultValue="482917" error="Ce code ne correspond pas." /><CodeField defaultValue="482917" valid /></div>',
+   "Sizes": '<div className="sb-stack"><CodeField size="lg" label="Code (lg · mobile)" /><CodeField size="md" label="Code (md · desktop)" /><CodeField size="sm" label="Code (sm · desktop-compact)" /></div>',
+   "OnTheVerifyScreen": '<div className="sb-stack" style={{ maxWidth: 304 }}><p className="m-body-md">On a envoyé un code à 6 chiffres à awa.ndiaye@gmail.com.</p><CodeField labelHidden hint={false} /></div>',
+ }),
  "TextArea": ("TextArea", {"label": "Ta problématique", "hint": "Une question, pas une affirmation.", "defaultValue": "En quoi le mobile money modifie-t-il les pratiques d’épargne des ménages urbains au Cameroun ?", "maxLength": 400}, {}),
  "Select": ("Select", {"label": "Norme de citation de ton école", "options": [{"value": "apa", "label": "APA 7"}, {"value": "iso", "label": "ISO 690"}, {"value": "chicago", "label": "Chicago"}]}, {}),
  "Checkbox": ("Checkbox", {"label": "J’ai vérifié mes sources", "defaultChecked": True}, {

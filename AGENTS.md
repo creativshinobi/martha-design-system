@@ -79,7 +79,7 @@ Formats: amounts `3 100 FCFA` (non-breaking space), dates `12 mars 2027`, French
 
 ## Field sizes
 
-Inputs (text-field, email-field, phone-field, password-field) have a `size` property:
+Inputs (text-field, email-field, phone-field, password-field, code-field) have a `size` property:
 - `lg` — 48 px (`size/control/lg`), 16 px text, 24 px icons. Mobile and tablet; main forms.
 - `md` — 40 px, 16 px text, 20 px icons. Desktop: secondary forms, settings, dialogs.
 - `sm` — 32 px, 14 px text, 16 px icons. Desktop-compact (back-office) only. **Never on a touch screen.**
@@ -146,6 +146,6 @@ Run `node scripts/validate.mjs`. It fails if a component contains a raw value, a
 
 - `stable`: ready to use in code, documented in Storybook. Whether a component is also in the Figma library is tracked in the Notion Components database (« In Figma »).
 - `beta`: API may still change.
-- Contracts (v2, aligned Figma · code · docs): text-field, password-field, phone-field, email-field, _value-chip, main-button, icon-button, checkbox, radio, switch, link, badge, tag, divider, alert. Other components are still v1 (manifest + `build/components.css` + semantic tokens) until they get a contract.
+- Contracts (v2, aligned Figma · code · docs): text-field, password-field, phone-field, email-field, code-field, _value-chip, _code-cell, main-button, icon-button, checkbox, radio, switch, link, badge, tag, divider, alert. Other components are still v1 (manifest + `build/components.css` + semantic tokens) until they get a contract.
 - The 15 components added in v1.3 (from the December 2026 inventory of the live app) are in Figma on the Components page: PageHeader, SidebarNav (with Nav item), BottomNav (with Bottom nav item), StepBadge, ChoiceCard, FileDropzone, StepList, DocumentCard, StatCard, ScoreScale, Kbd, Menu (with Menu item), CoachMark, ToolTile, Toolbar. Button has a `Shape=Pill` variant and Text field a `Show icon` property. The Dialog `sheet` variant exists in code only (Dialog is not in Figma yet).
 - Step names are settled by the brand book: see « The thesis journey: 6 steps ».

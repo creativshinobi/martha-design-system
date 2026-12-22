@@ -7,7 +7,7 @@
 component: text-field
 archetype: field                 # shared with password-field, phone-field, email-field
 status: ready
-version: 1.1.0
+version: 1.1.1
 purpose: Single-line input with a label, an optional marker and a hint.
 use_when: The student types a short value (name, title, university).
 dont_use:
@@ -126,6 +126,10 @@ example:
 # Changelog — newest first. Same entries as the Figma frame « inputs-changelog » (page Inputs).
 # major = property or value renamed/removed · minor = added or visual change · patch = fix, same API
 changelog:
+  - version: "1.1.1"
+    date: 2026-12-22
+    changes:
+      - fixed: "Figma: on 19 of the 24 variants (only five lg variants were linked), label-row, optional-marker and hint were not linked to their properties, so « Facultatif » and the hint could not be hidden. Relinked. Code unchanged."
   - version: "1.1.0"
     date: 2026-12-17
     changes:

@@ -679,6 +679,92 @@
       }
     },
     {
+      "name": "CodeField",
+      "category": "input",
+      "status": "stable",
+      "figma": "code-field",
+      "class": "m-input",
+      "contract": "contracts/code-field.contract.yaml",
+      "purpose": "Enter the 6-digit code sent by e-mail to verify an address.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Default « Code de vérification »."
+        },
+        {
+          "name": "labelHidden",
+          "type": "boolean",
+          "description": "Figma « label » off: hidden visually, still read by screen readers."
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "lg",
+            "md",
+            "sm"
+          ],
+          "description": "Figma « size ». Leave empty to follow the responsive mode: mobile lg · desktop md · desktop-compact sm. Never sm on a touch screen."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Default « Colle le code ou saisis-le chiffre par chiffre. ». false hides it."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Sets feedback=invalid: every cell in red. « Ce code ne correspond pas. » Clear it when the student types again."
+        },
+        {
+          "name": "valid",
+          "type": "boolean",
+          "description": "Sets feedback=valid: « Code vérifié. », just before moving on."
+        },
+        {
+          "name": "onComplete",
+          "type": "function",
+          "description": "Called once with the code when the sixth digit is in."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Inactive cells."
+        }
+      ],
+      "tokens": [
+        "color/background/surface",
+        "color/border/default",
+        "color/border/default/focus",
+        "color/shadow/focus",
+        "color/border/feedback/invalid",
+        "color/border/feedback/valid",
+        "color/background/feedback/invalid/subtle",
+        "color/background/feedback/valid/subtle",
+        "size/control/*",
+        "radius/md",
+        "radius/sm",
+        "spacing/gap/sm"
+      ],
+      "a11y": [
+        "One <input inputmode=\"numeric\" autocomplete=\"one-time-code\"> behind the cells: paste and the mail app's suggestion fill every digit. No maxlength (a pasted « 482 917 » keeps its six digits).",
+        "The cells are decorative (aria-hidden); the label stays for screen readers when hidden.",
+        "Error linked with aria-describedby, aria-invalid, announced (aria-live=\"polite\"); never colour alone."
+      ],
+      "content": [
+        "label: « Code de vérification »",
+        "hint: « Colle le code ou saisis-le chiffre par chiffre. »",
+        "error: « Ce code ne correspond pas. » — expired code and too many tries go in an alert above, with « Renvoyer le code »",
+        "valid: « Code vérifié. »"
+      ],
+      "example": "<CodeField labelHidden onComplete={(code) => verify(code)} />",
+      "react": {
+        "import": "import { CodeField } from \"@martha/design-system\";",
+        "story": "react/stories/CodeField.stories.tsx"
+      }
+    },
+    {
       "name": "TextArea",
       "category": "input",
       "status": "stable",

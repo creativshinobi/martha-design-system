@@ -1,9 +1,9 @@
-// Field archetype v2 — text-field, password-field, phone-field, email-field.
+// Field archetype v2 — text-field, password-field, phone-field, email-field, code-field.
 // Each component follows its contract (contracts/<name>.contract.yaml) and its Figma set (page « Inputs »).
 // Props mirror the Figma properties: size, feedback, optional, hint. Figma « state » is driven by the
 // browser (hover, focus) and by native attributes (disabled → inactive, readOnly → read-only).
 // Styles: build/fields.css. Tokens: build/tokens.css only.
-import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "../cx";
 import { FlagCM } from "../icons";
 
@@ -246,5 +246,81 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
           onChange={(e) => { v.track(e.target.value); onChange?.(e); }} {...rest} />
       </span>
     </Shell>
+  );
+});
+
+// ---------------------------------------------------------------------------
+// code-field — six _code-cell over one native input (paste and the mail app's suggestion fill every digit)
+// ---------------------------------------------------------------------------
+const CODE_LENGTH = 6;
+
+export interface CodeFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "value" | "defaultValue" | "onChange" | "maxLength"> {
+  /** Default « Code de vérification ». */
+  label?: string;
+  /** Figma « label » off: hidden visually, still read by screen readers (the screen title already says it). */
+  labelHidden?: boolean;
+  /** Figma « size ». Leave empty to follow the responsive mode (mobile lg · desktop md · desktop-compact sm). */
+  size?: FieldSize;
+  /** Help under the cells. Default « Colle le code ou saisis-le chiffre par chiffre. » · false hides it (Figma « hint » off). */
+  hint?: ReactNode | false;
+  /** Sets feedback=invalid: every cell in red, the message replaces the hint. Clear it when the student types again. */
+  error?: ReactNode;
+  /** Sets feedback=valid (« Code vérifié. »), just before moving on. */
+  valid?: boolean;
+  value?: string;
+  defaultValue?: string;
+  /** Digits only, at most six. */
+  onChange?: (code: string) => void;
+  /** Called once, when the sixth digit is in. */
+  onComplete?: (code: string) => void;
+}
+
+/** code-field — the 6-digit code sent by e-mail to verify an address. */
+export const CodeField = forwardRef<HTMLInputElement, CodeFieldProps>(function CodeField(
+  { label = "Code de vérification", labelHidden, size, hint, error, valid, id, className, value, defaultValue, onChange, onComplete, disabled, onFocus, onBlur, ...rest }, ref,
+) {
+  const auto = useId(); const fid = id ?? auto;
+  const [inner, setInner] = useState((defaultValue ?? "").replace(/\D/g, "").slice(0, CODE_LENGTH));
+  const code = value !== undefined ? value.replace(/\D/g, "").slice(0, CODE_LENGTH) : inner;
+  const [focused, setFocused] = useState(false);
+  const last = useRef(code);
+  const feedback = error ? "invalid" : valid ? "valid" : "default";
+  const message = error ?? (valid ? "Code vérifié." : hint === false ? null : hint ?? "Colle le code ou saisis-le chiffre par chiffre.");
+  const cells = Array.from({ length: CODE_LENGTH }, (_, i) => {
+    const state = i < code.length ? "filled" : focused && i === code.length ? "focus" : "empty";
+    return (
+      <span key={i} className="m-input__code-cell" data-state={state} aria-hidden="true">
+        {state === "filled" ? code[i] : state === "focus" ? <span className="m-input__caret" /> : null}
+      </span>
+    );
+  });
+  return (
+    <div className={cx("m-input", className)} data-component="code-field" data-size={size}
+      data-feedback={feedback !== "default" ? feedback : undefined} data-inactive={disabled || undefined}>
+      <div className={cx("m-input__label-row", labelHidden && "m-visually-hidden")}>
+        <label className="m-input__label" htmlFor={fid}>{label}</label>
+      </div>
+      <div className="m-input__cells">
+        <input ref={ref} id={fid} className="m-input__code-input" type="text" inputMode="numeric" pattern="[0-9]*"
+          autoComplete="one-time-code" value={code} disabled={disabled}
+          aria-invalid={error ? true : undefined} aria-describedby={message ? `${fid}-hint` : undefined}
+          onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+          onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+          onChange={(e) => {
+            const next = e.target.value.replace(/\D/g, "").slice(0, CODE_LENGTH);
+            if (value === undefined) setInner(next);
+            onChange?.(next);
+            if (next.length === CODE_LENGTH && last.current.length < CODE_LENGTH) onComplete?.(next);
+            last.current = next;
+          }} {...rest} />
+        {cells}
+      </div>
+      {message ? (
+        <div className="m-input__hint" id={`${fid}-hint`} aria-live={error || valid ? "polite" : undefined}>
+          <Icon name={valid && !error ? "check-circle" : "info-circle"} />
+          <span className="m-input__hint-text">{message}</span>
+        </div>
+      ) : null}
+    </div>
   );
 });

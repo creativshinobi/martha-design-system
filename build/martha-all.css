@@ -1440,7 +1440,7 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-toolbar__sep { width: 1px; align-self: stretch; margin: var(--m-space-1) var(--m-space-1); background: var(--m-color-border-subtle); }
 
 /*
- * Martha Design System — field archetype (v2): text-field, password-field, phone-field, email-field.
+ * Martha Design System — field archetype (v2): text-field, password-field, phone-field, email-field, code-field.
  * Hand-written. Reads ONLY build/tokens.css (the three Figma collections), never v1 roles.
  * Contract of each component: contracts/<name>.contract.yaml. Figma: page « Inputs ».
  * Class names = Figma layer names: .m-input__label-row ↔ layer « label-row », etc.
@@ -1608,8 +1608,50 @@ select.m-field__control { appearance: none; padding-right: var(--m-space-10);
 .m-input[data-feedback="valid"] .m-input__value-chip:not([data-empty]) { background: var(--m-color-background-feedback-valid-subtle); }
 .m-input[data-feedback="valid"] .m-input__status-icon { color: var(--m-color-icon-feedback-valid); }
 
+/* ---------- code-field: six _code-cell over one native input (contract: code-field, _code-cell) ---------- */
+.m-input[data-component="code-field"] { width: max-content; max-width: 100%; }
+.m-input[data-component="code-field"],
+.m-input[data-component="code-field"][data-size="lg"] { --cell-size: var(--m-size-control-lg); --cell-radius: var(--m-radius-md); --cell-font: var(--m-text-heading-sm-semibold); --caret-height: var(--m-size-icon-md); }
+.m-input[data-component="code-field"][data-size="md"] { --cell-size: var(--m-size-control-md); --cell-radius: var(--m-radius-md); --cell-font: var(--m-text-body-lg-semibold); --caret-height: var(--m-size-icon-sm); }
+.m-input[data-component="code-field"][data-size="sm"] { --cell-size: var(--m-size-control-sm); --cell-radius: var(--m-radius-sm); --cell-font: var(--m-text-body-md-semibold); --caret-height: var(--m-size-icon-xs); }
+@media (min-width: 1024px) {
+  :root:not([data-mode="mobile"]) .m-input[data-component="code-field"]:not([data-size]) { --cell-size: var(--m-size-control-md); --cell-font: var(--m-text-body-lg-semibold); --caret-height: var(--m-size-icon-sm); }
+  [data-mode="desktop-compact"] .m-input[data-component="code-field"]:not([data-size]) { --cell-size: var(--m-size-control-sm); --cell-radius: var(--m-radius-sm); --cell-font: var(--m-text-body-md-semibold); --caret-height: var(--m-size-icon-xs); }
+}
+[data-mode="desktop"] .m-input[data-component="code-field"]:not([data-size]) { --cell-size: var(--m-size-control-md); --cell-font: var(--m-text-body-lg-semibold); --caret-height: var(--m-size-icon-sm); }
+
+.m-input__cells { position: relative; display: flex; gap: var(--m-spacing-gap-sm); }
+.m-input__code-input {                       /* the real input: covers the cells, invisible, receives typing and paste */
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: 0;
+  background: transparent; color: transparent; caret-color: transparent; font: var(--cell-font);
+  cursor: text; z-index: 1;
+}
+.m-input__code-input::selection { background: transparent; }
+.m-input__code-cell {
+  flex: none; display: grid; place-items: center;
+  width: var(--cell-size); height: var(--cell-size); border-radius: var(--cell-radius);
+  background: var(--m-color-background-surface);
+  border: var(--m-border-width-sm) solid var(--m-color-border-default);
+  font: var(--cell-font); color: var(--m-color-text-default);
+  transition: border-color var(--m-duration-150) var(--m-easing-standard), box-shadow var(--m-duration-150) var(--m-easing-standard);
+}
+.m-input__code-cell[data-state="focus"] {   /* only while the input has focus (set by React) */
+  border-color: var(--m-color-border-default-focus);
+  box-shadow: 0 0 0 var(--m-border-width-lg) var(--m-color-shadow-focus);
+}
+.m-input__caret { width: var(--m-border-width-md); height: var(--caret-height); border-radius: var(--m-radius-full); background: var(--m-color-text-main); animation: m-caret 1s steps(1) infinite; }
+@keyframes m-caret { 50% { opacity: 0; } }
+.m-input[data-feedback="invalid"] .m-input__code-cell { background: var(--m-color-background-feedback-invalid-subtle); border-color: var(--m-color-border-feedback-invalid); color: var(--m-color-text-feedback-invalid-strong); box-shadow: none; }
+.m-input[data-feedback="valid"] .m-input__code-cell { background: var(--m-color-background-feedback-valid-subtle); border-color: var(--m-color-border-feedback-valid); color: var(--m-color-text-feedback-valid-strong); box-shadow: none; }
+.m-input[data-component="code-field"][data-feedback="invalid"] .m-input__hint svg { color: var(--m-color-icon-feedback-invalid); }
+.m-input[data-component="code-field"][data-feedback="valid"] .m-input__hint svg { color: var(--m-color-icon-feedback-valid); }
+.m-input[data-component="code-field"][data-feedback="valid"] .m-input__hint-text { font: var(--m-text-caption-medium); color: var(--m-color-text-feedback-valid); }
+.m-input[data-component="code-field"][data-inactive] .m-input__code-cell { background: var(--m-color-background-subtle-inactive); color: var(--m-color-text-placeholder); }
+.m-input[data-component="code-field"][data-inactive] .m-input__code-input { cursor: not-allowed; }
+
 @media (prefers-reduced-motion: reduce) {
-  .m-input__control, .m-input__meter { transition: none; }
+  .m-input__control, .m-input__meter, .m-input__code-cell { transition: none; }
+  .m-input__caret { animation: none; }
 }
 
 .m-input__status-icon > svg { width: 100%; height: 100%; }
