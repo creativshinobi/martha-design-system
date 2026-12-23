@@ -6,7 +6,7 @@ import { cx } from "../cx";
 import { UiIconArrowUpRight } from "../ui-icons";
 
 export type LinkKind = "main" | "subtle";
-export type LinkSize = "lg" | "md" | "sm";
+export type LinkSize = "lg" | "md" | "sm" | "xs";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** main (Mandarine) = the standard link · subtle = text colour, for footers and legal mentions, never in a paragraph. */

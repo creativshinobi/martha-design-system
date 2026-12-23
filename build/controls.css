@@ -254,6 +254,7 @@
 .m-link[data-size="lg"] { font: var(--m-text-body-lg-medium); }
 .m-link[data-size="md"] { font: var(--m-text-body-md-medium); }
 .m-link[data-size="sm"] { font: var(--m-text-body-sm-medium); }
+.m-link[data-size="xs"] { font: var(--m-text-caption-medium); }             /* next to caption text only */
 .m-link__label { text-decoration: inherit; }
 /* No underline at rest; hover and focus show it; inline (inside a sentence) is underlined at rest */
 .m-link[data-inline] .m-link__label, .m-link:hover .m-link__label, .m-link:focus-visible .m-link__label { text-decoration: underline; text-decoration-thickness: inherit; text-underline-offset: inherit; }
@@ -261,7 +262,8 @@
 .m-link:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--m-color-background-default), 0 0 0 4px var(--m-color-shadow-focus-solid); }
 .m-link__icon-end { flex: none; display: inline-flex; width: var(--m-size-icon-sm); height: var(--m-size-icon-sm); }
 .m-link:not([data-size]) .m-link__icon-end { width: 1.15em; height: 1.15em; }
-.m-link[data-size="sm"] .m-link__icon-end { width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); }
+.m-link[data-size="sm"] .m-link__icon-end,
+.m-link[data-size="xs"] .m-link__icon-end { width: var(--m-size-icon-xs); height: var(--m-size-icon-xs); }
 .m-link__icon-end svg { width: 100%; height: 100%; display: block; }
 .m-link[aria-disabled="true"] { color: var(--m-color-text-default-inactive); pointer-events: none; cursor: default; }
 

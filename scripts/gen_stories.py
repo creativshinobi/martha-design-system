@@ -32,7 +32,7 @@ S = {
  "Link": ("Link", {"children": "Voir la charte de ton école", "href": "#"}, {
    "Kinds": '<div className="sb-row"><Link href="#">Voir la charte de ton école</Link><Link kind="subtle" href="#">Mentions légales</Link></div>',
    "InASentence": '<p className="m-body-md" style={{ maxWidth: 520 }}>Avant de déposer ton mémoire, <Link href="#" inline>lis la charte de ton école</Link> : elle fixe la mise en page attendue.</p>',
-   "Sizes": '<div className="sb-stack"><Link size="lg" href="#">Voir tous mes documents (lg)</Link><Link size="md" href="#">Voir tous mes documents (md)</Link><Link size="sm" href="#">Voir tous mes documents (sm)</Link></div>',
+   "Sizes": '<div className="sb-stack"><Link size="lg" href="#">Voir tous mes documents (lg)</Link><Link size="md" href="#">Voir tous mes documents (md)</Link><Link size="sm" href="#">Voir tous mes documents (sm)</Link><Link size="xs" href="#">Voir tous mes documents (xs)</Link></div>',
    "States": '<div className="sb-row"><Link href="#">Survole-moi</Link><Link href="https://scholar.google.com" external>Ouvrir Google Scholar</Link><Link href="#" disabled>Bientôt disponible</Link></div>',
  }),
  "Tag": ("Tag, TagGroup, Link, UiIconBook", {"children": "Articles", "pressed": True}, {

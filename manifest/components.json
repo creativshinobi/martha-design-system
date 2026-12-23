@@ -289,10 +289,11 @@
           "values": [
             "lg",
             "md",
-            "sm"
+            "sm",
+            "xs"
           ],
           "attr": "data-size",
-          "description": "Empty inside a paragraph: inherits the text."
+          "description": "Empty inside a paragraph: inherits the text. xs (12 px) next to caption text only (legal line under a form)."
         },
         {
           "name": "inline",
